@@ -1,57 +1,58 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALLO DTSE — GMAO & Mascottes Interactives | Philharmonie & Cité de la Musique</title>
+  <title>ALLO DTSE — Mascottes Interactives & GMAO | Philharmonie & Cité de la Musique</title>
   <style>
+    /* Palette inspirée des 4 personnages DTSE : Bois Guitare (#9e5b31 / #c47a46), Cuivre Doré (#e3ae32 / #b88214), Clavier Piano (#1c1d21), Fond Studio (#f8f9fb) */
+    :root[data-theme="light"] {
+      --bg: #f4f5f8;
+      --bg-stage: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f3f7;
+      --bg-input: #f8f9fc;
+      --text: #1c1d21;
+      --text-muted: #5c6270;
+      --border: #dfe3ec;
+      --accent: #b88214;
+      --accent-strong: #9e5b31;
+      --accent-soft: rgba(227, 174, 50, 0.16);
+      --brass: #d99b26;
+      --brass-bg: rgba(217, 155, 38, 0.15);
+      --wood: #9e5b31;
+      --wood-bg: rgba(158, 91, 49, 0.14);
+      --piano: #1c1d21;
+      --piano-bg: rgba(28, 29, 33, 0.1);
+      --green: #15803d;
+      --green-bg: rgba(21, 128, 61, 0.13);
+      --danger: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.13);
+      --shadow: 0 14px 36px rgba(28, 29, 33, 0.08);
+    }
     :root[data-theme="dark"] {
-      --bg: #0b0f17;
-      --bg-card: #131a27;
-      --bg-elevated: #1b2436;
-      --bg-input: #0e1420;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #263248;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --yellow: #facc15;
-      --yellow-bg: rgba(250, 204, 21, 0.14);
-      --orange: #fb923c;
-      --orange-bg: rgba(251, 146, 60, 0.15);
+      --bg: #111318;
+      --bg-stage: #171a21;
+      --bg-card: #191c24;
+      --bg-elevated: #222631;
+      --bg-input: #12151c;
+      --text: #f8fafc;
+      --text-muted: #9aa2b2;
+      --border: #2c3140;
+      --accent: #e5b338;
+      --accent-strong: #d4884a;
+      --accent-soft: rgba(229, 179, 56, 0.15);
+      --brass: #e5b338;
+      --brass-bg: rgba(229, 179, 56, 0.16);
+      --wood: #d4884a;
+      --wood-bg: rgba(212, 136, 74, 0.16);
+      --piano: #e2e8f0;
+      --piano-bg: rgba(226, 232, 240, 0.12);
       --green: #34d399;
       --green-bg: rgba(52, 211, 153, 0.15);
       --danger: #f87171;
       --danger-bg: rgba(248, 113, 113, 0.16);
-      --purple: #c084fc;
-      --purple-bg: rgba(192, 132, 252, 0.16);
-      --stage-bg: #eef2f7;
-      --stage-text: #0f172a;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-    }
-    :root[data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-elevated: #f8fafc;
-      --bg-input: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.1);
-      --yellow: #ca8a04;
-      --yellow-bg: rgba(234, 179, 8, 0.15);
-      --orange: #ea580c;
-      --orange-bg: rgba(234, 88, 12, 0.12);
-      --green: #059669;
-      --green-bg: rgba(5, 150, 105, 0.12);
-      --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.12);
-      --purple: #7e22ce;
-      --purple-bg: rgba(126, 34, 206, 0.12);
-      --stage-bg: #f8fafc;
-      --stage-text: #0f172a;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -68,7 +69,7 @@
     header {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1.25rem;
+      padding: 0.65rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -82,15 +83,15 @@
     .brand-logo-img {
       height: 40px;
       width: auto;
-      max-width: 150px;
+      max-width: 155px;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #ffffff;
-      padding: 2px 6px;
+      padding: 3px 7px;
       border: 1px solid var(--border);
     }
     .brand-title h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-title p { font-size: 0.74rem; color: var(--text-muted); }
+    .brand-title p { font-size: 0.73rem; color: var(--text-muted); }
 
     .header-controls { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     select, input, textarea, button {
@@ -101,17 +102,21 @@
     select, input, textarea {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
+      border-radius: 9px;
+      padding: 0.45rem 0.68rem;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
 
     .btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.8rem;
-      border-radius: 8px;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 600;
       transition: all 0.15s ease;
@@ -121,12 +126,12 @@
     }
     .btn:hover { border-color: var(--accent); }
     .btn-primary {
-      background: var(--accent);
-      color: #06101e;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #d99b26, #9e5b31);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(158, 91, 49, 0.25);
     }
-    :root[data-theme="light"] .btn-primary { color: #ffffff; }
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:hover { filter: brightness(1.06); }
 
     .nav-tabs {
       display: flex;
@@ -139,8 +144,8 @@
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
-      padding: 0.48rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.46rem 0.88rem;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 600;
       color: var(--text-muted);
@@ -148,7 +153,7 @@
     }
     .tab-btn.active {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--text);
       border-color: var(--accent);
     }
     .badge-count {
@@ -160,30 +165,30 @@
       margin-left: 4px;
     }
 
-    main { flex: 1; padding: 1.15rem 1.25rem; max-width: 1520px; width: 100%; margin: 0 auto; }
+    main { flex: 1; padding: 1.15rem 1.25rem; max-width: 1480px; width: 100%; margin: 0 auto; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* 3-Column Stage Layout: Left (Demande & Historique court) | Center (Bulle + Bonhommes + Saisie) | Right (Indices & Routage) */
-    .stage-grid {
+    /* Hero Focus Layout: Giant Animated Logo + Bubble in Center | Side Indices & Expandable Panels */
+    .hero-side-layout {
       display: grid;
-      grid-template-columns: 0.82fr 1.35fr 0.88fr;
-      gap: 1.1rem;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 1.15rem;
       align-items: start;
     }
-    @media (max-width: 1180px) {
-      .stage-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1120px) {
+      .hero-side-layout { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
     .card-header {
-      padding: 0.82rem 1rem;
+      padding: 0.85rem 1.05rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -191,47 +196,48 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .card-header h2 { font-size: 0.92rem; font-weight: 700; }
-    .card-body { padding: 0.95rem 1rem; }
+    .card-header h2 { font-size: 0.95rem; font-weight: 700; }
+    .card-body { padding: 1rem 1.05rem; }
 
-    /* Center Mascot Stage */
-    .mascot-stage {
-      background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, var(--bg-elevated) 100%);
+    /* Giant Animated Logo Stage + Bubble Above */
+    .logo-hero-stage {
+      background: radial-gradient(circle at 50% 65%, rgba(227, 174, 50, 0.14), rgba(158, 91, 49, 0.05) 55%, var(--bg-stage) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.1rem 0.95rem;
+      padding: 1.15rem 1.25rem 1.1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
-    /* Speech Bubble above the characters */
     .speech-bubble {
       position: relative;
       width: 100%;
+      max-width: 760px;
       background: var(--bg-card);
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      padding: 0.85rem 1.05rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      border: 2px solid var(--brass);
+      border-radius: 18px;
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 10px 26px rgba(28, 29, 33, 0.12);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .speech-bubble.fallback-mode {
       border-color: var(--danger);
-      background: rgba(248, 113, 113, 0.06);
+      background: rgba(185, 28, 28, 0.06);
     }
     .speech-bubble.success-mode {
       border-color: var(--green);
+      background: rgba(21, 128, 61, 0.05);
     }
     .speech-bubble::after {
       content: "";
       position: absolute;
-      bottom: -12px;
+      bottom: -13px;
       left: 50%;
       transform: translateX(-50%);
-      border-width: 12px 12px 0;
+      border-width: 13px 13px 0;
       border-style: solid;
-      border-color: var(--accent) transparent transparent transparent;
+      border-color: var(--brass) transparent transparent transparent;
     }
     .speech-bubble.fallback-mode::after {
       border-color: var(--danger) transparent transparent transparent;
@@ -245,69 +251,63 @@
       justify-content: space-between;
       gap: 0.5rem;
       margin-bottom: 0.35rem;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
     .bubble-text {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 500;
       white-space: pre-line;
       color: var(--text);
     }
 
-    /* Characters Box (testmp4.mp4 with instant fallback to testpng.png) */
-    .characters-wrap {
+    .giant-logo-box {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
+      max-width: 760px;
+      aspect-ratio: 16 / 8.2;
+      border-radius: 16px;
       overflow: hidden;
-      background: var(--stage-bg);
+      background: #ffffff;
       border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(28, 29, 33, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .characters-media {
+    .giant-logo-media {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transition: transform 0.35s ease, filter 0.35s ease;
+      transition: transform 0.35s ease;
     }
-    .characters-wrap.is-thinking .characters-media {
-      transform: scale(1.025);
-      filter: brightness(1.04) saturate(1.12);
-    }
-    .characters-wrap.is-alert .characters-media {
-      filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.45));
-    }
+    .giant-logo-box.is-thinking .giant-logo-media { transform: scale(1.02); }
+    .giant-logo-box.is-alert .giant-logo-media { filter: drop-shadow(0 0 14px rgba(185, 28, 28, 0.35)); }
+
     .media-pill-tag {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      font-size: 0.7rem;
+      bottom: 10px;
+      right: 10px;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 99px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #f8fafc;
-      backdrop-filter: blur(4px);
+      background: rgba(28, 29, 33, 0.82);
+      color: #ffffff;
     }
 
-    /* Quick Scenarios */
     .quick-chips {
       display: flex;
       gap: 0.38rem;
       flex-wrap: wrap;
-      padding: 0.6rem 0.95rem;
+      padding: 0.65rem 1.05rem;
       background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
     }
     .chip {
-      font-size: 0.73rem;
-      padding: 0.28rem 0.58rem;
+      font-size: 0.74rem;
+      padding: 0.3rem 0.62rem;
       border-radius: 99px;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -315,63 +315,37 @@
       color: var(--text-muted);
       transition: 0.15s;
     }
-    .chip:hover { color: var(--accent); border-color: var(--accent); }
+    .chip:hover { color: var(--accent-strong); border-color: var(--accent); }
 
-    /* Input Area linked directly to the characters */
     .chat-form-bar {
-      padding: 0.85rem 0.95rem;
+      padding: 0.95rem 1.05rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.6rem;
       background: var(--bg-card);
     }
     .chat-meta-inputs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 0.45rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
     }
-    .chat-input-row { display: flex; gap: 0.45rem; align-items: stretch; }
+    .chat-input-row { display: flex; gap: 0.5rem; align-items: stretch; }
     .chat-input-row textarea {
       flex: 1;
       resize: none;
-      height: 54px;
-      padding: 0.5rem 0.7rem;
+      height: 56px;
+      padding: 0.55rem 0.75rem;
     }
 
-    /* Left Column: Mini feed of recent exchanges & created tickets */
-    .mini-feed {
-      max-height: 430px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .feed-item {
-      padding: 0.65rem 0.75rem;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-    .feed-item:hover { border-color: var(--accent); }
-    .feed-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 0.2rem;
-    }
-
-    /* Right Column: Confidence & Routing Indices */
+    /* Side Column: Confidence Indices + Expandable Details Drawer */
+    .side-stack { display: flex; flex-direction: column; gap: 1rem; }
     .kv-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.46rem 0;
+      padding: 0.48rem 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       gap: 0.5rem;
     }
     .kv-row:last-child { border-bottom: none; }
@@ -381,27 +355,56 @@
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
-      padding: 0.2rem 0.52rem;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 7px;
+      font-size: 0.75rem;
       font-weight: 700;
     }
-    .pill-yellow { background: var(--yellow-bg); color: var(--yellow); }
-    .pill-orange { background: var(--orange-bg); color: var(--orange); }
+    .pill-yellow { background: var(--brass-bg); color: var(--accent-strong); }
+    :root[data-theme="dark"] .pill-yellow { color: var(--brass); }
+    .pill-orange { background: var(--wood-bg); color: var(--wood); }
     .pill-green { background: var(--green-bg); color: var(--green); }
     .pill-danger { background: var(--danger-bg); color: var(--danger); }
-    .pill-purple { background: var(--purple-bg); color: var(--purple); }
-    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-piano { background: var(--piano-bg); color: var(--piano); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent-strong); }
+    :root[data-theme="dark"] .pill-accent { color: var(--accent); }
 
     .conf-bar-wrap {
       height: 9px;
       background: var(--bg-input);
       border-radius: 99px;
       overflow: hidden;
-      margin: 0.35rem 0 0.7rem;
+      margin: 0.35rem 0 0.75rem;
       border: 1px solid var(--border);
     }
     .conf-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+
+    /* Expandable drawer on demand */
+    .expandable-drawer {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    .expandable-drawer.open { display: block; }
+    .mini-feed {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .feed-item {
+      padding: 0.62rem 0.72rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      cursor: pointer;
+    }
+    .feed-item:hover { border-color: var(--accent); }
+    .feed-item-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
 
     /* Tables & Filters */
     .filters-bar {
@@ -452,11 +455,10 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(28, 29, 33, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -495,37 +497,23 @@
 </header>
 
 <nav class="nav-tabs">
-  <button class="tab-btn active" data-tab="tab-chat">🎭 Mascottes & Nouvelle Intervention</button>
+  <button class="tab-btn active" data-tab="tab-chat">🎭 Logo Animé & Saisie</button>
   <button class="tab-btn" data-tab="tab-list">📋 Interventions <span id="fallbackBadge" class="badge-count" style="display:none;">0</span></button>
   <button class="tab-btn" data-tab="tab-org">🧭 Équipes, Catégories & 32 Zones QR</button>
   <button class="tab-btn" data-tab="tab-stats">📊 Analytics (2 309 tickets) & Export Hostinger</button>
 </nav>
 
 <main>
-  <!-- TAB 1: CENTRAL MASCOTS STAGE + SIDE PANELS -->
+  <!-- TAB 1: GIANT ANIMATED LOGO + BUBBLE + SIDE INDICES + EXPANDABLE BUTTON -->
   <section id="tab-chat" class="tab-panel active">
-    <div class="stage-grid">
+    <div class="hero-side-layout">
 
-      <!-- LEFT SIDE: DERNIÈRES INTERVENTIONS & RACCOURCIS -->
+      <!-- CENTER / MAIN FOCUS: BUBBLE ABOVE + GIANT ANIMATED LOGO + INPUT -->
       <div class="card">
         <div class="card-header">
-          <h2>⚡ Dernières Interventions (1=1)</h2>
-          <button class="btn" id="openFullListBtn" style="font-size:0.74rem;">Tout voir ➔</button>
-        </div>
-        <div class="card-body">
-          <p style="font-size:0.77rem;color:var(--text-muted);margin-bottom:0.65rem;">
-            Chaque envoi crée directement une <strong>Intervention</strong> sans étape intermédiaire. Clique sur une fiche pour suivre ou qualifier.
-          </p>
-          <div class="mini-feed" id="recentFeedList"></div>
-        </div>
-      </div>
-
-      <!-- CENTER STAGE: BUBBLE ABOVE + CHARACTERS + INPUT -->
-      <div class="card">
-        <div class="card-header">
-          <h2>🎵 Équipe ALLO DTSE — Bulle & Saisie Directe</h2>
+          <h2>🎵 Logo Animé ALLO DTSE — Réponse en Bulle & Création Directe</h2>
           <div style="display:flex;gap:0.4rem;">
-            <button class="btn" id="toggleMotionBtn" style="font-size:0.74rem;" title="Lecture / Pause vidéo testmp4.mp4">⏯ Anim</button>
+            <button class="btn" id="toggleMotionBtn" style="font-size:0.74rem;" title="Lecture / Pause testmp4.mp4">⏯ Anim</button>
             <button class="btn" id="resetChatBtn" style="font-size:0.74rem;">↺ Vider</button>
           </div>
         </div>
@@ -540,23 +528,23 @@
           <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="J'ai un bug d'accès sur le logiciel SAP comptabilité et mon écran Mac clignote.">⚠️ Hors-cadre</button>
         </div>
 
-        <div class="mascot-stage">
-          <!-- Speech Bubble right above the characters -->
+        <div class="logo-hero-stage">
+          <!-- Speech Bubble directly above the giant animated logo -->
           <div class="speech-bubble" id="mascotBubble">
             <div class="bubble-top">
-              <strong id="bubbleSpeaker">🎸🎺🎷🎹 Les Bonhommes ALLO DTSE</strong>
+              <strong id="bubbleSpeaker">🎸🎺🎷🎹 DTSE — Réponse directe</strong>
               <span id="bubbleBadge" class="pill pill-accent">Prêt</span>
             </div>
-            <div class="bubble-text" id="bubbleText">Bonjour ! Écris ta demande ci-dessous : je détecte le bâtiment, la zone, la catégorie et j'assigne l'intervention immédiatement. En cas de doute, j'alerte tous les managers !</div>
+            <div class="bubble-text" id="bubbleText">Bonjour ! Écris ta demande ci-dessous : on détecte le bâtiment, la zone, la catégorie et on crée l'intervention immédiatement. En cas de doute, on alerte tous les managers !</div>
           </div>
 
-          <!-- Central Characters Media (testmp4.mp4 with fallback to testpng.png) -->
-          <div class="characters-wrap" id="charactersWrap">
-            <video id="mascotVideo" class="characters-media" autoplay loop muted playsinline poster="testpng.png">
+          <!-- Giant Animated Logo (testmp4.mp4 with fallback to testpng.png) -->
+          <div class="giant-logo-box" id="charactersWrap">
+            <video id="mascotVideo" class="giant-logo-media" autoplay loop muted playsinline poster="testpng.png">
               <source src="testmp4.mp4" type="video/mp4" />
             </video>
-            <img id="mascotFallbackImg" src="testpng.png" alt="Bonhommes ALLO DTSE" class="characters-media" style="display:none;" />
-            <span class="media-pill-tag" id="mediaStatusTag">testmp4.mp4 • Actif</span>
+            <img id="mascotFallbackImg" src="testpng.png" alt="Logo Animé DTSE" class="giant-logo-media" style="display:none;" />
+            <span class="media-pill-tag" id="mediaStatusTag">testmp4.mp4 • Animé</span>
           </div>
         </div>
 
@@ -574,7 +562,7 @@
             <input type="text" id="contactInput" placeholder="Nom Prénom + Poste 4 chiffres *" />
           </div>
           <div class="chat-input-row">
-            <textarea id="chatInput" placeholder="Décris ton besoin ici... Les indices à droite s'ajustent en direct et les bonhommes te répondent dans la bulle."></textarea>
+            <textarea id="chatInput" placeholder="Décris ton besoin ici... Les indices s'affichent sur le côté et la réponse arrive dans la bulle au-dessus du logo."></textarea>
             <label class="btn" title="Joindre une photo" style="cursor:pointer;">
               📷 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
             </label>
@@ -584,54 +572,70 @@
         </div>
       </div>
 
-      <!-- RIGHT SIDE: CONFIDENCE INDICES & ROUTING -->
-      <div class="card">
-        <div class="card-header">
-          <h2>📈 Indices de Confiance & Routage</h2>
-          <span class="pill pill-accent" id="modelMetaBadge">IA 95.8%</span>
-        </div>
-        <div class="card-body">
-          <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
-            <span>Indice de confiance IA + Règles</span>
-            <strong id="liveConfText">0 %</strong>
+      <!-- SIDE COLUMN: CONFIDENCE INDICES + EXPANDABLE DETAILS ON BUTTON CLICK -->
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-header">
+            <h2>📈 Indices de Confiance & Routage</h2>
+            <span class="pill pill-accent" id="modelMetaBadge">IA 95.8%</span>
           </div>
-          <div class="conf-bar-wrap">
-            <div class="conf-bar-fill" id="liveConfBar"></div>
-          </div>
-
-          <div class="kv-row">
-            <span class="kv-label">Seuil Fallback « Tous managers »</span>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:76px;" />
-              <strong id="thresholdVal">65%</strong>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+              <span>Indice de confiance IA + Règles</span>
+              <strong id="liveConfText">0 %</strong>
             </div>
-          </div>
-          <div class="kv-row">
-            <span class="kv-label">Site & Zone</span>
-            <strong id="liveSiteZone" style="text-align:right;">En attente…</strong>
-          </div>
-          <div class="kv-row">
-            <span class="kv-label">Catégorie prédite</span>
-            <span id="liveCatPill" class="pill pill-accent">—</span>
-          </div>
-          <div class="kv-row">
-            <span class="kv-label">Sous-catégorie (124)</span>
-            <strong id="liveSubcat" style="text-align:right;font-size:0.79rem;">—</strong>
-          </div>
-          <div class="kv-row">
-            <span class="kv-label">Manager responsable</span>
-            <strong id="liveManager" style="text-align:right;">—</strong>
-          </div>
-          <div class="kv-row">
-            <span class="kv-label">Supervision</span>
-            <span id="liveSupervisors" style="text-align:right;font-size:0.76rem;color:var(--text-muted);">—</span>
-          </div>
-          <div class="kv-row" style="flex-direction:column;align-items:flex-start;">
-            <span class="kv-label">Équipe / Techniciens éligibles :</span>
-            <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;"></div>
-          </div>
-          <div id="liveFallbackAlert" style="display:none;margin-top:0.7rem;padding:0.65rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.78rem;font-weight:600;">
-            ⚠️ Confiance &lt; seuil : création en statut « À qualifier » et alerte envoyée à TOUS les managers actifs.
+            <div class="conf-bar-wrap">
+              <div class="conf-bar-fill" id="liveConfBar"></div>
+            </div>
+
+            <div class="kv-row">
+              <span class="kv-label">Seuil Fallback « Tous managers »</span>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:76px;" />
+                <strong id="thresholdVal">65%</strong>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Site & Zone</span>
+              <strong id="liveSiteZone" style="text-align:right;">En attente…</strong>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Catégorie prédite</span>
+              <span id="liveCatPill" class="pill pill-accent">—</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Sous-catégorie (124)</span>
+              <strong id="liveSubcat" style="text-align:right;font-size:0.79rem;">—</strong>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Manager responsable</span>
+              <strong id="liveManager" style="text-align:right;">—</strong>
+            </div>
+            <div class="kv-row">
+              <span class="kv-label">Supervision</span>
+              <span id="liveSupervisors" style="text-align:right;font-size:0.76rem;color:var(--text-muted);">—</span>
+            </div>
+            <div class="kv-row" style="flex-direction:column;align-items:flex-start;">
+              <span class="kv-label">Équipe / Techniciens éligibles :</span>
+              <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;"></div>
+            </div>
+            <div id="liveFallbackAlert" style="display:none;margin-top:0.7rem;padding:0.65rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.78rem;font-weight:600;">
+              ⚠️ Confiance &lt; seuil : création en « À qualifier » et alerte envoyée à TOUS les managers actifs.
+            </div>
+
+            <!-- Single button to reveal/hide recent interventions & full list shortcut -->
+            <div style="margin-top:0.85rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button class="btn" id="toggleDetailsBtn" style="flex:1;justify-content:center;">➕ Tout afficher (Dernières fiches)</button>
+              <button class="btn" id="openFullListBtn" style="font-size:0.78rem;">📋 Liste complète</button>
+            </div>
+
+            <div class="expandable-drawer" id="recentDrawer">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:0.8rem;">⚡ Dernières Interventions (1=1)</strong>
+                <span style="font-size:0.72rem;color:var(--text-muted);">Cliquer pour ouvrir</span>
+              </div>
+              <div class="mini-feed" id="recentFeedList"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -724,8 +728,8 @@
         </div>
       </div>
       <div class="card-body" style="font-size:0.85rem;color:var(--text-muted);display:grid;gap:0.5rem;">
-        <p><strong style="color:var(--text);">Fichiers attendus à la racine (GitHub Pages puis Hostinger) :</strong> <code>index.html</code>, <code>data.js</code>, <code>model_weights.js</code>, <code>testmp4.mp4</code> et <code>testpng.png</code>.</p>
-        <p><strong style="color:var(--text);">Bascules automatiques :</strong> Si <code>testmp4.mp4</code> n'est pas encore présent ou échoue à charger, la scène centrale affiche <code>testpng.png</code> sans erreur ; le logo de l'en-tête charge <code>testpng.png</code>.</p>
+        <p><strong style="color:var(--text);">Fichiers à la racine :</strong> <code>index.html</code>, <code>data.js</code>, <code>model_weights.js</code>, <code>testmp4.mp4</code> et <code>testpng.png</code>.</p>
+        <p><strong style="color:var(--text);">Identité visuelle :</strong> Palette calée sur le logo DTSE (bois de guitare, cuivre doré, noir piano et fond studio clair).</p>
       </div>
     </div>
   </section>
@@ -753,7 +757,7 @@
   const MODEL = window.ALLO_DTSE_MODEL;
 
   if (!DATA || !MODEL) {
-    document.body.innerHTML = '<div style="padding:2rem;max-width:680px;margin:2rem auto;background:#1e293b;color:#fff;border-radius:12px;font-family:sans-serif;">' +
+    document.body.innerHTML = '<div style="padding:2rem;max-width:680px;margin:2rem auto;background:#1c1d21;color:#fff;border-radius:12px;font-family:sans-serif;">' +
       '<h2>⚠️ Fichiers data.js ou model_weights.js introuvables</h2>' +
       '<p style="margin-top:0.8rem;line-height:1.5;">Place <strong>data.js</strong> et <strong>model_weights.js</strong> dans le même dossier que <strong>index.html</strong> (ou dans <code>js/</code>) puis recharge la page.</p></div>';
     return;
@@ -768,7 +772,6 @@
   const staffMap = Object.fromEntries(DATA.staff.map(s => [s.id, s]));
   const stopSet = new Set(MODEL.stopwords);
 
-  // Video <-> PNG fallback handling for testmp4.mp4 & testpng.png
   const mascotVideo = document.getElementById("mascotVideo");
   const mascotFallbackImg = document.getElementById("mascotFallbackImg");
   const mediaStatusTag = document.getElementById("mediaStatusTag");
@@ -779,23 +782,30 @@
     mascotFallbackImg.style.display = "block";
     mediaStatusTag.textContent = "testpng.png" + (reason ? " • " + reason : "");
   }
-  mascotVideo.addEventListener("error", () => switchToPngFallback("Aperçu fixe"));
+  mascotVideo.addEventListener("error", () => switchToPngFallback("Image fixe"));
   const srcEl = mascotVideo.querySelector("source");
-  if (srcEl) srcEl.addEventListener("error", () => switchToPngFallback("Aperçu fixe"));
+  if (srcEl) srcEl.addEventListener("error", () => switchToPngFallback("Image fixe"));
 
   document.getElementById("toggleMotionBtn").addEventListener("click", () => {
     if (mascotVideo.style.display === "none") {
       mascotFallbackImg.style.display = "none";
       mascotVideo.style.display = "block";
-      mascotVideo.play().catch(() => switchToPngFallback("Aperçu fixe"));
-      mediaStatusTag.textContent = "testmp4.mp4 • Lecture";
+      mascotVideo.play().catch(() => switchToPngFallback("Image fixe"));
+      mediaStatusTag.textContent = "testmp4.mp4 • Animé";
     } else if (mascotVideo.paused) {
       mascotVideo.play().catch(() => {});
-      mediaStatusTag.textContent = "testmp4.mp4 • Lecture";
+      mediaStatusTag.textContent = "testmp4.mp4 • Animé";
     } else {
       mascotVideo.pause();
       mediaStatusTag.textContent = "testmp4.mp4 • Pause";
     }
+  });
+
+  // Expandable drawer button on side panel
+  document.getElementById("toggleDetailsBtn").addEventListener("click", function() {
+    const drawer = document.getElementById("recentDrawer");
+    const isOpen = drawer.classList.toggle("open");
+    this.textContent = isOpen ? "➖ Masquer les fiches" : "➕ Tout afficher (Dernières fiches)";
   });
 
   function setBubble(speaker, badgeText, badgeClass, text, mode) {
@@ -903,7 +913,6 @@
       logits[cls] = s;
     });
 
-    // Contractual & high-precision DTSE domain boosts
     if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
       logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;
     }
@@ -965,7 +974,7 @@
   }
 
   // =========================================================================
-  // UI INITIALIZATION & LIVE SYNC WITH MASCOTS BUBBLE + RIGHT INDICES
+  // UI INITIALIZATION & LIVE SYNC
   // =========================================================================
   document.getElementById("modelMetaBadge").textContent = `IA ${MODEL.meta.training_accuracy_pct}%`;
 
@@ -1071,7 +1080,7 @@
 
     document.getElementById("liveConfText").textContent = res.confidence + " %";
     bar.style.width = res.confidence + "%";
-    bar.style.background = res.isFallback ? "var(--danger)" : (res.confidence >= 80 ? "var(--green)" : "var(--yellow)");
+    bar.style.background = res.isFallback ? "var(--danger)" : (res.confidence >= 80 ? "var(--green)" : "var(--brass)");
     document.getElementById("liveSiteZone").textContent = `${res.loc.site} • ${res.loc.zone}` + (res.loc.localHint ? ` (${res.loc.localHint})` : "");
 
     if (res.isFallback) {
@@ -1085,10 +1094,10 @@
       document.getElementById("liveTechList").innerHTML = '<span class="pill pill-danger">Envoi groupé aux managers</span>';
       alertBox.style.display = "block";
       setBubble(
-        "🎸🎺🎷🎹 Les Bonhommes ALLO DTSE",
+        "🎸🎺🎷🎹 DTSE — Réponse en bulle",
         `Confiance ${res.confidence}% < ${res.threshold}%`,
         "pill-danger",
-        `Hmm, là on hésite (${res.confidence}%) ! Si tu envoies, on passera le ticket en « À qualifier » et on préviendra directement TOUS les managers pour qu'ils le prennent en main.`,
+        `On a un doute (${res.confidence}%) ! Si tu envoies, on crée l'intervention en « À qualifier » et on alerte directement TOUS les managers.`,
         "fallback"
       );
     } else {
@@ -1104,10 +1113,10 @@
         .map(id => `<span class="pill pill-accent">${staffMap[id]?.name || id}</span>`).join("");
       alertBox.style.display = "none";
       setBubble(
-        `${c.emoji} Les Bonhommes ALLO DTSE`,
+        `${c.emoji} DTSE — Réponse en bulle`,
         `Confiance ${res.confidence}%`,
         c.color_family === "green" ? "pill-green" : (c.color_family === "orange" ? "pill-orange" : "pill-yellow"),
-        `On a compris (${res.confidence}%) ! Sur ${res.loc.site} (${res.loc.zone}), ça part en « ${c.name} » (${res.subcategory}) chez ${mgrName}. Clique sur Envoyer pour créer l'intervention !`,
+        `Compris (${res.confidence}%) ! Sur ${res.loc.site} (${res.loc.zone}), ça part en « ${c.name} » (${res.subcategory}) chez ${mgrName}. Clique sur Envoyer pour créer l'intervention !`,
         "thinking"
       );
     }
@@ -1150,7 +1159,7 @@
   document.getElementById("sendChatBtn").addEventListener("click", () => {
     const txt = document.getElementById("chatInput").value.trim();
     if (!txt) {
-      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Message vide", "pill-yellow", "Écris d'abord ce qu'il se passe dans la zone pour qu'on puisse créer l'intervention !", "thinking");
+      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Message vide", "pill-yellow", "Écris d'abord ta demande pour qu'on crée l'intervention !", "thinking");
       return;
     }
 
@@ -1161,12 +1170,12 @@
     const res = classifyRequest(txt, siteSel.value, zoneSel.value);
 
     if (!siteSel.value && !res.loc.siteExplicitOrDetected) {
-      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Site à préciser", "pill-yellow", "Sur quel bâtiment est-ce ? Choisis Philharmonie (PP) ou Cité de la Musique (CM) puis reclique sur Envoyer !", "thinking");
+      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Site à préciser", "pill-yellow", "Sur quel bâtiment est-ce ? Choisis Philharmonie (PP) ou Cité de la Musique (CM) puis reclique sur Envoyer !", "thinking");
       siteSel.focus();
       return;
     }
     if (!contactInp.value.trim() && !res.loc.phoneHint) {
-      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Contact manquant", "pill-yellow", "Indique ton Nom, Prénom et tes 4 chiffres de poste dans le champ Contact ci-dessus afin qu'on puisse te rappeler !", "thinking");
+      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Contact manquant", "pill-yellow", "Indique ton Nom, Prénom et tes 4 chiffres de poste dans le champ Contact afin qu'on puisse te joindre !", "thinking");
       contactInp.focus();
       return;
     }
@@ -1201,7 +1210,7 @@
       fallback_all_managers: res.isFallback,
       photo: pendingPhotoDataUrl,
       comments: [{
-        author: "Bonhommes ALLO DTSE",
+        author: "DTSE",
         date: dateStr,
         text: res.isFallback
           ? `Confiance ${res.confidence}% < ${res.threshold}%. Intervention créée en « À qualifier » et envoyée à tous les managers.`
@@ -1214,19 +1223,19 @@
 
     if (res.isFallback) {
       setBubble(
-        "⚠️ Les Bonhommes ALLO DTSE",
+        "⚠️ DTSE — Réponse en bulle",
         `${newId} • À qualifier`,
         "pill-danger",
-        `C'est noté ! J'ai créé l'intervention ${newId} en « À qualifier » et j'ai envoyé l'alerte à TOUS les managers actifs (${newTicket.site_name} — ${finalZone}).`,
+        `C'est parti ! Intervention ${newId} créée en « À qualifier » et envoyée à TOUS les managers actifs (${newTicket.site_name} — ${finalZone}).`,
         "fallback"
       );
     } else {
       const mgrName = staffMap[res.category.lead_manager_id]?.name;
       setBubble(
-        `${res.category.emoji} Les Bonhommes ALLO DTSE`,
+        `${res.category.emoji} DTSE — Réponse en bulle`,
         `${newId} • Intervention créée`,
         "pill-green",
-        `C'est parti ! Intervention ${newId} créée et transmise sans délai :\n• ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n• ${res.category.name} ➔ ${res.subcategory}\n• Responsable : ${mgrName} (${res.category.pole})`,
+        `Intervention ${newId} créée et transmise sans délai :\n• ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n• ${res.category.name} ➔ ${res.subcategory}\n• Responsable : ${mgrName} (${res.category.pole})`,
         "success"
       );
     }
@@ -1242,7 +1251,7 @@
     pendingPhotoDataUrl = null;
     document.getElementById("photoPreviewBar").style.display = "none";
     updateLiveBrain();
-    setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Prêt", "pill-accent", "Champ réinitialisé ! Décris une nouvelle intervention et on s'en occupe.", "default");
+    setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Prêt", "pill-accent", "C'est reparti ! Écris ta prochaine demande.", "default");
   });
 
   function applyQrZone(qrCode) {
@@ -1253,7 +1262,7 @@
     document.getElementById("zoneSelect").value = z.name;
     document.querySelector('[data-tab="tab-chat"]').click();
     updateLiveBrain();
-    setBubble("📱 Les Bonhommes ALLO DTSE", `QR ${z.qr}`, "pill-accent", `QR Code scanné : ${z.site_name} — ${z.name} ! Quel est le souci dans cette zone ?`, "thinking");
+    setBubble("📱 DTSE — Réponse en bulle", `QR ${z.qr}`, "pill-accent", `QR Zone détecté : ${z.site_name} — ${z.name}. Quel est le problème ici ?`, "thinking");
   }
 
   document.getElementById("qrSimBtn").addEventListener("click", () => {
@@ -1279,22 +1288,22 @@
     if (st === "À qualifier") return `<span class="pill pill-danger">⚠️ À qualifier</span>`;
     if (st === "En attente") return `<span class="pill pill-yellow">⏳ En attente</span>`;
     if (st === "Planifiée") return `<span class="pill pill-accent">📅 Planifiée</span>`;
-    if (st === "En cours") return `<span class="pill pill-purple">🔧 En cours</span>`;
+    if (st === "En cours") return `<span class="pill pill-piano">🔧 En cours</span>`;
     if (st === "Clôturée") return `<span class="pill pill-green">✅ Clôturée</span>`;
     return `<span class="pill pill-danger">✕ Refusée</span>`;
   }
 
   function renderRecentFeed() {
     const feed = document.getElementById("recentFeedList");
-    feed.innerHTML = interventions.slice(0, 12).map(t => {
+    feed.innerHTML = interventions.slice(0, 10).map(t => {
       const c = catMap[t.category_id] || DATA.categories[0];
       return `<div class="feed-item" data-id="${t.id}">
         <div class="feed-item-top">
           <strong>${t.id}</strong>
           ${statusPillHtml(t.status)}
         </div>
-        <div style="font-size:0.75rem;color:var(--text-muted);">${t.site} • ${t.zone} • ${t.fallback_all_managers ? "Tous managers" : c.emoji + " " + c.name}</div>
-        <div style="margin-top:0.25rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">${t.site} • ${t.zone} • ${t.fallback_all_managers ? "Tous managers" : c.emoji + " " + c.name}</div>
+        <div style="margin-top:0.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
       </div>`;
     }).join("");
     feed.querySelectorAll(".feed-item").forEach(el => {
@@ -1482,7 +1491,7 @@
           <div><strong>Supervision :</strong> ${sups}</div>
           <div><strong>Équipe / Techniciens :</strong> ${techs}</div>
           <details style="margin-top:4px;">
-            <summary style="cursor:pointer;color:var(--accent);font-weight:600;">Voir les ${c.subcategories.length} sous-catégories</summary>
+            <summary style="cursor:pointer;color:var(--accent-strong);font-weight:600;">Voir les ${c.subcategories.length} sous-catégories</summary>
             <div style="margin-top:6px;color:var(--text-muted);font-size:0.77rem;">• ${c.subcategories.join("<br>• ")}</div>
           </details>
         </div>
@@ -1518,12 +1527,12 @@
       </div>
       <div class="kpi-card">
         <div class="kv-label" style="font-size:0.78rem;">Erreurs PP/CM & Rejets évités</div>
-        <div class="kpi-val" style="color:var(--orange);">${st.rejected_count + st.site_mismatch_errors_detected}</div>
+        <div class="kpi-val" style="color:var(--wood);">${st.rejected_count + st.site_mismatch_errors_detected}</div>
         <div class="kpi-sub">${st.rejected_count} rejets + ${st.site_mismatch_errors_detected} erreurs Site/Catégorie</div>
       </div>
       <div class="kpi-card">
         <div class="kv-label" style="font-size:0.78rem;">Précision Classifieur Embarqué</div>
-        <div class="kpi-val" style="color:var(--accent);">${MODEL.meta.training_accuracy_pct} %</div>
+        <div class="kpi-val" style="color:var(--accent-strong);">${MODEL.meta.training_accuracy_pct} %</div>
         <div class="kpi-sub">Sur ${st.clean_training_count} tickets propres • 124 sous-catégories</div>
       </div>
     `;
