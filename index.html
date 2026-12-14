@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALLO DTSE — GMAO & Chatbot Intelligent | Philharmonie & Cité de la Musique</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b0f17;
+      --bg-card: #131a27;
+      --bg-elevated: #1b2436;
+      --bg-input: #0e1420;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263248;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --yellow: #facc15;
+      --yellow-bg: rgba(250, 204, 21, 0.14);
+      --orange: #fb923c;
+      --orange-bg: rgba(251, 146, 60, 0.15);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.15);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.16);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --yellow: #ca8a04;
+      --yellow-bg: rgba(234, 179, 8, 0.15);
+      --orange: #ea580c;
+      --orange-bg: rgba(234, 88, 12, 0.12);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --purple: #7e22ce;
+      --purple-bg: rgba(126, 34, 206, 0.12);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff; font-weight: 800; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: -0.5px;
+    }
+    .brand-title h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-title p { font-size: 0.75rem; color: var(--text-muted); }
+    .header-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    select, input, textarea, button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    select, input, textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #08101d;
+      border-color: var(--accent);
+    }
+    :root[data-theme="light"] .btn-primary { color: #fff; }
+    .btn-primary:hover { opacity: 0.92; }
+    .nav-tabs {
+      display: flex; gap: 0.35rem; padding: 0.6rem 1.25rem;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent;
+      padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer;
+      font-weight: 600; color: var(--text-muted); white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .badge-count {
+      background: var(--danger); color: #fff; font-size: 0.7rem;
+      padding: 1px 6px; border-radius: 99px; margin-left: 4px;
+    }
+    main { flex: 1; padding: 1.25rem; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Chatbot Grid */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .chat-layout { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .card-header h2 { font-size: 0.95rem; font-weight: 700; }
+    .card-body { padding: 1rem 1.1rem; }
+
+    .quick-chips {
+      display: flex; gap: 0.4rem; flex-wrap: wrap;
+      padding: 0.65rem 1rem; background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .chip {
+      font-size: 0.74rem; padding: 0.3rem 0.6rem; border-radius: 99px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      cursor: pointer; color: var(--text-muted); transition: 0.15s;
+    }
+    .chip:hover { color: var(--accent); border-color: var(--accent); }
+
+    .chat-messages {
+      height: 410px; overflow-y: auto; padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .msg {
+      max-width: 86%; padding: 0.75rem 0.95rem; border-radius: 12px;
+      font-size: 0.87rem; white-space: pre-line;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #06101e;
+      font-weight: 500;
+      border-bottom-right-radius: 3px;
+    }
+    :root[data-theme="light"] .msg-user { color: #fff; }
+
+    .chat-form-bar {
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      background: var(--bg-elevated);
+    }
+    .chat-meta-inputs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem;
+    }
+    .chat-input-row { display: flex; gap: 0.5rem; }
+    .chat-input-row textarea {
+      flex: 1; resize: none; height: 54px; padding: 0.55rem 0.75rem;
+    }
+
+    /* Live Brain Panel */
+    .kv-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.48rem 0; border-bottom: 1px dashed var(--border); font-size: 0.83rem;
+      gap: 0.5rem;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-label { color: var(--text-muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+    }
+    .pill-yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .pill-orange { background: var(--orange-bg); color: var(--orange); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+
+    .conf-bar-wrap {
+      height: 8px; background: var(--bg-input); border-radius: 99px;
+      overflow: hidden; margin: 0.4rem 0 0.75rem; border: 1px solid var(--border);
+    }
+    .conf-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+
+    /* Table & Filters */
+    .filters-bar {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;
+      align-items: center; justify-content: space-between;
+    }
+    .filters-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td {
+      padding: 0.7rem 0.8rem; text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg-elevated); color: var(--text-muted); font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
+    tr.clickable-row { cursor: pointer; transition: background 0.12s; }
+    tr.clickable-row:hover { background: var(--bg-elevated); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem; margin-bottom: 1.2rem;
+    }
+    .kpi-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem;
+    }
+    .kpi-val { font-size: 1.6rem; font-weight: 800; margin-top: 0.2rem; }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* Org Grid */
+    .org-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 700px; width: 100%;
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">DTSE</div>
+    <div class="brand-title">
+      <h1>ALLO DTSE</h1>
+      <p>GMAO Unifiée (1 Demande = 1 Intervention) • Philharmonie & Cité de la Musique</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <label style="font-size:0.78rem;color:var(--text-muted);">Profil actif :</label>
+    <select id="profileSelect" title="Simuler un service demandeur, manager ou technicien"></select>
+    <button class="btn" id="qrSimBtn" title="Simuler le scan d'un QR Code de zone">📱 Scan QR Zone</button>
+    <button class="btn" id="themeBtn">☀️ / 🌙</button>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-tab="tab-chat">💬 Chatbot Nouvelle Intervention</button>
+  <button class="tab-btn" data-tab="tab-list">📋 Interventions <span id="fallbackBadge" class="badge-count" style="display:none;">0</span></button>
+  <button class="tab-btn" data-tab="tab-org">🧭 Équipes, Catégories & 32 Zones QR</button>
+  <button class="tab-btn" data-tab="tab-stats">📊 Analytics (2 309 tickets) & Export Hostinger</button>
+</nav>
+
+<main>
+  <!-- TAB 1: CHATBOT -->
+  <section id="tab-chat" class="tab-panel active">
+    <div class="chat-layout">
+      <div class="card">
+        <div class="card-header">
+          <h2>🤖 Assistant ALLO DTSE — Création directe d'intervention</h2>
+          <button class="btn" id="resetChatBtn" style="font-size:0.76rem;">↺ Nouvelle saisie</button>
+        </div>
+        <div class="quick-chips" id="quickScenarios">
+          <span style="font-size:0.74rem;font-weight:700;align-self:center;margin-right:4px;">Tester un cas :</span>
+          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="La porte du bureau 1.45 ferme très mal, le groom claque fort.">🔧 Porte PP (➔ Engie Brahim)</button>
+          <button class="chip" data-site="CM" data-zone="Au Niveau 3" data-msg="La serrure de la porte du bureau PT609 bloque complètement.">👷 Porte CM (➔ Bâtiment Jamale)</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 7" data-msg="Pourriez-vous refaire un double de clé pour le bureau 7.11 svp ?">🔑 Double clé PP (➔ Bâtiment Jamale)</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 5" data-msg="Besoin d'installer 6 tables, 12 chaises et 2 paravents au Grand Salon demain avant 14h.">🛒 Mobilier (➔ Logistique Stéphane)</button>
+          <button class="chip" data-site="PP" data-zone="Extérieur Philharmonie" data-msg="Il y a un graffiti sur le muret ouest et besoin d'un nettoyage haute pression.">🚮 Nettoyage (➔ Millenium Jaouad)</button>
+          <button class="chip" data-site="CM" data-zone="Au Sous-sol -2" data-msg="Le gerbeur Fenwick de la réserve ne charge plus et fait sauter la prise.">🚗 Gerbeur (➔ Logistique / VRO)</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="J'ai un bug d'accès sur le logiciel SAP comptabilité et mon écran Mac clignote.">⚠️ Hors-cadre (➔ Fallback Tous Managers)</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="chat-form-bar">
+          <div class="chat-meta-inputs">
+            <select id="siteSelect">
+              <option value="">Site : Auto-détection / Choisir *</option>
+              <option value="PP">PP — Philharmonie de Paris</option>
+              <option value="CM">CM — Cité de la Musique</option>
+            </select>
+            <select id="zoneSelect">
+              <option value="">Zone (32 officielles) *</option>
+            </select>
+            <input type="text" id="localInput" placeholder="Local précis (ex: Bureau 1.45, Salons)" />
+            <input type="text" id="contactInput" placeholder="Nom Prénom + Poste 4 chiffres *" />
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chatInput" placeholder="Décris le problème (quoi, où, depuis quand)... L'analyse IA s'actualise en direct à droite."></textarea>
+            <label class="btn" title="Joindre une photo" style="cursor:pointer;">
+              📷 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+            </label>
+            <button class="btn btn-primary" id="sendChatBtn">Envoyer ➤</button>
+          </div>
+          <div id="photoPreviewBar" style="display:none;font-size:0.76rem;color:var(--green);"></div>
+        </div>
+      </div>
+
+      <!-- LIVE CLASSIFIER X-RAY -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🧠 Diagnostic Temps Réel du Classifieur Embarqué</h2>
+          <span class="pill pill-accent" id="modelMetaBadge">Modèle 95.8%</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+            <span>Indice de confiance IA + Règles métier</span>
+            <strong id="liveConfText">0 %</strong>
+          </div>
+          <div class="conf-bar-wrap">
+            <div class="conf-bar-fill" id="liveConfBar"></div>
+          </div>
+
+          <div class="kv-row">
+            <span class="kv-label">Seuil Fallback « Tous les managers »</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:90px;" />
+              <strong id="thresholdVal">65%</strong>
+            </div>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label">Site & Zone détectés</span>
+            <strong id="liveSiteZone">En attente de saisie…</strong>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label">Catégorie prédite</span>
+            <span id="liveCatPill" class="pill pill-accent">—</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label">Sous-catégorie (sur 124)</span>
+            <strong id="liveSubcat" style="text-align:right;">—</strong>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label">Manager responsable</span>
+            <strong id="liveManager" style="text-align:right;">—</strong>
+          </div>
+          <div class="kv-row">
+            <span class="kv-label">Chaîne de supervision</span>
+            <span id="liveSupervisors" style="text-align:right;font-size:0.78rem;color:var(--text-muted);">—</span>
+          </div>
+          <div class="kv-row" style="flex-direction:column;align-items:flex-start;">
+            <span class="kv-label">Techniciens / Équipe éligibles :</span>
+            <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
+          </div>
+          <div id="liveFallbackAlert" style="display:none;margin-top:0.8rem;padding:0.7rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.8rem;font-weight:600;">
+            ⚠️ Confiance inférieure au seuil : l'intervention sera créée en statut « À qualifier » et notifiée simultanément à TOUS les managers actifs.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: INTERVENTIONS LIST -->
+  <section id="tab-list" class="tab-panel">
+    <div class="filters-bar">
+      <div class="filters-group">
+        <input type="text" id="searchFilter" placeholder="🔍 Rechercher ID, mot-clé, local, demandeur..." style="min-width:240px;" />
+        <select id="siteFilter">
+          <option value="ALL">Tous les sites (PP & CM)</option>
+          <option value="PP">Philharmonie (PP)</option>
+          <option value="CM">Cité de la Musique (CM)</option>
+        </select>
+        <select id="statusFilter">
+          <option value="ALL">Tous les statuts</option>
+          <option value="À qualifier">⚠️ À qualifier (Tous managers)</option>
+          <option value="En attente">En attente</option>
+          <option value="Planifiée">Planifiée</option>
+          <option value="En cours">En cours</option>
+          <option value="Clôturée">Clôturée</option>
+          <option value="Refusée">Refusée</option>
+        </select>
+        <select id="catFilter">
+          <option value="ALL">Toutes les catégories (11)</option>
+        </select>
+        <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="myScopeOnly" /> Filtrer sur mon profil actif
+        </label>
+      </div>
+      <span id="listCountLabel" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;"></span>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Unique</th>
+              <th>Date</th>
+              <th>Site & Zone</th>
+              <th>Catégorie & Sous-catégorie</th>
+              <th>Description & Contact</th>
+              <th>Équipe / Assigné</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="interventionsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ORG CHART & ZONES -->
+  <section id="tab-org" class="tab-panel">
+    <div class="org-grid" id="orgCardsContainer"></div>
+    <div class="card">
+      <div class="card-header">
+        <h2>📍 Les 32 Zones Officielles (Équipements QR) — Cité de la Musique (17) & Philharmonie (15)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Site</th>
+              <th>Nom de la Zone</th>
+              <th>Code QR</th>
+              <th>Action Test</th>
+            </tr>
+          </thead>
+          <tbody id="zonesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ANALYTICS & HOSTINGER EXPORT -->
+  <section id="tab-stats" class="tab-panel">
+    <div class="kpi-grid" id="kpiContainer"></div>
+    <div class="card" style="margin-bottom:1.2rem;">
+      <div class="card-header">
+        <h2>🚀 Export des données & Passage GitHub Pages ➔ Hostinger</h2>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="exportJsonBtn">⬇ Exporter JSON (Base complète)</button>
+          <button class="btn" id="exportCsvBtn">⬇ Exporter CSV Interventions</button>
+          <button class="btn" id="resetStorageBtn" style="color:var(--danger);">🗑 Réinitialiser démo locale</button>
+        </div>
+      </div>
+      <div class="card-body" style="font-size:0.85rem;color:var(--text-muted);display:grid;gap:0.5rem;">
+        <p><strong style="color:var(--text);">1. Phase Test (GitHub Pages) :</strong> Dépose simplement <code>index.html</code>, <code>data.js</code> et <code>model_weights.js</code> à la racine de ton dépôt GitHub et active GitHub Pages sur la branche <code>main</code>. Les nouvelles interventions créées au fil des tests sont persistées dans le navigateur.</p>
+        <p><strong style="color:var(--text);">2. Phase Production (Hostinger) :</strong> Le même front-end s'uploade tel quel dans <code>public_html/</code> sur Hostinger, en remplaçant l'enregistrement <code>localStorage</code> par un appel REST vers une base MySQL Hostinger + notifications SMTP vers les adresses <code>@cite-musique.fr</code>, <code>@engie.com</code> et <code>@millenium-sas.com</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL INTERVENTION DETAIL & MANAGER QUALIFICATION -->
+<div class="modal-backdrop" id="ticketModal">
+  <div class="modal">
+    <div class="card-header">
+      <h2 id="modalTitle">Intervention DTSE-0000</h2>
+      <button class="btn" id="closeModalBtn">✕ Fermer</button>
+    </div>
+    <div class="card-body" id="modalBody" style="display:grid;gap:0.85rem;"></div>
+  </div>
+</div>
+
+<!-- Load trained AI weights & DTSE dataset (supports root ./ or ./js/ folder automatically) -->
+<script src="model_weights.js"></script>
+<script src="js/model_weights.js"></script>
+<script src="data.js"></script>
+<script src="js/data.js"></script>
+
+<script>
+(function() {
+  const DATA = window.ALLO_DTSE_DATA;
+  const MODEL = window.ALLO_DTSE_MODEL;
+
+  if (!DATA || !MODEL) {
+    document.body.innerHTML = '<div style="padding:2rem;max-width:680px;margin:2rem auto;background:#1e293b;color:#fff;border-radius:12px;font-family:sans-serif;">' +
+      '<h2>⚠️ Fichiers data.js ou model_weights.js introuvables</h2>' +
+      '<p style="margin-top:0.8rem;line-height:1.5;">Place <strong>data.js</strong> et <strong>model_weights.js</strong> dans le même dossier que <strong>index.html</strong> (ou dans un sous-dossier <code>js/</code>) puis recharge la page.</p></div>';
+    return;
+  }
+
+  const STORAGE_KEY = "allo_dtse_interventions_v1";
+  let interventions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DATA.seed_interventions.slice();
+  let pendingPhotoDataUrl = null;
+  let currentProfile = { type: "staff", id: "agaspar", label: "Alexandre Gaspar (Super Admin)" };
+
+  const catMap = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
+  const staffMap = Object.fromEntries(DATA.staff.map(s => [s.id, s]));
+  const stopSet = new Set(MODEL.stopwords);
+
+  function saveInterventions() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(interventions)); } catch (e) {}
+    updateFallbackBadge();
+  }
+
+  // =========================================================================
+  // HYBRID NLP CLASSIFIER (TF-IDF + LOGISTIC REGRESSION + CONTRACTUAL RULES)
+  // =========================================================================
+  function normalizeText(s) {
+    if (!s) return "";
+    return s.toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function detectSiteAndZone(text, explicitSite, explicitZone) {
+    const norm = normalizeText(text);
+    let site = explicitSite || "";
+    let zone = explicitZone || "";
+
+    if (!site) {
+      if (/\b(cite de la musique|cite|folie p8|halles aux cuirs|amphitheatre|rue musicale|sacem|pp2|pt\d{3}|pl\d{3})\b/.test(norm)) site = "CM";
+      else if (/\b(philharmonie|gspb|pierre boulez|grand salon|philharmonie des enfants|0 bis|pp1|\b[0-7]\.\d{2}\b)\b/.test(norm)) site = "PP";
+    }
+    if (!zone) {
+      for (const z of DATA.zones) {
+        if (site && z.site !== site) continue;
+        if (norm.includes(normalizeText(z.name))) {
+          zone = z.name;
+          if (!site) site = z.site;
+          break;
+        }
+      }
+    }
+    const localMatch = text.match(/\b(bureau\s*[a-z0-9\.\-]+|PT\s*\d{3}|PL\s*\d{3}|loge\s*[a-z0-9\-]+|grand salon|salle\s+[a-z0-9\s]+)\b/i);
+    const phoneMatch = text.match(/\b(\d{4}|\d{2}[\s\-]\d{2}|0[167](?:[\s\.]?\d{2}){4})\b/);
+    return {
+      site: site || "PP",
+      siteExplicitOrDetected: Boolean(site),
+      zone: zone || ((site === "CM") ? "Au Niveau 0" : "Niveau 0"),
+      zoneDetected: Boolean(zone),
+      localHint: localMatch ? localMatch[0] : "",
+      phoneHint: phoneMatch ? phoneMatch[0] : ""
+    };
+  }
+
+  function classifyRequest(text, explicitSite, explicitZone) {
+    const loc = detectSiteAndZone(text, explicitSite, explicitZone);
+    const site = loc.site;
+    const norm = normalizeText(text);
+    const words = norm.split(" ").filter(w => w.length >= 3 && !stopSet.has(w) && !/^\d+$/.test(w));
+
+    if (words.length === 0) {
+      return { empty: true, loc };
+    }
+
+    const feats = [...words];
+    for (let i = 0; i < words.length - 1; i++) feats.push(words[i] + "_" + words[i + 1]);
+    for (const w of words) feats.push(site.toLowerCase() + "__" + w);
+
+    const counts = {};
+    for (const f of feats) {
+      if (MODEL.vocab[f]) counts[f] = (counts[f] || 0) + 1;
+    }
+
+    const vec = {};
+    let sumSq = 0;
+    let rawSignal = 0;
+    for (const [f, c] of Object.entries(counts)) {
+      const [idx, idf] = MODEL.vocab[f];
+      const w = (1 + Math.log(c)) * idf;
+      vec[idx] = w;
+      sumSq += w * w;
+      if (!f.includes("__")) rawSignal += idf;
+    }
+    const normL2 = Math.sqrt(sumSq);
+    if (normL2 > 0) {
+      for (const k of Object.keys(vec)) vec[k] /= normL2;
+    }
+
+    const logits = {};
+    MODEL.classes.forEach((cls, cIdx) => {
+      let s = 0;
+      const rowW = MODEL.weights[cIdx];
+      for (const [idxStr, val] of Object.entries(vec)) {
+        s += rowW[Number(idxStr)] * val;
+      }
+      logits[cls] = s;
+    });
+
+    // Contractual & high-precision DTSE domain rules
+    if (/\b(gerbeur|fenwick|nacelle|transpalette|camionnette|fourgon|vehicule|utilitaire)\b/.test(norm)) logits.vehicules_nacelles += 3.5;
+    if (/\b(talkie|walkie|motorola|antenne|carte sim|forfait|smartphone|iphone|telephone mobile|telephone portable|radio)\b/.test(norm)) logits.telephonie_mobile += 3.2;
+    if (/\b(ligne fixe|telephone fixe|renommage|renommer|poste fixe|combine|annuaire)\b/.test(norm)) logits.telephonie_fixe += 3.5;
+    if (/\b(imprimante|copieur|toshiba|toner|encre|bourrage|affranchir|affranchissement|colis|coursier|ramette|a4|a3)\b/.test(norm)) logits.colis_courrier += 3.0;
+    if (/\b(devis|chiffrage)\b/.test(norm) && /\b(travaux|installation|modification|cvc|plomberie|electricite)\b/.test(norm)) logits.devis_travaux += 2.8;
+
+    if (site === "PP") {
+      if (/\b(double|copie|refaire)\b.*\b(cle|cles|clef)\b/.test(norm)) logits.divers_pp += 3.5;
+      else if (/\b(porte|groom|ferme porte|serrure|cylindre|poignee|lecteur de badge|badge|rideau|store)\b/.test(norm)) logits.confort_pp += 2.6;
+    } else {
+      if (/\b(porte|groom|ferme porte|serrure|cylindre|cle|cles|poignee|lecteur de badge|extincteur|pierre cassee|facade)\b/.test(norm)) logits.divers_cm += 2.8;
+    }
+
+    // Out-of-scope IT / HR penalty to guarantee Fallback All-Managers
+    const outOfScopePenalty = /\b(sap|logiciel|mac|windows|excel|word|mot de passe|wifi|reseau informatique|paie|fiche de paie|cantine)\b/.test(norm) ? 0.35 : 1.0;
+
+    const validClasses = MODEL.classes.filter(c =>
+      !(site === "PP" && (c === "confort_cm" || c === "divers_cm")) &&
+      !(site === "CM" && (c === "confort_pp" || c === "divers_pp"))
+    );
+
+    const maxLogit = Math.max(...validClasses.map(c => logits[c]));
+    const signalFactor = maxLogit < 2.5 ? Math.min(1.0, rawSignal / 7.5) : 1.0;
+    const scaled = validClasses.map(c => logits[c] * 1.35 * signalFactor);
+    const maxScaled = Math.max(...scaled);
+    const exps = scaled.map(v => Math.exp(v - maxScaled));
+    const sumExp = exps.reduce((a, b) => a + b, 0);
+    const probs = exps.map(e => e / sumExp);
+
+    let bestIdx = 0;
+    for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bestIdx]) bestIdx = i;
+
+    const strengthCap = 1 / (1 + Math.exp(-1.6 * (maxLogit - 0.55)));
+    const confidence = Math.round(probs[bestIdx] * strengthCap * outOfScopePenalty * 100);
+    const bestCatId = validClasses[bestIdx];
+
+    // Predict best subcategory among the 124 subcategories
+    let bestSubcat = "Autres";
+    let bestSubScore = 0.6;
+    const subProfiles = MODEL.subcat_profiles[bestCatId] || {};
+    for (const [subName, kwWeights] of Object.entries(subProfiles)) {
+      let sc = 0;
+      for (const w of words) {
+        if (kwWeights[w]) sc += kwWeights[w];
+      }
+      if (sc > bestSubScore) {
+        bestSubScore = sc;
+        bestSubcat = subName;
+      }
+    }
+
+    const threshold = Number(document.getElementById("thresholdSlider").value || 65);
+    const isFallback = confidence < threshold;
+
+    return {
+      empty: false,
+      loc,
+      categoryId: bestCatId,
+      category: catMap[bestCatId],
+      subcategory: bestSubcat,
+      confidence,
+      threshold,
+      isFallback
+    };
+  }
+
+  // =========================================================================
+  // UI INITIALIZATION & EVENTS
+  // =========================================================================
+  document.getElementById("modelMetaBadge").textContent =
+    `IA : ${MODEL.meta.training_accuracy_pct}% (${MODEL.meta.trained_on_clean_tickets} tickets)`;
+
+  // Populate Profile Selector
+  const profileSelect = document.getElementById("profileSelect");
+  const optGroupStaff = document.createElement("optgroup");
+  optGroupStaff.label = "Managers & Techniciens (DTSE / Engie / Millenium)";
+  DATA.staff.forEach(s => {
+    const o = document.createElement("option");
+    o.value = "staff:" + s.id;
+    o.textContent = `${s.name} — ${s.role}`;
+    optGroupStaff.appendChild(o);
+  });
+  const optGroupReq = document.createElement("optgroup");
+  optGroupReq.label = "Services Demandeurs (34 comptes)";
+  DATA.requesters.forEach(r => {
+    const o = document.createElement("option");
+    o.value = "req:" + r.name;
+    o.textContent = `Demandeur : ${r.name}`;
+    optGroupReq.appendChild(o);
+  });
+  profileSelect.appendChild(optGroupStaff);
+  profileSelect.appendChild(optGroupReq);
+
+  profileSelect.addEventListener("change", () => {
+    const [type, id] = profileSelect.value.split(":");
+    currentProfile = { type, id, label: profileSelect.options[profileSelect.selectedIndex].text };
+    renderInterventions();
+  });
+
+  // Populate Zones & Categories filters
+  function refreshZoneDropdown() {
+    const siteVal = document.getElementById("siteSelect").value;
+    const zSel = document.getElementById("zoneSelect");
+    const prev = zSel.value;
+    zSel.innerHTML = '<option value="">Zone (32 officielles) *</option>';
+    DATA.zones.filter(z => !siteVal || z.site === siteVal).forEach(z => {
+      const o = document.createElement("option");
+      o.value = z.name;
+      o.textContent = `[${z.site}] ${z.name}`;
+      zSel.appendChild(o);
+    });
+    if ([...zSel.options].some(o => o.value === prev)) zSel.value = prev;
+  }
+  refreshZoneDropdown();
+
+  const catFilter = document.getElementById("catFilter");
+  DATA.categories.forEach(c => {
+    const o = document.createElement("option");
+    o.value = c.id;
+    o.textContent = `${c.emoji} ${c.name}`;
+    catFilter.appendChild(o);
+  });
+
+  // Tabs switching
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "tab-list") renderInterventions();
+      if (btn.dataset.tab === "tab-org") renderOrgAndZones();
+      if (btn.dataset.tab === "tab-stats") renderAnalytics();
+    });
+  });
+
+  // Theme toggle
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+
+  // Chat messages helper
+  const chatBox = document.getElementById("chatMessages");
+  function appendChat(sender, text) {
+    const div = document.createElement("div");
+    div.className = "msg " + (sender === "bot" ? "msg-bot" : "msg-user");
+    div.textContent = text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function initChatWelcome() {
+    chatBox.innerHTML = "";
+    appendChat("bot",
+      "Bonjour ! Je suis l'assistant ALLO DTSE.\n" +
+      "Décris directement ton besoin ci-dessous (ex: porte qui ferme mal, double de clé, mobilier, nettoyage, ligne fixe...).\n" +
+      "• Je crée immédiatement ton Intervention (sans sas d'attente) et l'assigne à la bonne équipe.\n" +
+      "• En cas de doute, j'alerte automatiquement l'ensemble des managers."
+    );
+  }
+  initChatWelcome();
+
+  // Live Brain update
+  function pillClassForColor(col) {
+    if (col === "yellow") return "pill pill-yellow";
+    if (col === "orange") return "pill pill-orange";
+    if (col === "green") return "pill pill-green";
+    return "pill pill-accent";
+  }
+
+  function updateLiveBrain() {
+    const txt = document.getElementById("chatInput").value;
+    const siteVal = document.getElementById("siteSelect").value;
+    const zoneVal = document.getElementById("zoneSelect").value;
+    document.getElementById("thresholdVal").textContent = document.getElementById("thresholdSlider").value + "%";
+
+    const res = classifyRequest(txt, siteVal, zoneVal);
+    const bar = document.getElementById("liveConfBar");
+    const alertBox = document.getElementById("liveFallbackAlert");
+
+    if (res.empty) {
+      document.getElementById("liveConfText").textContent = "0 %";
+      bar.style.width = "0%";
+      document.getElementById("liveSiteZone").textContent = siteVal ? `${siteVal} • ${zoneVal || "Zone à choisir"}` : "En attente de saisie…";
+      document.getElementById("liveCatPill").textContent = "—";
+      document.getElementById("liveCatPill").className = "pill pill-accent";
+      document.getElementById("liveSubcat").textContent = "—";
+      document.getElementById("liveManager").textContent = "—";
+      document.getElementById("liveSupervisors").textContent = "—";
+      document.getElementById("liveTechList").innerHTML = "";
+      alertBox.style.display = "none";
+      return res;
+    }
+
+    document.getElementById("liveConfText").textContent = res.confidence + " %";
+    bar.style.width = res.confidence + "%";
+    bar.style.background = res.isFallback ? "var(--danger)" : (res.confidence >= 80 ? "var(--green)" : "var(--yellow)");
+    document.getElementById("liveSiteZone").textContent = `${res.loc.site} • ${res.loc.zone}` + (res.loc.localHint ? ` (${res.loc.localHint})` : "");
+
+    if (res.isFallback) {
+      const catPill = document.getElementById("liveCatPill");
+      catPill.textContent = "⚠️ À qualifier (Fallback)";
+      catPill.className = "pill pill-danger";
+      document.getElementById("liveSubcat").textContent = `Hypothèse : ${res.category.name} (${res.confidence}%)`;
+      const allMgrs = DATA.staff.filter(s => s.is_manager_alert && s.id !== "agaspar").map(s => s.name);
+      document.getElementById("liveManager").textContent = "TOUS LES MANAGERS ACTIFS";
+      document.getElementById("liveSupervisors").textContent = allMgrs.join(", ");
+      document.getElementById("liveTechList").innerHTML = '<span class="pill pill-danger">En attente de prise en main par un manager</span>';
+      alertBox.style.display = "block";
+    } else {
+      const c = res.category;
+      const catPill = document.getElementById("liveCatPill");
+      catPill.textContent = `${c.emoji} ${c.name}`;
+      catPill.className = pillClassForColor(c.color_family);
+      document.getElementById("liveSubcat").textContent = res.subcategory;
+      document.getElementById("liveManager").textContent = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
+      document.getElementById("liveSupervisors").textContent = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
+      document.getElementById("liveTechList").innerHTML = c.team_member_ids
+        .map(id => `<span class="pill pill-accent">${staffMap[id]?.name || id}</span>`).join("");
+      alertBox.style.display = "none";
+    }
+    return res;
+  }
+
+  ["chatInput", "siteSelect", "zoneSelect", "thresholdSlider"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      if (id === "siteSelect") refreshZoneDropdown();
+      updateLiveBrain();
+    });
+  });
+
+  // Quick Scenario Chips
+  document.querySelectorAll("#quickScenarios .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.getElementById("siteSelect").value = chip.dataset.site;
+      refreshZoneDropdown();
+      document.getElementById("zoneSelect").value = chip.dataset.zone;
+      document.getElementById("chatInput").value = chip.dataset.msg;
+      if (!document.getElementById("contactInput").value) {
+        document.getElementById("contactInput").value = "Camille Martin - 4582";
+      }
+      updateLiveBrain();
+    });
+  });
+
+  // Photo attachment
+  document.getElementById("photoInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      pendingPhotoDataUrl = ev.target.result;
+      const bar = document.getElementById("photoPreviewBar");
+      bar.style.display = "block";
+      bar.textContent = `📎 Photo jointe prête : ${file.name}`;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Submit Chat -> Unified Intervention
+  document.getElementById("sendChatBtn").addEventListener("click", () => {
+    const txt = document.getElementById("chatInput").value.trim();
+    if (!txt) return;
+
+    const siteSel = document.getElementById("siteSelect");
+    const zoneSel = document.getElementById("zoneSelect");
+    const localInp = document.getElementById("localInput");
+    const contactInp = document.getElementById("contactInput");
+
+    appendChat("user", txt);
+    const res = classifyRequest(txt, siteSel.value, zoneSel.value);
+
+    // Step-by-step conversational check if Site or Contact is missing
+    if (!siteSel.value && !res.loc.siteExplicitOrDetected) {
+      appendChat("bot", "📍 Sur quel bâtiment se situe l'intervention ? Sélectionne **Philharmonie (PP)** ou **Cité de la Musique (CM)** juste au-dessus puis reclique sur Envoyer.");
+      siteSel.focus();
+      return;
+    }
+    if (!contactInp.value.trim() && !res.loc.phoneHint) {
+      appendChat("bot", "☎️ Peux-tu préciser ton **Nom, Prénom et les 4 derniers chiffres de ton poste téléphonique** dans le champ Contact ci-dessus pour que le technicien puisse te joindre ?");
+      contactInp.focus();
+      return;
+    }
+
+    const finalSite = siteSel.value || res.loc.site;
+    const finalZone = zoneSel.value || res.loc.zone;
+    const finalLocal = localInp.value.trim() || res.loc.localHint || "";
+    const finalContact = contactInp.value.trim() || res.loc.phoneHint || "Poste interne";
+    const nextNum = 2322 + interventions.filter(x => Number(x.id.split("-")[1]) >= 2322).length;
+    const newId = `DTSE-${nextNum}`;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("fr-FR") + " - " + now.toTimeString().slice(0, 5);
+    const reqService = currentProfile.type === "req" ? currentProfile.id : "Portail ALLO DTSE (" + currentProfile.label.split("—")[0].trim() + ")";
+
+    const newTicket = {
+      id: newId,
+      created_at: dateStr,
+      site: finalSite,
+      site_name: finalSite === "PP" ? "Philharmonie de Paris" : "Cité de la Musique",
+      zone: finalZone,
+      local: finalLocal,
+      category_id: res.categoryId,
+      subcategory: res.subcategory,
+      description: txt,
+      requester_service: reqService,
+      contact: finalContact,
+      status: res.isFallback ? "À qualifier" : "En attente",
+      manager_id: res.isFallback ? "ALL_MANAGERS" : res.category.lead_manager_id,
+      supervisor_ids: res.isFallback ? DATA.staff.filter(s => s.is_manager_alert).map(s => s.id) : res.category.supervisor_ids,
+      technician_id: null,
+      confidence: res.confidence,
+      fallback_all_managers: res.isFallback,
+      photo: pendingPhotoDataUrl,
+      comments: [{
+        author: "Chatbot ALLO DTSE",
+        date: dateStr,
+        text: res.isFallback
+          ? `Confiance IA (${res.confidence}%) sous le seuil (${res.threshold}%). Alerte envoyée à tous les managers actifs.`
+          : `Classé automatiquement (${res.confidence}%) en ${res.category.name} > ${res.subcategory}.`
+      }]
+    };
+
+    interventions.unshift(newTicket);
+    saveInterventions();
+
+    if (res.isFallback) {
+      appendChat("bot",
+        `⚠️ Intervention **${newId}** créée en statut **À qualifier** !\n` +
+        `Ta demande sort des cas standards ou concerne plusieurs pôles (confiance ${res.confidence}%).\n` +
+        `👉 Elle vient d'être transmise simultanément à **tous les managers DTSE / Engie / Millenium** pour prise en charge immédiate.`
+      );
+    } else {
+      const mgrName = staffMap[res.category.lead_manager_id]?.name;
+      appendChat("bot",
+        `✅ Intervention **${newId}** créée et transmise sans délai !\n` +
+        `• **Bâtiment / Zone :** ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n` +
+        `• **Catégorie :** ${res.category.emoji} ${res.category.name} ➔ *${res.subcategory}* (${res.confidence}%)\n` +
+        `• **Responsable alerté :** ${mgrName} (${res.category.pole})`
+      );
+    }
+
+    document.getElementById("chatInput").value = "";
+    pendingPhotoDataUrl = null;
+    document.getElementById("photoPreviewBar").style.display = "none";
+    updateLiveBrain();
+  });
+
+  document.getElementById("resetChatBtn").addEventListener("click", () => {
+    document.getElementById("chatInput").value = "";
+    document.getElementById("localInput").value = "";
+    initChatWelcome();
+    updateLiveBrain();
+  });
+
+  // QR Code URL or Simulator
+  function applyQrZone(qrCode) {
+    const z = DATA.zones.find(x => x.qr === qrCode);
+    if (!z) return;
+    document.getElementById("siteSelect").value = z.site;
+    refreshZoneDropdown();
+    document.getElementById("zoneSelect").value = z.name;
+    document.querySelector('[data-tab="tab-chat"]').click();
+    appendChat("bot", `📱 **QR Code Zone détecté (${z.qr})** : Bâtiment pré-rempli sur **${z.site_name}** — Zone **${z.name}**. Que se passe-t-il dans cette zone ?`);
+    updateLiveBrain();
+  }
+
+  document.getElementById("qrSimBtn").addEventListener("click", () => {
+    const sample = DATA.zones[Math.floor(Math.random() * DATA.zones.length)];
+    applyQrZone(sample.qr);
+  });
+
+  const urlQr = new URLSearchParams(window.location.search).get("qr");
+  if (urlQr) applyQrZone(urlQr);
+
+  // =========================================================================
+  // TAB 2: RENDER INTERVENTIONS & MODAL QUALIFICATION
+  // =========================================================================
+  function updateFallbackBadge() {
+    const cnt = interventions.filter(t => t.status === "À qualifier").length;
+    const b = document.getElementById("fallbackBadge");
+    b.style.display = cnt > 0 ? "inline-block" : "none";
+    b.textContent = cnt;
+  }
+  updateFallbackBadge();
+
+  function statusPillHtml(st) {
+    if (st === "À qualifier") return `<span class="pill pill-danger">⚠️ À qualifier</span>`;
+    if (st === "En attente") return `<span class="pill pill-yellow">⏳ En attente</span>`;
+    if (st === "Planifiée") return `<span class="pill pill-accent">📅 Planifiée</span>`;
+    if (st === "En cours") return `<span class="pill pill-purple">🔧 En cours</span>`;
+    if (st === "Clôturée") return `<span class="pill pill-green">✅ Clôturée</span>`;
+    return `<span class="pill pill-danger">✕ Refusée</span>`;
+  }
+
+  function renderInterventions() {
+    const q = normalizeText(document.getElementById("searchFilter").value);
+    const siteF = document.getElementById("siteFilter").value;
+    const statF = document.getElementById("statusFilter").value;
+    const catF = document.getElementById("catFilter").value;
+    const myOnly = document.getElementById("myScopeOnly").checked;
+
+    const filtered = interventions.filter(t => {
+      if (siteF !== "ALL" && t.site !== siteF) return false;
+      if (statF !== "ALL" && t.status !== statF) return false;
+      if (catF !== "ALL" && t.category_id !== catF) return false;
+      if (myOnly) {
+        if (currentProfile.type === "req" && t.requester_service !== currentProfile.id) return false;
+        if (currentProfile.type === "staff" && currentProfile.id !== "agaspar") {
+          const c = catMap[t.category_id];
+          const involved = t.fallback_all_managers ||
+            t.manager_id === currentProfile.id ||
+            t.technician_id === currentProfile.id ||
+            (t.supervisor_ids || []).includes(currentProfile.id) ||
+            (c && c.team_member_ids.includes(currentProfile.id));
+          if (!involved) return false;
+        }
+      }
+      if (q) {
+        const hay = normalizeText(`${t.id} ${t.zone} ${t.local} ${t.description} ${t.requester_service} ${t.contact} ${t.subcategory}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("listCountLabel").textContent = `${filtered.length} intervention(s) affichée(s)`;
+    const tbody = document.getElementById("interventionsTbody");
+    tbody.innerHTML = filtered.slice(0, 100).map(t => {
+      const c = catMap[t.category_id] || DATA.categories[0];
+      const mgr = t.fallback_all_managers ? "Tous les managers" : (staffMap[t.manager_id]?.name || t.manager_id);
+      const tech = t.technician_id ? (staffMap[t.technician_id]?.name || t.technician_id) : "Non assigné";
+      return `<tr class="clickable-row" data-id="${t.id}">
+        <td><strong>${t.id}</strong></td>
+        <td style="white-space:nowrap;color:var(--text-muted);">${t.created_at}</td>
+        <td><strong>${t.site}</strong> • ${t.zone}${t.local ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">${t.local}</span>` : ""}</td>
+        <td>
+          ${t.fallback_all_managers ? `<span class="pill pill-danger">⚠️ Multi-pôles / À qualifier</span>` : `<span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span>`}
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">${t.subcategory}</div>
+        </td>
+        <td style="max-width:310px;">
+          <div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${t.requester_service} • ${t.contact}</div>
+        </td>
+        <td>
+          <strong>${mgr}</strong>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Tech : ${tech}</div>
+        </td>
+        <td>${statusPillHtml(t.status)}</td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("tr.clickable-row").forEach(row => {
+      row.addEventListener("click", () => openTicketModal(row.dataset.id));
+    });
+  }
+
+  ["searchFilter", "siteFilter", "statusFilter", "catFilter", "myScopeOnly"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderInterventions);
+  });
+
+  function openTicketModal(ticketId) {
+    const t = interventions.find(x => x.id === ticketId);
+    if (!t) return;
+    const c = catMap[t.category_id] || DATA.categories[0];
+    document.getElementById("modalTitle").textContent = `${t.id} — ${t.site_name} (${t.zone})`;
+
+    const catOptions = DATA.categories
+      .filter(cat => cat.site_restriction === "ALL" || cat.site_restriction === t.site)
+      .map(cat => `<option value="${cat.id}" ${cat.id === t.category_id ? "selected" : ""}>${cat.emoji} ${cat.name}</option>`).join("");
+
+    const eligibleTechs = c.team_member_ids.map(id => staffMap[id]).filter(Boolean);
+    const techOptions = `<option value="">-- Non assigné --</option>` +
+      eligibleTechs.map(s => `<option value="${s.id}" ${s.id === t.technician_id ? "selected" : ""}>${s.name} (${s.role})</option>`).join("");
+
+    const statuses = ["À qualifier", "En attente", "Planifiée", "En cours", "Clôturée", "Refusée"];
+    const statusOptions = statuses.map(st => `<option value="${st}" ${st === t.status ? "selected" : ""}>${st}</option>`).join("");
+
+    const body = document.getElementById("modalBody");
+    body.innerHTML = `
+      <div style="padding:0.8rem;background:var(--bg-elevated);border-radius:10px;border:1px solid var(--border);white-space:pre-line;font-size:0.86rem;">${t.description.replace(/</g, "&lt;")}</div>
+      ${t.photo ? `<img src="${t.photo}" alt="Photo jointe" style="max-height:180px;border-radius:8px;border:1px solid var(--border);" />` : ""}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;font-size:0.82rem;">
+        <div><span style="color:var(--text-muted);">Service demandeur :</span><br><strong>${t.requester_service}</strong></div>
+        <div><span style="color:var(--text-muted);">Contact & Poste :</span><br><strong>${t.contact}</strong></div>
+        <div><span style="color:var(--text-muted);">Localisation :</span><br><strong>${t.site} • ${t.zone} ${t.local ? "— " + t.local : ""}</strong></div>
+        <div><span style="color:var(--text-muted);">Créée le :</span><br><strong>${t.created_at}</strong></div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);" />
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;">
+        <div>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Catégorie (requalification manager)</label>
+          <select id="modCat" style="width:100%;margin-top:3px;">${catOptions}</select>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Technicien / Intervenant assigné</label>
+          <select id="modTech" style="width:100%;margin-top:3px;">${techOptions}</select>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Statut unifié</label>
+          <select id="modStatus" style="width:100%;margin-top:3px;">${statusOptions}</select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary" id="saveTicketChangesBtn">💾 Enregistrer l'assignation & le statut</button>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:0.75rem;">
+        <strong style="font-size:0.83rem;">💬 Échanges & Suivi temps réel (${(t.comments || []).length})</strong>
+        <div style="margin-top:0.5rem;display:grid;gap:0.4rem;max-height:150px;overflow-y:auto;">
+          ${(t.comments || []).map(cm => `<div style="font-size:0.8rem;padding:0.45rem 0.65rem;background:var(--bg-elevated);border-radius:8px;"><strong>${cm.author}</strong> <span style="color:var(--text-muted);font-size:0.72rem;">(${cm.date})</span><br>${cm.text.replace(/</g, "&lt;")}</div>`).join("") || '<span style="font-size:0.78rem;color:var(--text-muted);">Aucun commentaire pour le moment.</span>'}
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.6rem;">
+          <input type="text" id="modCommentInput" placeholder="Ajouter un message pour le demandeur ou le technicien..." style="flex:1;" />
+          <button class="btn" id="addCommentBtn">Publier</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("modCat").addEventListener("change", e => {
+      const newC = catMap[e.target.value];
+      const techSel = document.getElementById("modTech");
+      techSel.innerHTML = `<option value="">-- Non assigné --</option>` +
+        newC.team_member_ids.map(id => `<option value="${id}">${staffMap[id]?.name || id}</option>`).join("");
+    });
+
+    document.getElementById("saveTicketChangesBtn").addEventListener("click", () => {
+      const newCatId = document.getElementById("modCat").value;
+      const newC = catMap[newCatId];
+      t.category_id = newCatId;
+      t.manager_id = newC.lead_manager_id;
+      t.supervisor_ids = newC.supervisor_ids;
+      t.technician_id = document.getElementById("modTech").value || null;
+      t.status = document.getElementById("modStatus").value;
+      if (t.status !== "À qualifier") t.fallback_all_managers = false;
+      if (t.technician_id && t.status === "En attente") t.status = "Planifiée";
+      saveInterventions();
+      renderInterventions();
+      document.getElementById("ticketModal").classList.remove("open");
+    });
+
+    document.getElementById("addCommentBtn").addEventListener("click", () => {
+      const inp = document.getElementById("modCommentInput");
+      if (!inp.value.trim()) return;
+      const now = new Date();
+      t.comments = t.comments || [];
+      t.comments.push({
+        author: currentProfile.label.split("—")[0].trim(),
+        date: now.toLocaleDateString("fr-FR") + " - " + now.toTimeString().slice(0, 5),
+        text: inp.value.trim()
+      });
+      saveInterventions();
+      openTicketModal(t.id);
+    });
+
+    document.getElementById("ticketModal").classList.add("open");
+  }
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    document.getElementById("ticketModal").classList.remove("open");
+  });
+
+  // =========================================================================
+  // TAB 3 & TAB 4: ORG CHART, ZONES & ANALYTICS
+  // =========================================================================
+  function renderOrgAndZones() {
+    const container = document.getElementById("orgCardsContainer");
+    container.innerHTML = DATA.categories.map(c => {
+      const mgr = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
+      const sups = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
+      const techs = c.team_member_ids.map(id => staffMap[id]?.name || id).join(", ");
+      return `<div class="card">
+        <div class="card-header">
+          <h2><span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span></h2>
+          <span style="font-size:0.75rem;color:var(--text-muted);">${c.subcategories.length} sous-cat.</span>
+        </div>
+        <div class="card-body" style="font-size:0.82rem;display:grid;gap:0.45rem;">
+          <div><strong>Manager direct :</strong> ${mgr}</div>
+          <div><strong>Chaîne hiérarchique :</strong> ${sups}</div>
+          <div><strong>Équipe / Techniciens :</strong> ${techs}</div>
+          <details style="margin-top:4px;">
+            <summary style="cursor:pointer;color:var(--accent);font-weight:600;">Voir les ${c.subcategories.length} sous-catégories</summary>
+            <div style="margin-top:6px;color:var(--text-muted);font-size:0.77rem;">• ${c.subcategories.join("<br>• ")}</div>
+          </details>
+        </div>
+      </div>`;
+    }).join("");
+
+    document.getElementById("zonesTbody").innerHTML = DATA.zones.map(z => `
+      <tr>
+        <td><strong>${z.site}</strong> — ${z.site_name}</td>
+        <td><strong>${z.name}</strong></td>
+        <td><code>${z.qr}</code></td>
+        <td><button class="btn qr-jump-btn" data-qr="${z.qr}" style="font-size:0.75rem;">📱 Tester ce QR dans le Chatbot</button></td>
+      </tr>
+    `).join("");
+
+    document.querySelectorAll(".qr-jump-btn").forEach(b => {
+      b.addEventListener("click", () => applyQrZone(b.dataset.qr));
+    });
+  }
+
+  function renderAnalytics() {
+    const st = DATA.historical_stats;
+    document.getElementById("kpiContainer").innerHTML = `
+      <div class="kpi-card">
+        <div class="kv-label" style="font-size:0.78rem;">Historique analysé</div>
+        <div class="kpi-val">${st.total_tickets.toLocaleString("fr-FR")}</div>
+        <div class="kpi-sub">PP : ${st.pp_tickets} • CM : ${st.cm_tickets}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kv-label" style="font-size:0.78rem;">Gain Sas Demande ➔ Intervention</div>
+        <div class="kpi-val" style="color:var(--green);">-14,9 h</div>
+        <div class="kpi-sub">Délai médian d'acceptation supprimé (moy. 123,9 h)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kv-label" style="font-size:0.78rem;">Erreurs PP/CM & Rejets évités</div>
+        <div class="kpi-val" style="color:var(--orange);">${st.rejected_count + st.site_mismatch_errors_detected}</div>
+        <div class="kpi-sub">${st.rejected_count} rejets + ${st.site_mismatch_errors_detected} erreurs croisées Site/Catégorie</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kv-label" style="font-size:0.78rem;">Précision Classifieur Embarqué</div>
+        <div class="kpi-val" style="color:var(--accent);">${MODEL.meta.training_accuracy_pct} %</div>
+        <div class="kpi-sub">Sur ${st.clean_training_count} tickets propres • 124 sous-catégories</div>
+      </div>
+    `;
+  }
+
+  // Export buttons
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(interventions, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "allo-dtse-interventions.json";
+    a.click();
+  });
+
+  document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    const headers = ["ID", "Date", "Site", "Zone", "Local", "Categorie", "Sous_categorie", "Statut", "Manager", "Technicien", "Service_Demandeur", "Contact", "Description"];
+    const rows = interventions.map(t => [
+      t.id, t.created_at, t.site, t.zone, t.local, catMap[t.category_id]?.name || t.category_id,
+      t.subcategory, t.status, staffMap[t.manager_id]?.name || t.manager_id,
+      staffMap[t.technician_id]?.name || "", t.requester_service, t.contact,
+      (t.description || "").replace(/\r?\n/g, " ")
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+    const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "allo-dtse-export.csv";
+    a.click();
+  });
+
+  document.getElementById("resetStorageBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    interventions = DATA.seed_interventions.slice();
+    updateFallbackBadge();
+    renderAnalytics();
+    alert("Base locale réinitialisée sur les 75 dernières interventions historiques.");
+  });
+})();
+</script>
+</body>
+</html>
