@@ -3,1573 +3,1419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALLO DTSE — Mascottes Interactives & GMAO | Philharmonie & Cité de la Musique</title>
+  <title>ALLO DTSE — Mascottes Interactives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Palette inspirée des 4 personnages DTSE : Bois Guitare (#9e5b31 / #c47a46), Cuivre Doré (#e3ae32 / #b88214), Clavier Piano (#1c1d21), Fond Studio (#f8f9fb) */
+    /* Univers inspiré des 4 bonhommes instruments DTSE :
+       - Bois de guitare chaleureux (#9e5b31 / #c87d4b)
+       - Cuivre doré brillant (#e5b035 / #b88014)
+       - Clavier noir/ivoire ludique (#1e2026 / #ffffff)
+       - Studio doux et aéré (#f7f8fc) */
     :root[data-theme="light"] {
-      --bg: #f4f5f8;
-      --bg-stage: #ffffff;
-      --bg-card: #ffffff;
-      --bg-elevated: #f1f3f7;
-      --bg-input: #f8f9fc;
-      --text: #1c1d21;
-      --text-muted: #5c6270;
-      --border: #dfe3ec;
-      --accent: #b88214;
-      --accent-strong: #9e5b31;
-      --accent-soft: rgba(227, 174, 50, 0.16);
-      --brass: #d99b26;
-      --brass-bg: rgba(217, 155, 38, 0.15);
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef1f7;
+      --ink: #1e2026;
+      --muted: #687082;
+      --line: rgba(30, 32, 38, 0.09);
+      --gold: #e5b035;
+      --gold-deep: #b57c10;
       --wood: #9e5b31;
-      --wood-bg: rgba(158, 91, 49, 0.14);
-      --piano: #1c1d21;
-      --piano-bg: rgba(28, 29, 33, 0.1);
-      --green: #15803d;
-      --green-bg: rgba(21, 128, 61, 0.13);
-      --danger: #b91c1c;
-      --danger-bg: rgba(185, 28, 28, 0.13);
-      --shadow: 0 14px 36px rgba(28, 29, 33, 0.08);
+      --wood-soft: rgba(158, 91, 49, 0.13);
+      --gold-soft: rgba(229, 176, 53, 0.18);
+      --green: #16803c;
+      --green-soft: rgba(22, 128, 60, 0.13);
+      --danger: #c62828;
+      --danger-soft: rgba(198, 40, 40, 0.13);
+      --bubble-shadow: 0 14px 34px rgba(30, 32, 38, 0.09);
     }
     :root[data-theme="dark"] {
-      --bg: #111318;
-      --bg-stage: #171a21;
-      --bg-card: #191c24;
-      --bg-elevated: #222631;
-      --bg-input: #12151c;
-      --text: #f8fafc;
-      --text-muted: #9aa2b2;
-      --border: #2c3140;
-      --accent: #e5b338;
-      --accent-strong: #d4884a;
-      --accent-soft: rgba(229, 179, 56, 0.15);
-      --brass: #e5b338;
-      --brass-bg: rgba(229, 179, 56, 0.16);
-      --wood: #d4884a;
-      --wood-bg: rgba(212, 136, 74, 0.16);
-      --piano: #e2e8f0;
-      --piano-bg: rgba(226, 232, 240, 0.12);
+      --bg: #111319;
+      --surface: #181b23;
+      --surface-soft: #222632;
+      --ink: #f8fafc;
+      --muted: #9aa2b4;
+      --line: rgba(248, 250, 252, 0.1);
+      --gold: #f0be3e;
+      --gold-deep: #f0be3e;
+      --wood: #d68952;
+      --wood-soft: rgba(214, 137, 82, 0.16);
+      --gold-soft: rgba(240, 190, 62, 0.16);
       --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.15);
+      --green-soft: rgba(52, 211, 153, 0.16);
       --danger: #f87171;
-      --danger-bg: rgba(248, 113, 113, 0.16);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --bubble-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      color: var(--ink);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .bubble-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
     }
 
-    header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1.25rem;
+    /* Ultra-clean minimal top bar */
+    .topbar {
+      padding: 0.65rem 1.2rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      gap: 0.6rem;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-logo-img {
-      height: 40px;
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mini img {
+      height: 36px;
       width: auto;
-      max-width: 155px;
       object-fit: contain;
-      border-radius: 9px;
+      border-radius: 10px;
       background: #ffffff;
-      padding: 3px 7px;
-      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border: 1px solid var(--line);
     }
-    .brand-title h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-title p { font-size: 0.73rem; color: var(--text-muted); }
-
-    .header-controls { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-    select, input, textarea, button {
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-    select, input, textarea {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.45rem 0.68rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+    .brand-mini span {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
     }
 
-    .btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.82rem;
-      border-radius: 9px;
-      cursor: pointer;
+    .top-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .ghost-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.42rem 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      transition: all 0.15s ease;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-    }
-    .btn:hover { border-color: var(--accent); }
-    .btn-primary {
-      background: linear-gradient(135deg, #d99b26, #9e5b31);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 12px rgba(158, 91, 49, 0.25);
-    }
-    .btn-primary:hover { filter: brightness(1.06); }
-
-    .nav-tabs {
-      display: flex;
       gap: 0.35rem;
-      padding: 0.55rem 1.25rem;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 0.46rem 0.88rem;
-      border-radius: 9px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
+    .ghost-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
-    .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--text);
-      border-color: var(--accent);
+    .ghost-btn.active-toggle {
+      background: var(--gold-soft);
+      border-color: var(--gold);
     }
-    .badge-count {
+    .dot-alert {
       background: var(--danger);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
       padding: 1px 6px;
-      border-radius: 99px;
-      margin-left: 4px;
+      border-radius: 999px;
     }
 
-    main { flex: 1; padding: 1.15rem 1.25rem; max-width: 1480px; width: 100%; margin: 0 auto; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Hero Focus Layout: Giant Animated Logo + Bubble in Center | Side Indices & Expandable Panels */
-    .hero-side-layout {
-      display: grid;
-      grid-template-columns: 1.55fr 0.95fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
-    @media (max-width: 1120px) {
-      .hero-side-layout { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .card-header {
-      padding: 0.85rem 1.05rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .card-header h2 { font-size: 0.95rem; font-weight: 700; }
-    .card-body { padding: 1rem 1.05rem; }
-
-    /* Giant Animated Logo Stage + Bubble Above */
-    .logo-hero-stage {
-      background: radial-gradient(circle at 50% 65%, rgba(227, 174, 50, 0.14), rgba(158, 91, 49, 0.05) 55%, var(--bg-stage) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 1.15rem 1.25rem 1.1rem;
+    /* Main Hero Stage: Almost ONLY the speech bubble + giant animated logo + input */
+    .hero-main {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.85rem;
+      justify-content: center;
+      padding: 0.35rem 1.15rem 1.25rem;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 0.65rem;
     }
 
-    .speech-bubble {
+    /* True Comic / Cartoon Speech Bubble with tail pointing to the characters */
+    .comic-bubble {
       position: relative;
+      background: var(--surface);
+      border: 2.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 0.95rem 1.25rem 1.05rem;
+      max-width: 680px;
       width: 100%;
-      max-width: 760px;
-      background: var(--bg-card);
-      border: 2px solid var(--brass);
-      border-radius: 18px;
-      padding: 0.95rem 1.15rem;
-      box-shadow: 0 10px 26px rgba(28, 29, 33, 0.12);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      box-shadow: var(--bubble-shadow);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
-    .speech-bubble.fallback-mode {
+    .comic-bubble.is-fallback {
       border-color: var(--danger);
-      background: rgba(185, 28, 28, 0.06);
+      background: var(--surface);
     }
-    .speech-bubble.success-mode {
+    .comic-bubble.is-success {
       border-color: var(--green);
-      background: rgba(21, 128, 61, 0.05);
     }
-    .speech-bubble::after {
+    /* Outer tail border */
+    .comic-bubble::before {
       content: "";
       position: absolute;
-      bottom: -13px;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 16px 16px 0;
+      border-style: solid;
+      border-color: var(--gold) transparent transparent transparent;
+    }
+    .comic-bubble.is-fallback::before {
+      border-color: var(--danger) transparent transparent transparent;
+    }
+    .comic-bubble.is-success::before {
+      border-color: var(--green) transparent transparent transparent;
+    }
+    /* Inner tail fill */
+    .comic-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -12.5px;
       left: 50%;
       transform: translateX(-50%);
       border-width: 13px 13px 0;
       border-style: solid;
-      border-color: var(--brass) transparent transparent transparent;
+      border-color: var(--surface) transparent transparent transparent;
     }
-    .speech-bubble.fallback-mode::after {
-      border-color: var(--danger) transparent transparent transparent;
-    }
-    .speech-bubble.success-mode::after {
-      border-color: var(--green) transparent transparent transparent;
-    }
-    .bubble-top {
+
+    .bubble-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      margin-bottom: 0.3rem;
     }
-    .bubble-text {
-      font-size: 0.94rem;
+    .bubble-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wood);
+    }
+    .bubble-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    .comic-bubble.is-fallback .bubble-pill {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .comic-bubble.is-success .bubble-pill {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .bubble-message {
+      font-size: 0.96rem;
       font-weight: 500;
+      line-height: 1.48;
       white-space: pre-line;
-      color: var(--text);
+      color: var(--ink);
     }
 
-    .giant-logo-box {
+    /* Giant Animated Logo right beneath the bubble tail */
+    .logo-canvas {
       position: relative;
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       aspect-ratio: 16 / 8.2;
-      border-radius: 16px;
+      border-radius: 26px;
       overflow: hidden;
       background: #ffffff;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 30px rgba(28, 29, 33, 0.12);
+      border: 2px solid var(--line);
+      box-shadow: 0 18px 44px rgba(30, 32, 38, 0.11);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 0.25rem;
     }
-    .giant-logo-media {
+    .logo-media {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .giant-logo-box.is-thinking .giant-logo-media { transform: scale(1.02); }
-    .giant-logo-box.is-alert .giant-logo-media { filter: drop-shadow(0 0 14px rgba(185, 28, 28, 0.35)); }
+    .logo-canvas.bounce .logo-media { transform: scale(1.022); }
+    .logo-canvas.alert .logo-media { filter: drop-shadow(0 0 16px rgba(198, 40, 40, 0.32)); }
 
-    .media-pill-tag {
+    .tiny-media-controls {
       position: absolute;
       bottom: 10px;
-      right: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: rgba(28, 29, 33, 0.82);
-      color: #ffffff;
-    }
-
-    .quick-chips {
+      right: 12px;
       display: flex;
-      gap: 0.38rem;
-      flex-wrap: wrap;
-      padding: 0.65rem 1.05rem;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+      gap: 0.35rem;
+      opacity: 0.72;
+      transition: opacity 0.15s ease;
     }
-    .chip {
-      font-size: 0.74rem;
-      padding: 0.3rem 0.62rem;
-      border-radius: 99px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+    .logo-canvas:hover .tiny-media-controls { opacity: 1; }
+    .tiny-badge {
+      background: rgba(30, 32, 38, 0.72);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.69rem;
+      font-weight: 600;
       cursor: pointer;
-      color: var(--text-muted);
-      transition: 0.15s;
     }
-    .chip:hover { color: var(--accent-strong); border-color: var(--accent); }
 
-    .chat-form-bar {
-      padding: 0.95rem 1.05rem;
+    /* Composer: Clean input bar + collapsible extra fields */
+    .composer-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 0.65rem 0.75rem;
+      box-shadow: var(--bubble-shadow);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      background: var(--bg-card);
-    }
-    .chat-meta-inputs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 0.5rem;
     }
-    .chat-input-row { display: flex; gap: 0.5rem; align-items: stretch; }
-    .chat-input-row textarea {
-      flex: 1;
-      resize: none;
-      height: 56px;
-      padding: 0.55rem 0.75rem;
-    }
-
-    /* Side Column: Confidence Indices + Expandable Details Drawer */
-    .side-stack { display: flex; flex-direction: column; gap: 1rem; }
-    .kv-row {
+    .composer-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 0.48rem 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.83rem;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
-    .kv-row:last-child { border-bottom: none; }
-    .kv-label { color: var(--text-muted); }
-
-    .pill {
+    .composer-row input[type="text"] {
+      flex: 1;
+      background: var(--bg);
+      border: 1.5px solid transparent;
+      border-radius: 15px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .composer-row input[type="text"]:focus {
+      background: var(--surface);
+      border-color: var(--gold);
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.28rem;
-      padding: 0.22rem 0.55rem;
-      border-radius: 7px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
     }
-    .pill-yellow { background: var(--brass-bg); color: var(--accent-strong); }
-    :root[data-theme="dark"] .pill-yellow { color: var(--brass); }
-    .pill-orange { background: var(--wood-bg); color: var(--wood); }
-    .pill-green { background: var(--green-bg); color: var(--green); }
-    .pill-danger { background: var(--danger-bg); color: var(--danger); }
-    .pill-piano { background: var(--piano-bg); color: var(--piano); }
-    .pill-accent { background: var(--accent-soft); color: var(--accent-strong); }
-    :root[data-theme="dark"] .pill-accent { color: var(--accent); }
-
-    .conf-bar-wrap {
-      height: 9px;
-      background: var(--bg-input);
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 0.35rem 0 0.75rem;
-      border: 1px solid var(--border);
-    }
-    .conf-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
-
-    /* Expandable drawer on demand */
-    .expandable-drawer {
-      display: none;
-      margin-top: 0.8rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
-    }
-    .expandable-drawer.open { display: block; }
-    .mini-feed {
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-    .feed-item {
-      padding: 0.62rem 0.72rem;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.79rem;
+    .icon-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .send-btn {
+      height: 40px;
+      padding: 0 1.05rem;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #e5b035, #9e5b31);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(158, 91, 49, 0.25);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .feed-item:hover { border-color: var(--accent); }
-    .feed-item-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
+    .send-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
 
-    /* Tables & Filters */
-    .filters-bar {
+    /* Optional extra fields hidden until toggled */
+    .extra-fields {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.45rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--line);
+    }
+    .extra-fields.open { display: grid; }
+    .extra-fields select, .extra-fields input {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.8rem;
+      color: var(--ink);
+      outline: none;
+      width: 100%;
+    }
+
+    .subtle-hint-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 0 0.2rem;
     }
-    .filters-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .link-chip {
+      background: none;
+      border: none;
+      color: var(--wood);
+      font-weight: 700;
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Hidden / Collapsible Side & Full Workspace Drawer */
+    .workspace-drawer {
+      display: none;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto 2rem;
+      padding: 0 1.2rem;
+    }
+    .workspace-drawer.open { display: block; }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .drawer-grid { grid-template-columns: 1fr; } }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--bubble-shadow);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .panel-header h3 { font-size: 0.95rem; font-weight: 700; }
+
+    .kv-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.82rem;
+      gap: 0.5rem;
+    }
+    .kv-line:last-child { border-bottom: none; }
+    .kv-key { color: var(--muted); }
+
+    .bar-track {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.3rem 0 0.65rem;
+    }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+
+    .sub-nav {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .sub-tab {
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+
+    .table-scroll { overflow-x: auto; max-height: 430px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td {
-      padding: 0.68rem 0.78rem;
+      padding: 0.58rem 0.65rem;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
     th {
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.75rem;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.72rem;
       text-transform: uppercase;
+      position: sticky;
+      top: 0;
     }
-    tr.clickable-row { cursor: pointer; transition: background 0.12s; }
-    tr.clickable-row:hover { background: var(--bg-elevated); }
+    tr.row-click { cursor: pointer; }
+    tr.row-click:hover { background: var(--surface-soft); }
 
-    .kpi-grid {
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .tag-gold { background: var(--gold-soft); color: var(--ink); }
+    .tag-wood { background: var(--wood-soft); color: var(--wood); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
     }
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+    .kpi-box {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 0.75rem 0.85rem;
     }
-    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 0.2rem; }
-    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .kpi-num { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700; }
 
-    .org-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .modal-backdrop {
+    /* Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(28, 29, 33, 0.65);
+      background: rgba(17, 19, 25, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
       padding: 1rem;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 700px;
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      max-width: 660px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
-      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--bubble-shadow);
+    }
+
+    @media (max-width: 640px) {
+      .comic-bubble { border-radius: 20px; padding: 0.8rem 0.95rem 0.9rem; }
+      .bubble-message { font-size: 0.88rem; }
+      .logo-canvas { aspect-ratio: 16 / 10; border-radius: 20px; }
+      .send-btn { padding: 0 0.82rem; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <img src="testpng.png" alt="Logo ALLO DTSE" class="brand-logo-img" onerror="this.style.display='none';" />
-    <div class="brand-title">
-      <h1>ALLO DTSE</h1>
-      <p>GMAO Unifiée (1 Demande = 1 Intervention) • Philharmonie & Cité de la Musique</p>
+  <header class="topbar">
+    <a class="brand-mini" href="#top" id="homeResetLink">
+      <img src="testpng.png" alt="DTSE" onerror="this.style.display='none';" />
+      <span>ALLO DTSE</span>
+    </a>
+
+    <div class="top-actions">
+      <button class="ghost-btn" id="openDrawerBtn" type="button">
+        <span>✨ Infos & GMAO</span>
+        <span class="dot-alert" id="fallbackBadge" style="display:none;">0</span>
+      </button>
+      <button class="ghost-btn" id="themeBtn" type="button" title="Thème clair / sombre">🌓</button>
     </div>
-  </div>
-  <div class="header-controls">
-    <label style="font-size:0.78rem;color:var(--text-muted);">Profil :</label>
-    <select id="profileSelect" title="Simuler un service demandeur, manager ou technicien"></select>
-    <button class="btn" id="qrSimBtn" title="Simuler le scan d'un QR Code de zone">📱 Scan QR Zone</button>
-    <button class="btn" id="themeBtn">☀️ / 🌙</button>
-  </div>
-</header>
+  </header>
 
-<nav class="nav-tabs">
-  <button class="tab-btn active" data-tab="tab-chat">🎭 Logo Animé & Saisie</button>
-  <button class="tab-btn" data-tab="tab-list">📋 Interventions <span id="fallbackBadge" class="badge-count" style="display:none;">0</span></button>
-  <button class="tab-btn" data-tab="tab-org">🧭 Équipes, Catégories & 32 Zones QR</button>
-  <button class="tab-btn" data-tab="tab-stats">📊 Analytics (2 309 tickets) & Export Hostinger</button>
-</nav>
-
-<main>
-  <!-- TAB 1: GIANT ANIMATED LOGO + BUBBLE + SIDE INDICES + EXPANDABLE BUTTON -->
-  <section id="tab-chat" class="tab-panel active">
-    <div class="hero-side-layout">
-
-      <!-- CENTER / MAIN FOCUS: BUBBLE ABOVE + GIANT ANIMATED LOGO + INPUT -->
-      <div class="card">
-        <div class="card-header">
-          <h2>🎵 Logo Animé ALLO DTSE — Réponse en Bulle & Création Directe</h2>
-          <div style="display:flex;gap:0.4rem;">
-            <button class="btn" id="toggleMotionBtn" style="font-size:0.74rem;" title="Lecture / Pause testmp4.mp4">⏯ Anim</button>
-            <button class="btn" id="resetChatBtn" style="font-size:0.74rem;">↺ Vider</button>
-          </div>
-        </div>
-
-        <div class="quick-chips" id="quickScenarios">
-          <span style="font-size:0.72rem;font-weight:700;align-self:center;margin-right:2px;">Tests :</span>
-          <button class="chip" data-site="PP" data-zone="Niveau -2" data-msg="À la Philharmonie PP au niveau -2, les éclairages de la circulation ne fonctionnent plus.">💡 Éclairage PP</button>
-          <button class="chip" data-site="CM" data-zone="Au Niveau 3" data-msg="La serrure de la porte du bureau PT609 bloque complètement.">🔒 Serrure CM</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 7" data-msg="Pourriez-vous refaire un double de clé pour le bureau 7.11 svp ?">🔑 Double clé PP</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 5" data-msg="Besoin d'installer 6 tables, 12 chaises et 2 paravents au Grand Salon demain avant 14h.">🪑 Mobilier</button>
-          <button class="chip" data-site="PP" data-zone="Extérieur Philharmonie" data-msg="Il y a un graffiti sur le muret ouest et besoin d'un nettoyage.">🧹 Nettoyage</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="J'ai un bug d'accès sur le logiciel SAP comptabilité et mon écran Mac clignote.">⚠️ Hors-cadre</button>
-        </div>
-
-        <div class="logo-hero-stage">
-          <!-- Speech Bubble directly above the giant animated logo -->
-          <div class="speech-bubble" id="mascotBubble">
-            <div class="bubble-top">
-              <strong id="bubbleSpeaker">🎸🎺🎷🎹 DTSE — Réponse directe</strong>
-              <span id="bubbleBadge" class="pill pill-accent">Prêt</span>
-            </div>
-            <div class="bubble-text" id="bubbleText">Bonjour ! Écris ta demande ci-dessous : on détecte le bâtiment, la zone, la catégorie et on crée l'intervention immédiatement. En cas de doute, on alerte tous les managers !</div>
-          </div>
-
-          <!-- Giant Animated Logo (testmp4.mp4 with fallback to testpng.png) -->
-          <div class="giant-logo-box" id="charactersWrap">
-            <video id="mascotVideo" class="giant-logo-media" autoplay loop muted playsinline poster="testpng.png">
-              <source src="testmp4.mp4" type="video/mp4" />
-            </video>
-            <img id="mascotFallbackImg" src="testpng.png" alt="Logo Animé DTSE" class="giant-logo-media" style="display:none;" />
-            <span class="media-pill-tag" id="mediaStatusTag">testmp4.mp4 • Animé</span>
-          </div>
-        </div>
-
-        <div class="chat-form-bar">
-          <div class="chat-meta-inputs">
-            <select id="siteSelect">
-              <option value="">Site : Auto / Choisir *</option>
-              <option value="PP">PP — Philharmonie de Paris</option>
-              <option value="CM">CM — Cité de la Musique</option>
-            </select>
-            <select id="zoneSelect">
-              <option value="">Zone (32 officielles) *</option>
-            </select>
-            <input type="text" id="localInput" placeholder="Local précis (ex: Bureau 1.45, Salons)" />
-            <input type="text" id="contactInput" placeholder="Nom Prénom + Poste 4 chiffres *" />
-          </div>
-          <div class="chat-input-row">
-            <textarea id="chatInput" placeholder="Décris ton besoin ici... Les indices s'affichent sur le côté et la réponse arrive dans la bulle au-dessus du logo."></textarea>
-            <label class="btn" title="Joindre une photo" style="cursor:pointer;">
-              📷 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
-            </label>
-            <button class="btn btn-primary" id="sendChatBtn">Envoyer ➤</button>
-          </div>
-          <div id="photoPreviewBar" style="display:none;font-size:0.76rem;color:var(--green);"></div>
-        </div>
+  <main class="hero-main" id="top">
+    <!-- Speech bubble right above the animated characters -->
+    <div class="comic-bubble" id="mascotBubble">
+      <div class="bubble-head">
+        <span class="bubble-title" id="bubbleSpeaker">🎸🎺🎷🎹 DTSE</span>
+        <span class="bubble-pill" id="bubbleBadge">Prêt</span>
       </div>
-
-      <!-- SIDE COLUMN: CONFIDENCE INDICES + EXPANDABLE DETAILS ON BUTTON CLICK -->
-      <div class="side-stack">
-        <div class="card">
-          <div class="card-header">
-            <h2>📈 Indices de Confiance & Routage</h2>
-            <span class="pill pill-accent" id="modelMetaBadge">IA 95.8%</span>
-          </div>
-          <div class="card-body">
-            <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
-              <span>Indice de confiance IA + Règles</span>
-              <strong id="liveConfText">0 %</strong>
-            </div>
-            <div class="conf-bar-wrap">
-              <div class="conf-bar-fill" id="liveConfBar"></div>
-            </div>
-
-            <div class="kv-row">
-              <span class="kv-label">Seuil Fallback « Tous managers »</span>
-              <div style="display:flex;align-items:center;gap:5px;">
-                <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:76px;" />
-                <strong id="thresholdVal">65%</strong>
-              </div>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Site & Zone</span>
-              <strong id="liveSiteZone" style="text-align:right;">En attente…</strong>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Catégorie prédite</span>
-              <span id="liveCatPill" class="pill pill-accent">—</span>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Sous-catégorie (124)</span>
-              <strong id="liveSubcat" style="text-align:right;font-size:0.79rem;">—</strong>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Manager responsable</span>
-              <strong id="liveManager" style="text-align:right;">—</strong>
-            </div>
-            <div class="kv-row">
-              <span class="kv-label">Supervision</span>
-              <span id="liveSupervisors" style="text-align:right;font-size:0.76rem;color:var(--text-muted);">—</span>
-            </div>
-            <div class="kv-row" style="flex-direction:column;align-items:flex-start;">
-              <span class="kv-label">Équipe / Techniciens éligibles :</span>
-              <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;"></div>
-            </div>
-            <div id="liveFallbackAlert" style="display:none;margin-top:0.7rem;padding:0.65rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.78rem;font-weight:600;">
-              ⚠️ Confiance &lt; seuil : création en « À qualifier » et alerte envoyée à TOUS les managers actifs.
-            </div>
-
-            <!-- Single button to reveal/hide recent interventions & full list shortcut -->
-            <div style="margin-top:0.85rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
-              <button class="btn" id="toggleDetailsBtn" style="flex:1;justify-content:center;">➕ Tout afficher (Dernières fiches)</button>
-              <button class="btn" id="openFullListBtn" style="font-size:0.78rem;">📋 Liste complète</button>
-            </div>
-
-            <div class="expandable-drawer" id="recentDrawer">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:0.8rem;">⚡ Dernières Interventions (1=1)</strong>
-                <span style="font-size:0.72rem;color:var(--text-muted);">Cliquer pour ouvrir</span>
-              </div>
-              <div class="mini-feed" id="recentFeedList"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <div class="bubble-message" id="bubbleText">Salut ! Dis-moi ce qu'il se passe (lieu, problème, poste) et je crée l'intervention direct. Si je ne suis pas sûr, j'alerte tous les managers !</div>
     </div>
-  </section>
 
-  <!-- TAB 2: FULL INTERVENTIONS LIST -->
-  <section id="tab-list" class="tab-panel">
-    <div class="filters-bar">
-      <div class="filters-group">
-        <input type="text" id="searchFilter" placeholder="🔍 Rechercher ID, mot-clé, local, demandeur..." style="min-width:240px;" />
-        <select id="siteFilter">
-          <option value="ALL">Tous les sites (PP & CM)</option>
-          <option value="PP">Philharmonie (PP)</option>
-          <option value="CM">Cité de la Musique (CM)</option>
-        </select>
-        <select id="statusFilter">
-          <option value="ALL">Tous les statuts</option>
-          <option value="À qualifier">⚠️ À qualifier (Tous managers)</option>
-          <option value="En attente">En attente</option>
-          <option value="Planifiée">Planifiée</option>
-          <option value="En cours">En cours</option>
-          <option value="Clôturée">Clôturée</option>
-          <option value="Refusée">Refusée</option>
-        </select>
-        <select id="catFilter">
-          <option value="ALL">Toutes les catégories (11)</option>
-        </select>
-        <label style="font-size:0.8rem;display:flex;align-items:center;gap:4px;cursor:pointer;">
-          <input type="checkbox" id="myScopeOnly" /> Filtrer sur mon profil actif
+    <!-- Giant animated logo -->
+    <div class="logo-canvas" id="charactersWrap">
+      <video id="mascotVideo" class="logo-media" autoplay loop muted playsinline poster="testpng.png">
+        <source src="testmp4.mp4" type="video/mp4" />
+      </video>
+      <img id="mascotFallbackImg" src="testpng.png" alt="Logo Animé DTSE" class="logo-media" style="display:none;" />
+      <div class="tiny-media-controls">
+        <button class="tiny-badge" id="toggleMotionBtn" type="button">⏯</button>
+        <button class="tiny-badge" id="qrSimBtn" type="button">📱 QR</button>
+      </div>
+    </div>
+
+    <!-- Clean composer + collapsible extra fields -->
+    <div class="composer-box">
+      <div class="composer-row">
+        <input type="text" id="chatInput" placeholder="Écris ici ta demande d'intervention (ex: éclairage HS au -2 PP, serrure PT609...)" autocomplete="off" />
+        <label class="icon-btn" title="Ajouter une photo" style="cursor:pointer;">
+          📷 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
         </label>
+        <button class="icon-btn" id="toggleExtraBtn" type="button" title="Site, Zone, Local, Contact">⚙️+</button>
+        <button class="send-btn" id="sendChatBtn" type="button">Envoyer ➤</button>
       </div>
-      <span id="listCountLabel" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;"></span>
-    </div>
 
-    <div class="card">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID Unique</th>
-              <th>Date</th>
-              <th>Site & Zone</th>
-              <th>Catégorie & Sous-catégorie</th>
-              <th>Description & Contact</th>
-              <th>Équipe / Assigné</th>
-              <th>Statut</th>
-            </tr>
-          </thead>
-          <tbody id="interventionsTbody"></tbody>
-        </table>
+      <div class="extra-fields" id="extraFields">
+        <select id="siteSelect">
+          <option value="">Site : Auto</option>
+          <option value="PP">PP — Philharmonie</option>
+          <option value="CM">CM — Cité de la Musique</option>
+        </select>
+        <select id="zoneSelect">
+          <option value="">Zone (32 officielles)</option>
+        </select>
+        <input type="text" id="localInput" placeholder="Local précis (ex: 1.45, PT609)" />
+        <input type="text" id="contactInput" placeholder="Nom + Poste 4 chiffres" />
       </div>
-    </div>
-  </section>
 
-  <!-- TAB 3: ORG CHART & 32 QR ZONES -->
-  <section id="tab-org" class="tab-panel">
-    <div class="org-grid" id="orgCardsContainer"></div>
-    <div class="card">
-      <div class="card-header">
-        <h2>📍 Les 32 Zones Officielles (QR Codes) — Cité de la Musique (17) & Philharmonie (15)</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Site</th>
-              <th>Nom de la Zone</th>
-              <th>Code QR</th>
-              <th>Action Test</th>
-            </tr>
-          </thead>
-          <tbody id="zonesTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <div id="photoPreviewBar" style="display:none;font-size:0.75rem;color:var(--green);padding:0 0.25rem;"></div>
 
-  <!-- TAB 4: ANALYTICS & HOSTINGER EXPORT -->
-  <section id="tab-stats" class="tab-panel">
-    <div class="kpi-grid" id="kpiContainer"></div>
-    <div class="card" style="margin-bottom:1.2rem;">
-      <div class="card-header">
-        <h2>🚀 Export des données & Déploiement GitHub Pages ➔ Hostinger</h2>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="exportJsonBtn">⬇ Exporter JSON</button>
-          <button class="btn" id="exportCsvBtn">⬇ Exporter CSV</button>
-          <button class="btn" id="resetStorageBtn" style="color:var(--danger);">🗑 Réinitialiser démo</button>
+      <div class="subtle-hint-bar">
+        <span id="liveMiniStatus">1 demande = 1 intervention • Confiance : <strong id="liveConfText">0%</strong></span>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button class="link-chip" id="demoLightingChip" type="button">Test éclairage PP</button>
+          <button class="link-chip" id="demoFallbackChip" type="button">Test doute (tous managers)</button>
+          <button class="link-chip" id="clearInputChip" type="button">Effacer</button>
         </div>
       </div>
-      <div class="card-body" style="font-size:0.85rem;color:var(--text-muted);display:grid;gap:0.5rem;">
-        <p><strong style="color:var(--text);">Fichiers à la racine :</strong> <code>index.html</code>, <code>data.js</code>, <code>model_weights.js</code>, <code>testmp4.mp4</code> et <code>testpng.png</code>.</p>
-        <p><strong style="color:var(--text);">Identité visuelle :</strong> Palette calée sur le logo DTSE (bois de guitare, cuivre doré, noir piano et fond studio clair).</p>
+    </div>
+  </main>
+
+  <!-- EXPANDABLE DRAWER: Confidence indices, routing, interventions, teams/zones & analytics -->
+  <section class="workspace-drawer" id="workspaceDrawer">
+    <div class="drawer-grid">
+
+      <!-- Left Drawer Card: Indices de confiance & Routage -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>🎯 Indices & Routage</h3>
+          <span class="tag tag-gold" id="modelMetaBadge">IA 95.8%</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+          <span>Confiance IA + Règles</span>
+          <strong id="drawerConfText">0 %</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="liveConfBar"></div>
+        </div>
+
+        <div class="kv-line">
+          <span class="kv-key">Seuil Fallback « Tous managers »</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:74px;" />
+            <strong id="thresholdVal">65%</strong>
+          </div>
+        </div>
+        <div class="kv-line">
+          <span class="kv-key">Site & Zone</span>
+          <strong id="liveSiteZone" style="text-align:right;">—</strong>
+        </div>
+        <div class="kv-line">
+          <span class="kv-key">Catégorie</span>
+          <span id="liveCatPill" class="tag tag-gold">—</span>
+        </div>
+        <div class="kv-line">
+          <span class="kv-key">Sous-catégorie (124)</span>
+          <strong id="liveSubcat" style="text-align:right;font-size:0.78rem;">—</strong>
+        </div>
+        <div class="kv-line">
+          <span class="kv-key">Manager</span>
+          <strong id="liveManager" style="text-align:right;">—</strong>
+        </div>
+        <div class="kv-line">
+          <span class="kv-key">Supervision</span>
+          <span id="liveSupervisors" style="text-align:right;font-size:0.75rem;color:var(--muted);">—</span>
+        </div>
+        <div class="kv-line" style="flex-direction:column;align-items:flex-start;">
+          <span class="kv-key">Équipe / Techniciens :</span>
+          <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;"></div>
+        </div>
+        <div id="liveFallbackAlert" style="display:none;margin-top:0.65rem;padding:0.6rem;border-radius:12px;background:var(--danger-soft);color:var(--danger);font-size:0.76rem;font-weight:700;">
+          ⚠️ Confiance &lt; seuil : ticket en « À qualifier » et envoyé à TOUS les managers actifs.
+        </div>
+
+        <div style="margin-top:0.8rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+          <label style="font-size:0.75rem;color:var(--muted);">Profil simulé :</label>
+          <select id="profileSelect" style="max-width:230px;font-size:0.76rem;padding:0.32rem 0.5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);"></select>
+        </div>
       </div>
+
+      <!-- Right Drawer Card: Interventions, Equipes/Zones & Analytics -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="sub-nav" style="margin-bottom:0;">
+            <button class="sub-tab active" data-sub="sub-tickets" type="button">📋 Interventions</button>
+            <button class="sub-tab" data-sub="sub-org" type="button">🧭 Équipes & 32 Zones</button>
+            <button class="sub-tab" data-sub="sub-stats" type="button">📊 Analytics & Export</button>
+          </div>
+          <button class="ghost-btn" id="closeDrawerBtn" type="button">✕ Fermer</button>
+        </div>
+
+        <!-- Sub-view 1: Interventions -->
+        <div class="sub-view active" id="sub-tickets">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;align-items:center;">
+            <input type="text" id="searchFilter" placeholder="🔍 Filtrer..." style="flex:1;min-width:150px;padding:0.38rem 0.6rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);" />
+            <select id="siteFilter" style="padding:0.38rem 0.5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">
+              <option value="ALL">Tous sites</option>
+              <option value="PP">PP</option>
+              <option value="CM">CM</option>
+            </select>
+            <select id="statusFilter" style="padding:0.38rem 0.5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">
+              <option value="ALL">Tous statuts</option>
+              <option value="À qualifier">⚠️ À qualifier</option>
+              <option value="En attente">En attente</option>
+              <option value="Planifiée">Planifiée</option>
+              <option value="En cours">En cours</option>
+              <option value="Clôturée">Clôturée</option>
+              <option value="Refusée">Refusée</option>
+            </select>
+            <select id="catFilter" style="max-width:175px;padding:0.38rem 0.5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">
+              <option value="ALL">Toutes catégories</option>
+            </select>
+            <span id="listCountLabel" style="font-size:0.75rem;color:var(--muted);font-weight:700;"></span>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Site & Zone</th>
+                  <th>Catégorie</th>
+                  <th>Description</th>
+                  <th>Manager / Tech</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="interventionsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-view 2: Teams & 32 Zones -->
+        <div class="sub-view" id="sub-org">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0.65rem;margin-bottom:0.85rem;" id="orgCardsContainer"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Zone (32)</th>
+                  <th>QR</th>
+                  <th>Test</th>
+                </tr>
+              </thead>
+              <tbody id="zonesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-view 3: Analytics & Export -->
+        <div class="sub-view" id="sub-stats">
+          <div class="kpi-row" id="kpiContainer"></div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="send-btn" id="exportJsonBtn" type="button" style="height:36px;font-size:0.8rem;">⬇ JSON</button>
+            <button class="ghost-btn" id="exportCsvBtn" type="button">⬇ CSV</button>
+            <button class="ghost-btn" id="resetStorageBtn" type="button" style="color:var(--danger);">🗑 Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
-</main>
 
-<!-- MODAL INTERVENTION DETAIL & MANAGER QUALIFICATION -->
-<div class="modal-backdrop" id="ticketModal">
-  <div class="modal">
-    <div class="card-header">
-      <h2 id="modalTitle">Intervention DTSE-0000</h2>
-      <button class="btn" id="closeModalBtn">✕ Fermer</button>
+  <!-- Modal for Ticket Details & Qualification -->
+  <div class="modal-bg" id="ticketModal">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h3 id="modalTitle">DTSE-0000</h3>
+        <button class="ghost-btn" id="closeModalBtn" type="button">✕ Fermer</button>
+      </div>
+      <div id="modalBody" style="display:grid;gap:0.75rem;"></div>
     </div>
-    <div class="card-body" id="modalBody" style="display:grid;gap:0.85rem;"></div>
   </div>
-</div>
 
-<script src="model_weights.js"></script>
-<script src="js/model_weights.js"></script>
-<script src="data.js"></script>
-<script src="js/data.js"></script>
+  <script src="model_weights.js"></script>
+  <script src="js/model_weights.js"></script>
+  <script src="data.js"></script>
+  <script src="js/data.js"></script>
 
-<script>
-(function() {
-  const DATA = window.ALLO_DTSE_DATA;
-  const MODEL = window.ALLO_DTSE_MODEL;
+  <script>
+  (function() {
+    const DATA = window.ALLO_DTSE_DATA;
+    const MODEL = window.ALLO_DTSE_MODEL;
+    if (!DATA || !MODEL) return;
 
-  if (!DATA || !MODEL) {
-    document.body.innerHTML = '<div style="padding:2rem;max-width:680px;margin:2rem auto;background:#1c1d21;color:#fff;border-radius:12px;font-family:sans-serif;">' +
-      '<h2>⚠️ Fichiers data.js ou model_weights.js introuvables</h2>' +
-      '<p style="margin-top:0.8rem;line-height:1.5;">Place <strong>data.js</strong> et <strong>model_weights.js</strong> dans le même dossier que <strong>index.html</strong> (ou dans <code>js/</code>) puis recharge la page.</p></div>';
-    return;
-  }
+    const STORAGE_KEY = "allo_dtse_interventions_v1";
+    let interventions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DATA.seed_interventions.slice();
+    let pendingPhotoDataUrl = null;
+    let currentProfile = { type: "staff", id: "agaspar", label: "Alexandre Gaspar" };
 
-  const STORAGE_KEY = "allo_dtse_interventions_v1";
-  let interventions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DATA.seed_interventions.slice();
-  let pendingPhotoDataUrl = null;
-  let currentProfile = { type: "staff", id: "agaspar", label: "Alexandre Gaspar (Super Admin)" };
+    const catMap = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
+    const staffMap = Object.fromEntries(DATA.staff.map(s => [s.id, s]));
+    const stopSet = new Set(MODEL.stopwords);
 
-  const catMap = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
-  const staffMap = Object.fromEntries(DATA.staff.map(s => [s.id, s]));
-  const stopSet = new Set(MODEL.stopwords);
+    // Media fallback (testmp4.mp4 -> testpng.png)
+    const mascotVideo = document.getElementById("mascotVideo");
+    const mascotFallbackImg = document.getElementById("mascotFallbackImg");
+    const charactersWrap = document.getElementById("charactersWrap");
 
-  const mascotVideo = document.getElementById("mascotVideo");
-  const mascotFallbackImg = document.getElementById("mascotFallbackImg");
-  const mediaStatusTag = document.getElementById("mediaStatusTag");
-  const charactersWrap = document.getElementById("charactersWrap");
-
-  function switchToPngFallback(reason) {
-    mascotVideo.style.display = "none";
-    mascotFallbackImg.style.display = "block";
-    mediaStatusTag.textContent = "testpng.png" + (reason ? " • " + reason : "");
-  }
-  mascotVideo.addEventListener("error", () => switchToPngFallback("Image fixe"));
-  const srcEl = mascotVideo.querySelector("source");
-  if (srcEl) srcEl.addEventListener("error", () => switchToPngFallback("Image fixe"));
-
-  document.getElementById("toggleMotionBtn").addEventListener("click", () => {
-    if (mascotVideo.style.display === "none") {
-      mascotFallbackImg.style.display = "none";
-      mascotVideo.style.display = "block";
-      mascotVideo.play().catch(() => switchToPngFallback("Image fixe"));
-      mediaStatusTag.textContent = "testmp4.mp4 • Animé";
-    } else if (mascotVideo.paused) {
-      mascotVideo.play().catch(() => {});
-      mediaStatusTag.textContent = "testmp4.mp4 • Animé";
-    } else {
-      mascotVideo.pause();
-      mediaStatusTag.textContent = "testmp4.mp4 • Pause";
+    function switchToPngFallback() {
+      mascotVideo.style.display = "none";
+      mascotFallbackImg.style.display = "block";
     }
-  });
+    mascotVideo.addEventListener("error", switchToPngFallback);
+    const srcEl = mascotVideo.querySelector("source");
+    if (srcEl) srcEl.addEventListener("error", switchToPngFallback);
 
-  // Expandable drawer button on side panel
-  document.getElementById("toggleDetailsBtn").addEventListener("click", function() {
-    const drawer = document.getElementById("recentDrawer");
-    const isOpen = drawer.classList.toggle("open");
-    this.textContent = isOpen ? "➖ Masquer les fiches" : "➕ Tout afficher (Dernières fiches)";
-  });
+    document.getElementById("toggleMotionBtn").addEventListener("click", () => {
+      if (mascotVideo.style.display === "none") {
+        mascotFallbackImg.style.display = "none";
+        mascotVideo.style.display = "block";
+        mascotVideo.play().catch(switchToPngFallback);
+      } else if (mascotVideo.paused) {
+        mascotVideo.play().catch(() => {});
+      } else {
+        mascotVideo.pause();
+      }
+    });
 
-  function setBubble(speaker, badgeText, badgeClass, text, mode) {
-    const bubble = document.getElementById("mascotBubble");
-    document.getElementById("bubbleSpeaker").textContent = speaker;
-    const badge = document.getElementById("bubbleBadge");
-    badge.textContent = badgeText;
-    badge.className = "pill " + (badgeClass || "pill-accent");
-    document.getElementById("bubbleText").textContent = text;
-    bubble.classList.remove("fallback-mode", "success-mode");
-    charactersWrap.classList.remove("is-thinking", "is-alert");
-    if (mode === "fallback") {
-      bubble.classList.add("fallback-mode");
-      charactersWrap.classList.add("is-alert");
-    } else if (mode === "success") {
-      bubble.classList.add("success-mode");
-    } else if (mode === "thinking") {
-      charactersWrap.classList.add("is-thinking");
-    }
-  }
+    // Drawer & extra fields toggles
+    const drawer = document.getElementById("workspaceDrawer");
+    document.getElementById("openDrawerBtn").addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      document.getElementById("openDrawerBtn").classList.toggle("active-toggle", open);
+      if (open) { renderInterventions(); renderOrgAndZones(); renderAnalytics(); }
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      drawer.classList.remove("open");
+      document.getElementById("openDrawerBtn").classList.remove("active-toggle");
+    });
+    document.getElementById("toggleExtraBtn").addEventListener("click", () => {
+      document.getElementById("extraFields").classList.toggle("open");
+    });
 
-  function saveInterventions() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(interventions)); } catch (e) {}
-    updateFallbackBadge();
-    renderRecentFeed();
-  }
+    document.querySelectorAll(".sub-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.sub).classList.add("active");
+      });
+    });
 
-  // =========================================================================
-  // HYBRID NLP CLASSIFIER
-  // =========================================================================
-  function normalizeText(s) {
-    if (!s) return "";
-    return s.toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9\s]/g, " ")
-      .replace(/\s+/g, " ").trim();
-  }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
 
-  function detectSiteAndZone(text, explicitSite, explicitZone) {
-    const norm = normalizeText(text);
-    let site = explicitSite || "";
-    let zone = explicitZone || "";
-
-    if (!site) {
-      if (/\b(cite de la musique|cite|folie p8|halles aux cuirs|amphitheatre|rue musicale|sacem|pp2|pt\d{3}|pl\d{3})\b/.test(norm)) site = "CM";
-      else if (/\b(philharmonie|gspb|pierre boulez|grand salon|philharmonie des enfants|0 bis|pp1|\b[0-7]\.\d{2}\b)\b/.test(norm)) site = "PP";
-    }
-    if (!zone) {
-      for (const z of DATA.zones) {
-        if (site && z.site !== site) continue;
-        if (norm.includes(normalizeText(z.name))) {
-          zone = z.name;
-          if (!site) site = z.site;
-          break;
-        }
+    function setBubble(speaker, badgeText, text, mode) {
+      const bubble = document.getElementById("mascotBubble");
+      document.getElementById("bubbleSpeaker").textContent = speaker;
+      document.getElementById("bubbleBadge").textContent = badgeText;
+      document.getElementById("bubbleText").textContent = text;
+      bubble.classList.remove("is-fallback", "is-success");
+      charactersWrap.classList.remove("bounce", "alert");
+      if (mode === "fallback") {
+        bubble.classList.add("is-fallback");
+        charactersWrap.classList.add("alert");
+      } else if (mode === "success") {
+        bubble.classList.add("is-success");
+        charactersWrap.classList.add("bounce");
+      } else if (mode === "thinking") {
+        charactersWrap.classList.add("bounce");
       }
     }
-    const localMatch = text.match(/\b(bureau\s*[a-z0-9\.\-]+|PT\s*\d{3}|PL\s*\d{3}|loge\s*[a-z0-9\-]+|grand salon|salle\s+[a-z0-9\s]+|circulation)\b/i);
-    const phoneMatch = text.match(/\b(\d{4}|\d{2}[\s\-]\d{2}|0[167](?:[\s\.]?\d{2}){4})\b/);
-    return {
-      site: site || "PP",
-      siteExplicitOrDetected: Boolean(site),
-      zone: zone || ((site === "CM") ? "Au Niveau 0" : "Niveau 0"),
-      zoneDetected: Boolean(zone),
-      localHint: localMatch ? localMatch[0] : "",
-      phoneHint: phoneMatch ? phoneMatch[0] : ""
-    };
-  }
 
-  function classifyRequest(text, explicitSite, explicitZone) {
-    const loc = detectSiteAndZone(text, explicitSite, explicitZone);
-    const site = loc.site;
-    const norm = normalizeText(text);
-    const words = norm.split(" ").filter(w => w.length >= 3 && !stopSet.has(w) && !/^\d+$/.test(w));
-
-    if (words.length === 0) return { empty: true, loc };
-
-    const feats = [...words];
-    for (let i = 0; i < words.length - 1; i++) feats.push(words[i] + "_" + words[i + 1]);
-    for (const w of words) feats.push(site.toLowerCase() + "__" + w);
-
-    const counts = {};
-    for (const f of feats) {
-      if (MODEL.vocab[f]) counts[f] = (counts[f] || 0) + 1;
+    function saveInterventions() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(interventions)); } catch (e) {}
+      updateFallbackBadge();
+      if (drawer.classList.contains("open")) renderInterventions();
     }
 
-    const vec = {};
-    let sumSq = 0;
-    let rawSignal = 0;
-    for (const [f, c] of Object.entries(counts)) {
-      const [idx, idf] = MODEL.vocab[f];
-      const w = (1 + Math.log(c)) * idf;
-      vec[idx] = w;
-      sumSq += w * w;
-      if (!f.includes("__")) rawSignal += idf;
-    }
-    const normL2 = Math.sqrt(sumSq);
-    if (normL2 > 0) for (const k of Object.keys(vec)) vec[k] /= normL2;
-
-    const logits = {};
-    MODEL.classes.forEach((cls, cIdx) => {
-      let s = 0;
-      const rowW = MODEL.weights[cIdx];
-      for (const [idxStr, val] of Object.entries(vec)) s += rowW[Number(idxStr)] * val;
-      logits[cls] = s;
-    });
-
-    if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
-      logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;
-    }
-    if (/\b(gerbeur|fenwick|nacelle|transpalette|camionnette|fourgon|vehicule|utilitaire)\b/.test(norm)) logits.vehicules_nacelles += 3.5;
-    if (/\b(talkie|walkie|motorola|antenne|carte sim|forfait|smartphone|iphone|telephone mobile|telephone portable|radio)\b/.test(norm)) logits.telephonie_mobile += 3.2;
-    if (/\b(ligne fixe|telephone fixe|renommage|renommer|poste fixe|combine|annuaire)\b/.test(norm)) logits.telephonie_fixe += 3.5;
-    if (/\b(imprimante|copieur|toshiba|toner|encre|bourrage|affranchir|affranchissement|colis|coursier|ramette|a4|a3)\b/.test(norm)) logits.colis_courrier += 3.0;
-    if (/\b(devis|chiffrage)\b/.test(norm) && /\b(travaux|installation|modification|cvc|plomberie|electricite)\b/.test(norm)) logits.devis_travaux += 2.8;
-
-    if (site === "PP") {
-      if (/\b(double|copie|refaire)\b.*\b(cle|cles|clef)\b/.test(norm)) logits.divers_pp += 3.5;
-      else if (/\b(porte|groom|ferme porte|serrure|cylindre|poignee|lecteur de badge|badge|rideau|store)\b/.test(norm)) logits.confort_pp += 2.6;
-    } else {
-      if (/\b(porte|groom|ferme porte|serrure|cylindre|cle|cles|poignee|lecteur de badge|extincteur|pierre cassee|facade)\b/.test(norm)) logits.divers_cm += 2.8;
+    // NLP Classifier
+    function normalizeText(s) {
+      if (!s) return "";
+      return s.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ").trim();
     }
 
-    const outOfScopePenalty = /\b(sap|logiciel|mac|windows|excel|word|mot de passe|wifi|reseau informatique|paie|fiche de paie|cantine)\b/.test(norm) ? 0.35 : 1.0;
-
-    const validClasses = MODEL.classes.filter(c =>
-      !(site === "PP" && (c === "confort_cm" || c === "divers_cm")) &&
-      !(site === "CM" && (c === "confort_pp" || c === "divers_pp"))
-    );
-
-    const maxLogit = Math.max(...validClasses.map(c => logits[c]));
-    const signalFactor = maxLogit < 2.5 ? Math.min(1.0, rawSignal / 7.5) : 1.0;
-    const scaled = validClasses.map(c => logits[c] * 1.35 * signalFactor);
-    const maxScaled = Math.max(...scaled);
-    const exps = scaled.map(v => Math.exp(v - maxScaled));
-    const sumExp = exps.reduce((a, b) => a + b, 0);
-    const probs = exps.map(e => e / sumExp);
-
-    let bestIdx = 0;
-    for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bestIdx]) bestIdx = i;
-
-    const strengthCap = 1 / (1 + Math.exp(-1.6 * (maxLogit - 0.55)));
-    const confidence = Math.round(probs[bestIdx] * strengthCap * outOfScopePenalty * 100);
-    const bestCatId = validClasses[bestIdx];
-
-    let bestSubcat = "Autres";
-    let bestSubScore = 0.6;
-    const subProfiles = MODEL.subcat_profiles[bestCatId] || {};
-    for (const [subName, kwWeights] of Object.entries(subProfiles)) {
-      let sc = 0;
-      for (const w of words) if (kwWeights[w]) sc += kwWeights[w];
-      if (sc > bestSubScore) { bestSubScore = sc; bestSubcat = subName; }
+    function detectSiteAndZone(text, explicitSite, explicitZone) {
+      const norm = normalizeText(text);
+      let site = explicitSite || "";
+      let zone = explicitZone || "";
+      if (!site) {
+        if (/\b(cite de la musique|cite|folie p8|halles aux cuirs|amphitheatre|rue musicale|sacem|pp2|pt\d{3}|pl\d{3})\b/.test(norm)) site = "CM";
+        else if (/\b(philharmonie|gspb|pierre boulez|grand salon|philharmonie des enfants|0 bis|pp1|\b[0-7]\.\d{2}\b)\b/.test(norm)) site = "PP";
+      }
+      if (!zone) {
+        for (const z of DATA.zones) {
+          if (site && z.site !== site) continue;
+          if (norm.includes(normalizeText(z.name))) {
+            zone = z.name;
+            if (!site) site = z.site;
+            break;
+          }
+        }
+      }
+      const localMatch = text.match(/\b(bureau\s*[a-z0-9\.\-]+|PT\s*\d{3}|PL\s*\d{3}|loge\s*[a-z0-9\-]+|grand salon|salle\s+[a-z0-9\s]+|circulation)\b/i);
+      const phoneMatch = text.match(/\b(\d{4}|\d{2}[\s\-]\d{2}|0[167](?:[\s\.]?\d{2}){4})\b/);
+      return {
+        site: site || "PP",
+        siteExplicitOrDetected: Boolean(site),
+        zone: zone || ((site === "CM") ? "Au Niveau 0" : "Niveau 0"),
+        zoneDetected: Boolean(zone),
+        localHint: localMatch ? localMatch[0] : "",
+        phoneHint: phoneMatch ? phoneMatch[0] : ""
+      };
     }
 
-    const threshold = Number(document.getElementById("thresholdSlider").value || 65);
-    return {
-      empty: false,
-      loc,
-      categoryId: bestCatId,
-      category: catMap[bestCatId],
-      subcategory: bestSubcat,
-      confidence,
-      threshold,
-      isFallback: confidence < threshold
-    };
-  }
+    function classifyRequest(text, explicitSite, explicitZone) {
+      const loc = detectSiteAndZone(text, explicitSite, explicitZone);
+      const site = loc.site;
+      const norm = normalizeText(text);
+      const words = norm.split(" ").filter(w => w.length >= 3 && !stopSet.has(w) && !/^\d+$/.test(w));
+      if (words.length === 0) return { empty: true, loc };
 
-  // =========================================================================
-  // UI INITIALIZATION & LIVE SYNC
-  // =========================================================================
-  document.getElementById("modelMetaBadge").textContent = `IA ${MODEL.meta.training_accuracy_pct}%`;
+      const feats = [...words];
+      for (let i = 0; i < words.length - 1; i++) feats.push(words[i] + "_" + words[i + 1]);
+      for (const w of words) feats.push(site.toLowerCase() + "__" + w);
 
-  const profileSelect = document.getElementById("profileSelect");
-  const optGroupStaff = document.createElement("optgroup");
-  optGroupStaff.label = "Managers & Techniciens";
-  DATA.staff.forEach(s => {
-    const o = document.createElement("option");
-    o.value = "staff:" + s.id;
-    o.textContent = `${s.name} — ${s.role}`;
-    optGroupStaff.appendChild(o);
-  });
-  const optGroupReq = document.createElement("optgroup");
-  optGroupReq.label = "Services Demandeurs (34)";
-  DATA.requesters.forEach(r => {
-    const o = document.createElement("option");
-    o.value = "req:" + r.name;
-    o.textContent = `Demandeur : ${r.name}`;
-    optGroupReq.appendChild(o);
-  });
-  profileSelect.appendChild(optGroupStaff);
-  profileSelect.appendChild(optGroupReq);
+      const counts = {};
+      for (const f of feats) if (MODEL.vocab[f]) counts[f] = (counts[f] || 0) + 1;
 
-  profileSelect.addEventListener("change", () => {
-    const [type, id] = profileSelect.value.split(":");
-    currentProfile = { type, id, label: profileSelect.options[profileSelect.selectedIndex].text };
-    renderInterventions();
-  });
+      const vec = {};
+      let sumSq = 0, rawSignal = 0;
+      for (const [f, c] of Object.entries(counts)) {
+        const [idx, idf] = MODEL.vocab[f];
+        const w = (1 + Math.log(c)) * idf;
+        vec[idx] = w;
+        sumSq += w * w;
+        if (!f.includes("__")) rawSignal += idf;
+      }
+      const normL2 = Math.sqrt(sumSq);
+      if (normL2 > 0) for (const k of Object.keys(vec)) vec[k] /= normL2;
 
-  function refreshZoneDropdown() {
-    const siteVal = document.getElementById("siteSelect").value;
-    const zSel = document.getElementById("zoneSelect");
-    const prev = zSel.value;
-    zSel.innerHTML = '<option value="">Zone (32 officielles) *</option>';
-    DATA.zones.filter(z => !siteVal || z.site === siteVal).forEach(z => {
+      const logits = {};
+      MODEL.classes.forEach((cls, cIdx) => {
+        let s = 0;
+        const rowW = MODEL.weights[cIdx];
+        for (const [idxStr, val] of Object.entries(vec)) s += rowW[Number(idxStr)] * val;
+        logits[cls] = s;
+      });
+
+      if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
+        logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;
+      }
+      if (/\b(gerbeur|fenwick|nacelle|transpalette|camionnette|fourgon|vehicule|utilitaire)\b/.test(norm)) logits.vehicules_nacelles += 3.5;
+      if (/\b(talkie|walkie|motorola|antenne|carte sim|forfait|smartphone|iphone|telephone mobile|telephone portable|radio)\b/.test(norm)) logits.telephonie_mobile += 3.2;
+      if (/\b(ligne fixe|telephone fixe|renommage|renommer|poste fixe|combine|annuaire)\b/.test(norm)) logits.telephonie_fixe += 3.5;
+      if (/\b(imprimante|copieur|toshiba|toner|encre|bourrage|affranchir|affranchissement|colis|coursier|ramette|a4|a3)\b/.test(norm)) logits.colis_courrier += 3.0;
+      if (/\b(devis|chiffrage)\b/.test(norm) && /\b(travaux|installation|modification|cvc|plomberie|electricite)\b/.test(norm)) logits.devis_travaux += 2.8;
+
+      if (site === "PP") {
+        if (/\b(double|copie|refaire)\b.*\b(cle|cles|clef)\b/.test(norm)) logits.divers_pp += 3.5;
+        else if (/\b(porte|groom|ferme porte|serrure|cylindre|poignee|lecteur de badge|badge|rideau|store)\b/.test(norm)) logits.confort_pp += 2.6;
+      } else {
+        if (/\b(porte|groom|ferme porte|serrure|cylindre|cle|cles|poignee|lecteur de badge|extincteur|pierre cassee|facade)\b/.test(norm)) logits.divers_cm += 2.8;
+      }
+
+      const outOfScopePenalty = /\b(sap|logiciel|mac|windows|excel|word|mot de passe|wifi|reseau informatique|paie|fiche de paie|cantine)\b/.test(norm) ? 0.35 : 1.0;
+      const validClasses = MODEL.classes.filter(c =>
+        !(site === "PP" && (c === "confort_cm" || c === "divers_cm")) &&
+        !(site === "CM" && (c === "confort_pp" || c === "divers_pp"))
+      );
+
+      const maxLogit = Math.max(...validClasses.map(c => logits[c]));
+      const signalFactor = maxLogit < 2.5 ? Math.min(1.0, rawSignal / 7.5) : 1.0;
+      const scaled = validClasses.map(c => logits[c] * 1.35 * signalFactor);
+      const maxScaled = Math.max(...scaled);
+      const exps = scaled.map(v => Math.exp(v - maxScaled));
+      const sumExp = exps.reduce((a, b) => a + b, 0);
+      const probs = exps.map(e => e / sumExp);
+
+      let bestIdx = 0;
+      for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bestIdx]) bestIdx = i;
+
+      const strengthCap = 1 / (1 + Math.exp(-1.6 * (maxLogit - 0.55)));
+      const confidence = Math.round(probs[bestIdx] * strengthCap * outOfScopePenalty * 100);
+      const bestCatId = validClasses[bestIdx];
+
+      let bestSubcat = "Autres", bestSubScore = 0.6;
+      const subProfiles = MODEL.subcat_profiles[bestCatId] || {};
+      for (const [subName, kwWeights] of Object.entries(subProfiles)) {
+        let sc = 0;
+        for (const w of words) if (kwWeights[w]) sc += kwWeights[w];
+        if (sc > bestSubScore) { bestSubScore = sc; bestSubcat = subName; }
+      }
+
+      const threshold = Number(document.getElementById("thresholdSlider").value || 65);
+      return { empty: false, loc, categoryId: bestCatId, category: catMap[bestCatId], subcategory: bestSubcat, confidence, threshold, isFallback: confidence < threshold };
+    }
+
+    // Init dropdowns
+    document.getElementById("modelMetaBadge").textContent = `IA ${MODEL.meta.training_accuracy_pct}%`;
+    const profileSelect = document.getElementById("profileSelect");
+    DATA.staff.forEach(s => {
       const o = document.createElement("option");
-      o.value = z.name;
-      o.textContent = `[${z.site}] ${z.name}`;
-      zSel.appendChild(o);
+      o.value = "staff:" + s.id;
+      o.textContent = `${s.name} (${s.pole})`;
+      profileSelect.appendChild(o);
     });
-    if ([...zSel.options].some(o => o.value === prev)) zSel.value = prev;
-  }
-  refreshZoneDropdown();
-
-  const catFilter = document.getElementById("catFilter");
-  DATA.categories.forEach(c => {
-    const o = document.createElement("option");
-    o.value = c.id;
-    o.textContent = `${c.emoji} ${c.name}`;
-    catFilter.appendChild(o);
-  });
-
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
-      if (btn.dataset.tab === "tab-list") renderInterventions();
-      if (btn.dataset.tab === "tab-org") renderOrgAndZones();
-      if (btn.dataset.tab === "tab-stats") renderAnalytics();
+    profileSelect.addEventListener("change", () => {
+      const [type, id] = profileSelect.value.split(":");
+      currentProfile = { type, id, label: profileSelect.options[profileSelect.selectedIndex].text };
+      renderInterventions();
     });
-  });
-  document.getElementById("openFullListBtn").addEventListener("click", () => {
-    document.querySelector('[data-tab="tab-list"]').click();
-  });
 
-  document.getElementById("themeBtn").addEventListener("click", () => {
-    const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  });
+    function refreshZoneDropdown() {
+      const siteVal = document.getElementById("siteSelect").value;
+      const zSel = document.getElementById("zoneSelect");
+      const prev = zSel.value;
+      zSel.innerHTML = '<option value="">Zone (32 officielles)</option>';
+      DATA.zones.filter(z => !siteVal || z.site === siteVal).forEach(z => {
+        const o = document.createElement("option");
+        o.value = z.name;
+        o.textContent = `[${z.site}] ${z.name}`;
+        zSel.appendChild(o);
+      });
+      if ([...zSel.options].some(o => o.value === prev)) zSel.value = prev;
+    }
+    refreshZoneDropdown();
 
-  function pillClassForColor(col) {
-    if (col === "yellow") return "pill pill-yellow";
-    if (col === "orange") return "pill pill-orange";
-    if (col === "green") return "pill pill-green";
-    return "pill pill-accent";
-  }
+    const catFilter = document.getElementById("catFilter");
+    DATA.categories.forEach(c => {
+      const o = document.createElement("option");
+      o.value = c.id;
+      o.textContent = `${c.emoji} ${c.name}`;
+      catFilter.appendChild(o);
+    });
 
-  function updateLiveBrain() {
-    const txt = document.getElementById("chatInput").value;
-    const siteVal = document.getElementById("siteSelect").value;
-    const zoneVal = document.getElementById("zoneSelect").value;
-    document.getElementById("thresholdVal").textContent = document.getElementById("thresholdSlider").value + "%";
+    function tagClass(col) {
+      if (col === "green") return "tag tag-green";
+      if (col === "orange") return "tag tag-wood";
+      return "tag tag-gold";
+    }
 
-    const res = classifyRequest(txt, siteVal, zoneVal);
-    const bar = document.getElementById("liveConfBar");
-    const alertBox = document.getElementById("liveFallbackAlert");
+    function updateLiveBrain() {
+      const txt = document.getElementById("chatInput").value;
+      const siteVal = document.getElementById("siteSelect").value;
+      const zoneVal = document.getElementById("zoneSelect").value;
+      document.getElementById("thresholdVal").textContent = document.getElementById("thresholdSlider").value + "%";
 
-    if (res.empty) {
-      document.getElementById("liveConfText").textContent = "0 %";
-      bar.style.width = "0%";
-      document.getElementById("liveSiteZone").textContent = siteVal ? `${siteVal} • ${zoneVal || "Zone à choisir"}` : "En attente…";
-      document.getElementById("liveCatPill").textContent = "—";
-      document.getElementById("liveCatPill").className = "pill pill-accent";
-      document.getElementById("liveSubcat").textContent = "—";
-      document.getElementById("liveManager").textContent = "—";
-      document.getElementById("liveSupervisors").textContent = "—";
-      document.getElementById("liveTechList").innerHTML = "";
-      alertBox.style.display = "none";
+      const res = classifyRequest(txt, siteVal, zoneVal);
+      const bar = document.getElementById("liveConfBar");
+      const alertBox = document.getElementById("liveFallbackAlert");
+
+      if (res.empty) {
+        document.getElementById("liveConfText").textContent = "0%";
+        document.getElementById("drawerConfText").textContent = "0 %";
+        bar.style.width = "0%";
+        document.getElementById("liveSiteZone").textContent = "—";
+        document.getElementById("liveCatPill").textContent = "—";
+        document.getElementById("liveCatPill").className = "tag tag-gold";
+        document.getElementById("liveSubcat").textContent = "—";
+        document.getElementById("liveManager").textContent = "—";
+        document.getElementById("liveSupervisors").textContent = "—";
+        document.getElementById("liveTechList").innerHTML = "";
+        alertBox.style.display = "none";
+        return res;
+      }
+
+      document.getElementById("liveConfText").textContent = res.confidence + "%";
+      document.getElementById("drawerConfText").textContent = res.confidence + " %";
+      bar.style.width = res.confidence + "%";
+      bar.style.background = res.isFallback ? "var(--danger)" : (res.confidence >= 80 ? "var(--green)" : "var(--gold)");
+      document.getElementById("liveSiteZone").textContent = `${res.loc.site} • ${res.loc.zone}`;
+
+      if (res.isFallback) {
+        const p = document.getElementById("liveCatPill");
+        p.textContent = "⚠️ À qualifier";
+        p.className = "tag tag-danger";
+        document.getElementById("liveSubcat").textContent = `Piste : ${res.category.name}`;
+        document.getElementById("liveManager").textContent = "TOUS LES MANAGERS";
+        document.getElementById("liveSupervisors").textContent = DATA.staff.filter(s => s.is_manager_alert && s.id !== "agaspar").map(s => s.name).join(", ");
+        document.getElementById("liveTechList").innerHTML = '<span class="tag tag-danger">Alerte groupée managers</span>';
+        alertBox.style.display = "block";
+        setBubble(
+          "🎸🎺🎷🎹 DTSE",
+          `Doute (${res.confidence}%)`,
+          `Hmm, là je ne suis pas sûr (${res.confidence}%) ! Si tu envoies, je mets ça en « À qualifier » et j'envoie à TOUS les managers.`,
+          "fallback"
+        );
+      } else {
+        const c = res.category;
+        const mgrName = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
+        const p = document.getElementById("liveCatPill");
+        p.textContent = `${c.emoji} ${c.name}`;
+        p.className = tagClass(c.color_family);
+        document.getElementById("liveSubcat").textContent = res.subcategory;
+        document.getElementById("liveManager").textContent = mgrName;
+        document.getElementById("liveSupervisors").textContent = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
+        document.getElementById("liveTechList").innerHTML = c.team_member_ids.map(id => `<span class="tag tag-gold">${staffMap[id]?.name || id}</span>`).join("");
+        alertBox.style.display = "none";
+        setBubble(
+          `${c.emoji} DTSE`,
+          `${res.confidence}% sûr`,
+          `Ok (${res.confidence}%) ! Sur ${res.loc.site} (${res.loc.zone}), ça part en « ${c.name} » (${res.subcategory}) chez ${mgrName}. Appuie sur Envoyer !`,
+          "thinking"
+        );
+      }
       return res;
     }
 
-    document.getElementById("liveConfText").textContent = res.confidence + " %";
-    bar.style.width = res.confidence + "%";
-    bar.style.background = res.isFallback ? "var(--danger)" : (res.confidence >= 80 ? "var(--green)" : "var(--brass)");
-    document.getElementById("liveSiteZone").textContent = `${res.loc.site} • ${res.loc.zone}` + (res.loc.localHint ? ` (${res.loc.localHint})` : "");
-
-    if (res.isFallback) {
-      const catPill = document.getElementById("liveCatPill");
-      catPill.textContent = "⚠️ À qualifier (Fallback)";
-      catPill.className = "pill pill-danger";
-      document.getElementById("liveSubcat").textContent = `Piste : ${res.category.name} (${res.confidence}%)`;
-      const allMgrs = DATA.staff.filter(s => s.is_manager_alert && s.id !== "agaspar").map(s => s.name);
-      document.getElementById("liveManager").textContent = "TOUS LES MANAGERS ACTIFS";
-      document.getElementById("liveSupervisors").textContent = allMgrs.join(", ");
-      document.getElementById("liveTechList").innerHTML = '<span class="pill pill-danger">Envoi groupé aux managers</span>';
-      alertBox.style.display = "block";
-      setBubble(
-        "🎸🎺🎷🎹 DTSE — Réponse en bulle",
-        `Confiance ${res.confidence}% < ${res.threshold}%`,
-        "pill-danger",
-        `On a un doute (${res.confidence}%) ! Si tu envoies, on crée l'intervention en « À qualifier » et on alerte directement TOUS les managers.`,
-        "fallback"
-      );
-    } else {
-      const c = res.category;
-      const mgrName = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
-      const catPill = document.getElementById("liveCatPill");
-      catPill.textContent = `${c.emoji} ${c.name}`;
-      catPill.className = pillClassForColor(c.color_family);
-      document.getElementById("liveSubcat").textContent = res.subcategory;
-      document.getElementById("liveManager").textContent = mgrName;
-      document.getElementById("liveSupervisors").textContent = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
-      document.getElementById("liveTechList").innerHTML = c.team_member_ids
-        .map(id => `<span class="pill pill-accent">${staffMap[id]?.name || id}</span>`).join("");
-      alertBox.style.display = "none";
-      setBubble(
-        `${c.emoji} DTSE — Réponse en bulle`,
-        `Confiance ${res.confidence}%`,
-        c.color_family === "green" ? "pill-green" : (c.color_family === "orange" ? "pill-orange" : "pill-yellow"),
-        `Compris (${res.confidence}%) ! Sur ${res.loc.site} (${res.loc.zone}), ça part en « ${c.name} » (${res.subcategory}) chez ${mgrName}. Clique sur Envoyer pour créer l'intervention !`,
-        "thinking"
-      );
-    }
-    return res;
-  }
-
-  ["chatInput", "siteSelect", "zoneSelect", "thresholdSlider"].forEach(id => {
-    document.getElementById(id).addEventListener("input", () => {
-      if (id === "siteSelect") refreshZoneDropdown();
-      updateLiveBrain();
+    ["chatInput", "siteSelect", "zoneSelect", "thresholdSlider"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "siteSelect") refreshZoneDropdown();
+        updateLiveBrain();
+      });
     });
-  });
 
-  document.querySelectorAll("#quickScenarios .chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      document.getElementById("siteSelect").value = chip.dataset.site;
+    document.getElementById("demoLightingChip").addEventListener("click", () => {
+      document.getElementById("siteSelect").value = "PP";
       refreshZoneDropdown();
-      document.getElementById("zoneSelect").value = chip.dataset.zone;
-      document.getElementById("chatInput").value = chip.dataset.msg;
-      if (!document.getElementById("contactInput").value) {
-        document.getElementById("contactInput").value = "Alexandre Gaspar 4799";
-      }
+      document.getElementById("zoneSelect").value = "Niveau -2";
+      document.getElementById("chatInput").value = "À la Philharmonie PP au niveau -2, les éclairages de la circulation ne fonctionnent plus.";
+      if (!document.getElementById("contactInput").value) document.getElementById("contactInput").value = "Alexandre Gaspar 4799";
       updateLiveBrain();
     });
-  });
 
-  document.getElementById("photoInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      pendingPhotoDataUrl = ev.target.result;
-      const bar = document.getElementById("photoPreviewBar");
-      bar.style.display = "block";
-      bar.textContent = `📎 Photo jointe prête : ${file.name}`;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  document.getElementById("sendChatBtn").addEventListener("click", () => {
-    const txt = document.getElementById("chatInput").value.trim();
-    if (!txt) {
-      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Message vide", "pill-yellow", "Écris d'abord ta demande pour qu'on crée l'intervention !", "thinking");
-      return;
-    }
-
-    const siteSel = document.getElementById("siteSelect");
-    const zoneSel = document.getElementById("zoneSelect");
-    const localInp = document.getElementById("localInput");
-    const contactInp = document.getElementById("contactInput");
-    const res = classifyRequest(txt, siteSel.value, zoneSel.value);
-
-    if (!siteSel.value && !res.loc.siteExplicitOrDetected) {
-      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Site à préciser", "pill-yellow", "Sur quel bâtiment est-ce ? Choisis Philharmonie (PP) ou Cité de la Musique (CM) puis reclique sur Envoyer !", "thinking");
-      siteSel.focus();
-      return;
-    }
-    if (!contactInp.value.trim() && !res.loc.phoneHint) {
-      setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Contact manquant", "pill-yellow", "Indique ton Nom, Prénom et tes 4 chiffres de poste dans le champ Contact afin qu'on puisse te joindre !", "thinking");
-      contactInp.focus();
-      return;
-    }
-
-    const finalSite = siteSel.value || res.loc.site;
-    const finalZone = zoneSel.value || res.loc.zone;
-    const finalLocal = localInp.value.trim() || res.loc.localHint || "";
-    const finalContact = contactInp.value.trim() || res.loc.phoneHint || "Poste interne";
-    const nextNum = 2322 + interventions.filter(x => Number(x.id.split("-")[1]) >= 2322).length;
-    const newId = `DTSE-${nextNum}`;
-    const now = new Date();
-    const dateStr = now.toLocaleDateString("fr-FR") + " - " + now.toTimeString().slice(0, 5);
-    const reqService = currentProfile.type === "req" ? currentProfile.id : "Portail ALLO DTSE (" + currentProfile.label.split("—")[0].trim() + ")";
-
-    const newTicket = {
-      id: newId,
-      created_at: dateStr,
-      site: finalSite,
-      site_name: finalSite === "PP" ? "Philharmonie de Paris" : "Cité de la Musique",
-      zone: finalZone,
-      local: finalLocal,
-      category_id: res.categoryId,
-      subcategory: res.subcategory,
-      description: txt,
-      requester_service: reqService,
-      contact: finalContact,
-      status: res.isFallback ? "À qualifier" : "En attente",
-      manager_id: res.isFallback ? "ALL_MANAGERS" : res.category.lead_manager_id,
-      supervisor_ids: res.isFallback ? DATA.staff.filter(s => s.is_manager_alert).map(s => s.id) : res.category.supervisor_ids,
-      technician_id: null,
-      confidence: res.confidence,
-      fallback_all_managers: res.isFallback,
-      photo: pendingPhotoDataUrl,
-      comments: [{
-        author: "DTSE",
-        date: dateStr,
-        text: res.isFallback
-          ? `Confiance ${res.confidence}% < ${res.threshold}%. Intervention créée en « À qualifier » et envoyée à tous les managers.`
-          : `Intervention créée directement (${res.confidence}%) en ${res.category.name} > ${res.subcategory}.`
-      }]
-    };
-
-    interventions.unshift(newTicket);
-    saveInterventions();
-
-    if (res.isFallback) {
-      setBubble(
-        "⚠️ DTSE — Réponse en bulle",
-        `${newId} • À qualifier`,
-        "pill-danger",
-        `C'est parti ! Intervention ${newId} créée en « À qualifier » et envoyée à TOUS les managers actifs (${newTicket.site_name} — ${finalZone}).`,
-        "fallback"
-      );
-    } else {
-      const mgrName = staffMap[res.category.lead_manager_id]?.name;
-      setBubble(
-        `${res.category.emoji} DTSE — Réponse en bulle`,
-        `${newId} • Intervention créée`,
-        "pill-green",
-        `Intervention ${newId} créée et transmise sans délai :\n• ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n• ${res.category.name} ➔ ${res.subcategory}\n• Responsable : ${mgrName} (${res.category.pole})`,
-        "success"
-      );
-    }
-
-    document.getElementById("chatInput").value = "";
-    pendingPhotoDataUrl = null;
-    document.getElementById("photoPreviewBar").style.display = "none";
-  });
-
-  document.getElementById("resetChatBtn").addEventListener("click", () => {
-    document.getElementById("chatInput").value = "";
-    document.getElementById("localInput").value = "";
-    pendingPhotoDataUrl = null;
-    document.getElementById("photoPreviewBar").style.display = "none";
-    updateLiveBrain();
-    setBubble("🎸🎺🎷🎹 DTSE — Réponse en bulle", "Prêt", "pill-accent", "C'est reparti ! Écris ta prochaine demande.", "default");
-  });
-
-  function applyQrZone(qrCode) {
-    const z = DATA.zones.find(x => x.qr === qrCode);
-    if (!z) return;
-    document.getElementById("siteSelect").value = z.site;
-    refreshZoneDropdown();
-    document.getElementById("zoneSelect").value = z.name;
-    document.querySelector('[data-tab="tab-chat"]').click();
-    updateLiveBrain();
-    setBubble("📱 DTSE — Réponse en bulle", `QR ${z.qr}`, "pill-accent", `QR Zone détecté : ${z.site_name} — ${z.name}. Quel est le problème ici ?`, "thinking");
-  }
-
-  document.getElementById("qrSimBtn").addEventListener("click", () => {
-    const sample = DATA.zones[Math.floor(Math.random() * DATA.zones.length)];
-    applyQrZone(sample.qr);
-  });
-
-  const urlQr = new URLSearchParams(window.location.search).get("qr");
-  if (urlQr) applyQrZone(urlQr);
-
-  // =========================================================================
-  // FEED, FULL LIST, MODAL, ORG & ANALYTICS
-  // =========================================================================
-  function updateFallbackBadge() {
-    const cnt = interventions.filter(t => t.status === "À qualifier").length;
-    const b = document.getElementById("fallbackBadge");
-    b.style.display = cnt > 0 ? "inline-block" : "none";
-    b.textContent = cnt;
-  }
-  updateFallbackBadge();
-
-  function statusPillHtml(st) {
-    if (st === "À qualifier") return `<span class="pill pill-danger">⚠️ À qualifier</span>`;
-    if (st === "En attente") return `<span class="pill pill-yellow">⏳ En attente</span>`;
-    if (st === "Planifiée") return `<span class="pill pill-accent">📅 Planifiée</span>`;
-    if (st === "En cours") return `<span class="pill pill-piano">🔧 En cours</span>`;
-    if (st === "Clôturée") return `<span class="pill pill-green">✅ Clôturée</span>`;
-    return `<span class="pill pill-danger">✕ Refusée</span>`;
-  }
-
-  function renderRecentFeed() {
-    const feed = document.getElementById("recentFeedList");
-    feed.innerHTML = interventions.slice(0, 10).map(t => {
-      const c = catMap[t.category_id] || DATA.categories[0];
-      return `<div class="feed-item" data-id="${t.id}">
-        <div class="feed-item-top">
-          <strong>${t.id}</strong>
-          ${statusPillHtml(t.status)}
-        </div>
-        <div style="font-size:0.74rem;color:var(--text-muted);">${t.site} • ${t.zone} • ${t.fallback_all_managers ? "Tous managers" : c.emoji + " " + c.name}</div>
-        <div style="margin-top:0.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
-      </div>`;
-    }).join("");
-    feed.querySelectorAll(".feed-item").forEach(el => {
-      el.addEventListener("click", () => openTicketModal(el.dataset.id));
+    document.getElementById("demoFallbackChip").addEventListener("click", () => {
+      document.getElementById("siteSelect").value = "PP";
+      refreshZoneDropdown();
+      document.getElementById("chatInput").value = "J'ai un bug bizarre sur le logiciel SAP compta et l'écran clignote.";
+      if (!document.getElementById("contactInput").value) document.getElementById("contactInput").value = "Alexandre Gaspar 4799";
+      updateLiveBrain();
     });
-  }
-  renderRecentFeed();
 
-  function renderInterventions() {
-    const q = normalizeText(document.getElementById("searchFilter").value);
-    const siteF = document.getElementById("siteFilter").value;
-    const statF = document.getElementById("statusFilter").value;
-    const catF = document.getElementById("catFilter").value;
-    const myOnly = document.getElementById("myScopeOnly").checked;
+    document.getElementById("clearInputChip").addEventListener("click", () => {
+      document.getElementById("chatInput").value = "";
+      pendingPhotoDataUrl = null;
+      document.getElementById("photoPreviewBar").style.display = "none";
+      updateLiveBrain();
+      setBubble("🎸🎺🎷🎹 DTSE", "Prêt", "Salut ! Dis-moi ce qu'il se passe (lieu, problème, poste) et je crée l'intervention direct. Si je ne suis pas sûr, j'alerte tous les managers !", "default");
+    });
 
-    const filtered = interventions.filter(t => {
-      if (siteF !== "ALL" && t.site !== siteF) return false;
-      if (statF !== "ALL" && t.status !== statF) return false;
-      if (catF !== "ALL" && t.category_id !== catF) return false;
-      if (myOnly) {
-        if (currentProfile.type === "req" && t.requester_service !== currentProfile.id) return false;
-        if (currentProfile.type === "staff" && currentProfile.id !== "agaspar") {
-          const c = catMap[t.category_id];
-          const involved = t.fallback_all_managers ||
-            t.manager_id === currentProfile.id ||
-            t.technician_id === currentProfile.id ||
-            (t.supervisor_ids || []).includes(currentProfile.id) ||
-            (c && c.team_member_ids.includes(currentProfile.id));
-          if (!involved) return false;
-        }
+    document.getElementById("photoInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pendingPhotoDataUrl = ev.target.result;
+        const bar = document.getElementById("photoPreviewBar");
+        bar.style.display = "block";
+        bar.textContent = `📎 Photo jointe : ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("sendChatBtn").addEventListener("click", () => {
+      const txt = document.getElementById("chatInput").value.trim();
+      if (!txt) {
+        setBubble("🎸🎺🎷🎹 DTSE", "Vide", "Écris d'abord ton message pour qu'on puisse créer l'intervention !", "thinking");
+        return;
       }
-      if (q) {
-        const hay = normalizeText(`${t.id} ${t.zone} ${t.local} ${t.description} ${t.requester_service} ${t.contact} ${t.subcategory}`);
-        if (!hay.includes(q)) return false;
+      const siteSel = document.getElementById("siteSelect");
+      const zoneSel = document.getElementById("zoneSelect");
+      const localInp = document.getElementById("localInput");
+      const contactInp = document.getElementById("contactInput");
+      const res = classifyRequest(txt, siteSel.value, zoneSel.value);
+
+      if (!siteSel.value && !res.loc.siteExplicitOrDetected) {
+        document.getElementById("extraFields").classList.add("open");
+        setBubble("🎸🎺🎷🎹 DTSE", "Site ?", "C'est pour la Philharmonie (PP) ou la Cité de la Musique (CM) ? Choisis le site puis reclique sur Envoyer !", "thinking");
+        return;
       }
-      return true;
-    });
+      if (!contactInp.value.trim() && !res.loc.phoneHint) {
+        document.getElementById("extraFields").classList.add("open");
+        setBubble("🎸🎺🎷🎹 DTSE", "Poste ?", "Ajoute ton Nom et tes 4 chiffres de poste (ex: Gaspar 4799) pour qu'on te rappelle !", "thinking");
+        return;
+      }
 
-    document.getElementById("listCountLabel").textContent = `${filtered.length} intervention(s)`;
-    const tbody = document.getElementById("interventionsTbody");
-    tbody.innerHTML = filtered.slice(0, 120).map(t => {
-      const c = catMap[t.category_id] || DATA.categories[0];
-      const mgr = t.fallback_all_managers ? "Tous les managers" : (staffMap[t.manager_id]?.name || t.manager_id);
-      const tech = t.technician_id ? (staffMap[t.technician_id]?.name || t.technician_id) : "Non assigné";
-      return `<tr class="clickable-row" data-id="${t.id}">
-        <td><strong>${t.id}</strong></td>
-        <td style="white-space:nowrap;color:var(--text-muted);">${t.created_at}</td>
-        <td><strong>${t.site}</strong> • ${t.zone}${t.local ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">${t.local}</span>` : ""}</td>
-        <td>
-          ${t.fallback_all_managers ? `<span class="pill pill-danger">⚠️ À qualifier</span>` : `<span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span>`}
-          <div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">${t.subcategory}</div>
-        </td>
-        <td style="max-width:300px;">
-          <div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
-          <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${t.requester_service} • ${t.contact}</div>
-        </td>
-        <td>
-          <strong>${mgr}</strong>
-          <div style="font-size:0.75rem;color:var(--text-muted);">Tech : ${tech}</div>
-        </td>
-        <td>${statusPillHtml(t.status)}</td>
-      </tr>`;
-    }).join("");
+      const finalSite = siteSel.value || res.loc.site;
+      const finalZone = zoneSel.value || res.loc.zone;
+      const finalLocal = localInp.value.trim() || res.loc.localHint || "";
+      const finalContact = contactInp.value.trim() || res.loc.phoneHint || "Poste interne";
+      const nextNum = 2322 + interventions.filter(x => Number(x.id.split("-")[1]) >= 2322).length;
+      const newId = `DTSE-${nextNum}`;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("fr-FR") + " - " + now.toTimeString().slice(0, 5);
 
-    tbody.querySelectorAll("tr.clickable-row").forEach(row => {
-      row.addEventListener("click", () => openTicketModal(row.dataset.id));
-    });
-  }
+      const newTicket = {
+        id: newId,
+        created_at: dateStr,
+        site: finalSite,
+        site_name: finalSite === "PP" ? "Philharmonie de Paris" : "Cité de la Musique",
+        zone: finalZone,
+        local: finalLocal,
+        category_id: res.categoryId,
+        subcategory: res.subcategory,
+        description: txt,
+        requester_service: "Portail ALLO DTSE",
+        contact: finalContact,
+        status: res.isFallback ? "À qualifier" : "En attente",
+        manager_id: res.isFallback ? "ALL_MANAGERS" : res.category.lead_manager_id,
+        supervisor_ids: res.isFallback ? DATA.staff.filter(s => s.is_manager_alert).map(s => s.id) : res.category.supervisor_ids,
+        technician_id: null,
+        confidence: res.confidence,
+        fallback_all_managers: res.isFallback,
+        photo: pendingPhotoDataUrl,
+        comments: [{
+          author: "DTSE",
+          date: dateStr,
+          text: res.isFallback ? `Confiance ${res.confidence}% < ${res.threshold}% : envoyé à tous les managers.` : `Intervention créée (${res.confidence}%) en ${res.category.name} > ${res.subcategory}.`
+        }]
+      };
 
-  ["searchFilter", "siteFilter", "statusFilter", "catFilter", "myScopeOnly"].forEach(id => {
-    document.getElementById(id).addEventListener("input", renderInterventions);
-  });
-
-  function openTicketModal(ticketId) {
-    const t = interventions.find(x => x.id === ticketId);
-    if (!t) return;
-    const c = catMap[t.category_id] || DATA.categories[0];
-    document.getElementById("modalTitle").textContent = `${t.id} — ${t.site_name} (${t.zone})`;
-
-    const catOptions = DATA.categories
-      .filter(cat => cat.site_restriction === "ALL" || cat.site_restriction === t.site)
-      .map(cat => `<option value="${cat.id}" ${cat.id === t.category_id ? "selected" : ""}>${cat.emoji} ${cat.name}</option>`).join("");
-
-    const eligibleTechs = c.team_member_ids.map(id => staffMap[id]).filter(Boolean);
-    const techOptions = `<option value="">-- Non assigné --</option>` +
-      eligibleTechs.map(s => `<option value="${s.id}" ${s.id === t.technician_id ? "selected" : ""}>${s.name} (${s.role})</option>`).join("");
-
-    const statuses = ["À qualifier", "En attente", "Planifiée", "En cours", "Clôturée", "Refusée"];
-    const statusOptions = statuses.map(st => `<option value="${st}" ${st === t.status ? "selected" : ""}>${st}</option>`).join("");
-
-    document.getElementById("modalBody").innerHTML = `
-      <div style="padding:0.8rem;background:var(--bg-elevated);border-radius:10px;border:1px solid var(--border);white-space:pre-line;font-size:0.86rem;">${t.description.replace(/</g, "&lt;")}</div>
-      ${t.photo ? `<img src="${t.photo}" alt="Photo jointe" style="max-height:180px;border-radius:8px;border:1px solid var(--border);" />` : ""}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;font-size:0.82rem;">
-        <div><span style="color:var(--text-muted);">Service demandeur :</span><br><strong>${t.requester_service}</strong></div>
-        <div><span style="color:var(--text-muted);">Contact & Poste :</span><br><strong>${t.contact}</strong></div>
-        <div><span style="color:var(--text-muted);">Localisation :</span><br><strong>${t.site} • ${t.zone} ${t.local ? "— " + t.local : ""}</strong></div>
-        <div><span style="color:var(--text-muted);">Créée le :</span><br><strong>${t.created_at}</strong></div>
-      </div>
-      <hr style="border:none;border-top:1px solid var(--border);" />
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;">
-        <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Catégorie</label>
-          <select id="modCat" style="width:100%;margin-top:3px;">${catOptions}</select>
-        </div>
-        <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Technicien assigné</label>
-          <select id="modTech" style="width:100%;margin-top:3px;">${techOptions}</select>
-        </div>
-        <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Statut</label>
-          <select id="modStatus" style="width:100%;margin-top:3px;">${statusOptions}</select>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;">
-        <button class="btn btn-primary" id="saveTicketChangesBtn">💾 Enregistrer</button>
-      </div>
-      <div style="border-top:1px solid var(--border);padding-top:0.75rem;">
-        <strong style="font-size:0.83rem;">💬 Échanges (${(t.comments || []).length})</strong>
-        <div style="margin-top:0.5rem;display:grid;gap:0.4rem;max-height:150px;overflow-y:auto;">
-          ${(t.comments || []).map(cm => `<div style="font-size:0.8rem;padding:0.45rem 0.65rem;background:var(--bg-elevated);border-radius:8px;"><strong>${cm.author}</strong> <span style="color:var(--text-muted);font-size:0.72rem;">(${cm.date})</span><br>${cm.text.replace(/</g, "&lt;")}</div>`).join("") || '<span style="font-size:0.78rem;color:var(--text-muted);">Aucun commentaire.</span>'}
-        </div>
-        <div style="display:flex;gap:0.5rem;margin-top:0.6rem;">
-          <input type="text" id="modCommentInput" placeholder="Ajouter un commentaire..." style="flex:1;" />
-          <button class="btn" id="addCommentBtn">Publier</button>
-        </div>
-      </div>
-    `;
-
-    document.getElementById("modCat").addEventListener("change", e => {
-      const newC = catMap[e.target.value];
-      const techSel = document.getElementById("modTech");
-      techSel.innerHTML = `<option value="">-- Non assigné --</option>` +
-        newC.team_member_ids.map(id => `<option value="${id}">${staffMap[id]?.name || id}</option>`).join("");
-    });
-
-    document.getElementById("saveTicketChangesBtn").addEventListener("click", () => {
-      const newCatId = document.getElementById("modCat").value;
-      const newC = catMap[newCatId];
-      t.category_id = newCatId;
-      t.manager_id = newC.lead_manager_id;
-      t.supervisor_ids = newC.supervisor_ids;
-      t.technician_id = document.getElementById("modTech").value || null;
-      t.status = document.getElementById("modStatus").value;
-      if (t.status !== "À qualifier") t.fallback_all_managers = false;
-      if (t.technician_id && t.status === "En attente") t.status = "Planifiée";
+      interventions.unshift(newTicket);
       saveInterventions();
-      renderInterventions();
+
+      if (res.isFallback) {
+        setBubble(
+          "⚠️ DTSE",
+          `${newId} • Tous managers`,
+          `C'est noté ! Intervention ${newId} créée en « À qualifier » et envoyée à TOUS les managers (${newTicket.site_name} • ${finalZone}).`,
+          "fallback"
+        );
+      } else {
+        const mgrName = staffMap[res.category.lead_manager_id]?.name;
+        setBubble(
+          `${res.category.emoji} DTSE`,
+          `${newId} • Créée`,
+          `Super, c'est envoyé ! Intervention ${newId} créée sur ${newTicket.site_name} (${finalZone}) en « ${res.category.name} » (${res.subcategory}) ➔ ${mgrName}.`,
+          "success"
+        );
+      }
+
+      document.getElementById("chatInput").value = "";
+      pendingPhotoDataUrl = null;
+      document.getElementById("photoPreviewBar").style.display = "none";
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById("sendChatBtn").click();
+      }
+    });
+
+    function applyQrZone(qrCode) {
+      const z = DATA.zones.find(x => x.qr === qrCode);
+      if (!z) return;
+      document.getElementById("extraFields").classList.add("open");
+      document.getElementById("siteSelect").value = z.site;
+      refreshZoneDropdown();
+      document.getElementById("zoneSelect").value = z.name;
+      updateLiveBrain();
+      setBubble("📱 DTSE", `QR ${z.qr}`, `QR scanné : ${z.site_name} — ${z.name} ! Quel est le souci ici ?`, "thinking");
+    }
+
+    document.getElementById("qrSimBtn").addEventListener("click", () => {
+      const sample = DATA.zones[Math.floor(Math.random() * DATA.zones.length)];
+      applyQrZone(sample.qr);
+    });
+    const urlQr = new URLSearchParams(window.location.search).get("qr");
+    if (urlQr) applyQrZone(urlQr);
+
+    function updateFallbackBadge() {
+      const cnt = interventions.filter(t => t.status === "À qualifier").length;
+      const b = document.getElementById("fallbackBadge");
+      b.style.display = cnt > 0 ? "inline-block" : "none";
+      b.textContent = cnt;
+    }
+    updateFallbackBadge();
+
+    function statusTag(st) {
+      if (st === "À qualifier") return `<span class="tag tag-danger">⚠️ À qualifier</span>`;
+      if (st === "En attente") return `<span class="tag tag-gold">⏳ En attente</span>`;
+      if (st === "Planifiée") return `<span class="tag tag-wood">📅 Planifiée</span>`;
+      if (st === "En cours") return `<span class="tag tag-gold">🔧 En cours</span>`;
+      if (st === "Clôturée") return `<span class="tag tag-green">✅ Clôturée</span>`;
+      return `<span class="tag tag-danger">✕ Refusée</span>`;
+    }
+
+    function renderInterventions() {
+      const q = normalizeText(document.getElementById("searchFilter").value);
+      const siteF = document.getElementById("siteFilter").value;
+      const statF = document.getElementById("statusFilter").value;
+      const catF = document.getElementById("catFilter").value;
+
+      const filtered = interventions.filter(t => {
+        if (siteF !== "ALL" && t.site !== siteF) return false;
+        if (statF !== "ALL" && t.status !== statF) return false;
+        if (catF !== "ALL" && t.category_id !== catF) return false;
+        if (q && !normalizeText(`${t.id} ${t.zone} ${t.local} ${t.description} ${t.contact} ${t.subcategory}`).includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("listCountLabel").textContent = `${filtered.length} fiche(s)`;
+      const tbody = document.getElementById("interventionsTbody");
+      tbody.innerHTML = filtered.slice(0, 80).map(t => {
+        const c = catMap[t.category_id] || DATA.categories[0];
+        const mgr = t.fallback_all_managers ? "Tous managers" : (staffMap[t.manager_id]?.name || t.manager_id);
+        const tech = t.technician_id ? (staffMap[t.technician_id]?.name || t.technician_id) : "—";
+        return `<tr class="row-click" data-id="${t.id}">
+          <td><strong>${t.id}</strong></td>
+          <td><strong>${t.site}</strong> • ${t.zone}</td>
+          <td>${t.fallback_all_managers ? '<span class="tag tag-danger">⚠️ À qualifier</span>' : `<span class="${tagClass(c.color_family)}">${c.emoji} ${c.name}</span>`}</td>
+          <td style="max-width:220px;"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.description.replace(/</g, "&lt;")}</div></td>
+          <td><strong>${mgr}</strong><br><span style="font-size:0.72rem;color:var(--muted);">${tech}</span></td>
+          <td>${statusTag(t.status)}</td>
+        </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("tr.row-click").forEach(r => r.addEventListener("click", () => openTicketModal(r.dataset.id)));
+    }
+
+    ["searchFilter", "siteFilter", "statusFilter", "catFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderInterventions);
+    });
+
+    function openTicketModal(ticketId) {
+      const t = interventions.find(x => x.id === ticketId);
+      if (!t) return;
+      const c = catMap[t.category_id] || DATA.categories[0];
+      document.getElementById("modalTitle").textContent = `${t.id} — ${t.site} • ${t.zone}`;
+      const catOptions = DATA.categories
+        .filter(cat => cat.site_restriction === "ALL" || cat.site_restriction === t.site)
+        .map(cat => `<option value="${cat.id}" ${cat.id === t.category_id ? "selected" : ""}>${cat.emoji} ${cat.name}</option>`).join("");
+      const techOptions = `<option value="">-- Non assigné --</option>` +
+        c.team_member_ids.map(id => staffMap[id]).filter(Boolean)
+          .map(s => `<option value="${s.id}" ${s.id === t.technician_id ? "selected" : ""}>${s.name}</option>`).join("");
+      const statuses = ["À qualifier", "En attente", "Planifiée", "En cours", "Clôturée", "Refusée"];
+      const statusOptions = statuses.map(st => `<option value="${st}" ${st === t.status ? "selected" : ""}>${st}</option>`).join("");
+
+      document.getElementById("modalBody").innerHTML = `
+        <div style="padding:0.75rem;background:var(--surface-soft);border-radius:14px;white-space:pre-line;font-size:0.86rem;">${t.description.replace(/</g, "&lt;")}</div>
+        ${t.photo ? `<img src="${t.photo}" alt="Photo" style="max-height:170px;border-radius:12px;" />` : ""}
+        <div style="font-size:0.8rem;color:var(--muted);">Contact : <strong style="color:var(--ink);">${t.contact}</strong> • Créée : ${t.created_at}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.55rem;">
+          <select id="modCat" style="padding:0.42rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">${catOptions}</select>
+          <select id="modTech" style="padding:0.42rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">${techOptions}</select>
+          <select id="modStatus" style="padding:0.42rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);">${statusOptions}</select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="send-btn" id="saveTicketChangesBtn" type="button" style="height:36px;font-size:0.82rem;">💾 Enregistrer</button>
+        </div>
+      `;
+
+      document.getElementById("saveTicketChangesBtn").addEventListener("click", () => {
+        const newCatId = document.getElementById("modCat").value;
+        const newC = catMap[newCatId];
+        t.category_id = newCatId;
+        t.manager_id = newC.lead_manager_id;
+        t.supervisor_ids = newC.supervisor_ids;
+        t.technician_id = document.getElementById("modTech").value || null;
+        t.status = document.getElementById("modStatus").value;
+        if (t.status !== "À qualifier") t.fallback_all_managers = false;
+        if (t.technician_id && t.status === "En attente") t.status = "Planifiée";
+        saveInterventions();
+        document.getElementById("ticketModal").classList.remove("open");
+      });
+
+      document.getElementById("ticketModal").classList.add("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("ticketModal").classList.remove("open");
     });
 
-    document.getElementById("addCommentBtn").addEventListener("click", () => {
-      const inp = document.getElementById("modCommentInput");
-      if (!inp.value.trim()) return;
-      const now = new Date();
-      t.comments = t.comments || [];
-      t.comments.push({
-        author: currentProfile.label.split("—")[0].trim(),
-        date: now.toLocaleDateString("fr-FR") + " - " + now.toTimeString().slice(0, 5),
-        text: inp.value.trim()
-      });
-      saveInterventions();
-      openTicketModal(t.id);
+    function renderOrgAndZones() {
+      document.getElementById("orgCardsContainer").innerHTML = DATA.categories.map(c => {
+        const mgr = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
+        const techs = c.team_member_ids.map(id => staffMap[id]?.name || id).join(", ");
+        return `<div class="kpi-box">
+          <div style="font-weight:700;font-size:0.84rem;">${c.emoji} ${c.name}</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;">Manager : <strong style="color:var(--ink);">${mgr}</strong></div>
+          <div style="font-size:0.73rem;color:var(--muted);margin-top:2px;">Équipe : ${techs}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("zonesTbody").innerHTML = DATA.zones.map(z => `
+        <tr>
+          <td><strong>${z.site}</strong></td>
+          <td>${z.name}</td>
+          <td><code>${z.qr}</code></td>
+          <td><button class="ghost-btn qr-jump-btn" data-qr="${z.qr}" type="button" style="padding:0.25rem 0.6rem;font-size:0.72rem;">📱 Tester</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".qr-jump-btn").forEach(b => b.addEventListener("click", () => applyQrZone(b.dataset.qr)));
+    }
+
+    function renderAnalytics() {
+      const st = DATA.historical_stats;
+      document.getElementById("kpiContainer").innerHTML = `
+        <div class="kpi-box"><div style="font-size:0.72rem;color:var(--muted);">Tickets analysés</div><div class="kpi-num">${st.total_tickets}</div></div>
+        <div class="kpi-box"><div style="font-size:0.72rem;color:var(--muted);">Sas supprimé</div><div class="kpi-num" style="color:var(--green);">-14,9 h</div></div>
+        <div class="kpi-box"><div style="font-size:0.72rem;color:var(--muted);">Rejets & Erreurs PP/CM</div><div class="kpi-num" style="color:var(--wood);">${st.rejected_count + st.site_mismatch_errors_detected}</div></div>
+        <div class="kpi-box"><div style="font-size:0.72rem;color:var(--muted);">Précision IA</div><div class="kpi-num" style="color:var(--gold-deep);">${MODEL.meta.training_accuracy_pct}%</div></div>
+      `;
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(interventions, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "allo-dtse-interventions.json";
+      a.click();
     });
 
-    document.getElementById("ticketModal").classList.add("open");
-  }
-
-  document.getElementById("closeModalBtn").addEventListener("click", () => {
-    document.getElementById("ticketModal").classList.remove("open");
-  });
-
-  function renderOrgAndZones() {
-    document.getElementById("orgCardsContainer").innerHTML = DATA.categories.map(c => {
-      const mgr = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
-      const sups = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
-      const techs = c.team_member_ids.map(id => staffMap[id]?.name || id).join(", ");
-      return `<div class="card">
-        <div class="card-header">
-          <h2><span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span></h2>
-          <span style="font-size:0.75rem;color:var(--text-muted);">${c.subcategories.length} sous-cat.</span>
-        </div>
-        <div class="card-body" style="font-size:0.82rem;display:grid;gap:0.45rem;">
-          <div><strong>Manager direct :</strong> ${mgr}</div>
-          <div><strong>Supervision :</strong> ${sups}</div>
-          <div><strong>Équipe / Techniciens :</strong> ${techs}</div>
-          <details style="margin-top:4px;">
-            <summary style="cursor:pointer;color:var(--accent-strong);font-weight:600;">Voir les ${c.subcategories.length} sous-catégories</summary>
-            <div style="margin-top:6px;color:var(--text-muted);font-size:0.77rem;">• ${c.subcategories.join("<br>• ")}</div>
-          </details>
-        </div>
-      </div>`;
-    }).join("");
-
-    document.getElementById("zonesTbody").innerHTML = DATA.zones.map(z => `
-      <tr>
-        <td><strong>${z.site}</strong> — ${z.site_name}</td>
-        <td><strong>${z.name}</strong></td>
-        <td><code>${z.qr}</code></td>
-        <td><button class="btn qr-jump-btn" data-qr="${z.qr}" style="font-size:0.75rem;">📱 Tester ce QR</button></td>
-      </tr>
-    `).join("");
-
-    document.querySelectorAll(".qr-jump-btn").forEach(b => {
-      b.addEventListener("click", () => applyQrZone(b.dataset.qr));
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["ID", "Date", "Site", "Zone", "Local", "Categorie", "Sous_categorie", "Statut", "Manager", "Technicien", "Contact", "Description"];
+      const rows = interventions.map(t => [
+        t.id, t.created_at, t.site, t.zone, t.local, catMap[t.category_id]?.name || t.category_id,
+        t.subcategory, t.status, staffMap[t.manager_id]?.name || t.manager_id,
+        staffMap[t.technician_id]?.name || "", t.contact, (t.description || "").replace(/\r?\n/g, " ")
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
+      const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "allo-dtse-export.csv";
+      a.click();
     });
-  }
 
-  function renderAnalytics() {
-    const st = DATA.historical_stats;
-    document.getElementById("kpiContainer").innerHTML = `
-      <div class="kpi-card">
-        <div class="kv-label" style="font-size:0.78rem;">Historique analysé</div>
-        <div class="kpi-val">${st.total_tickets.toLocaleString("fr-FR")}</div>
-        <div class="kpi-sub">PP : ${st.pp_tickets} • CM : ${st.cm_tickets}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kv-label" style="font-size:0.78rem;">Gain Sas Demande ➔ Intervention</div>
-        <div class="kpi-val" style="color:var(--green);">-14,9 h</div>
-        <div class="kpi-sub">Médiane d'acceptation supprimée (moy. 123,9 h)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kv-label" style="font-size:0.78rem;">Erreurs PP/CM & Rejets évités</div>
-        <div class="kpi-val" style="color:var(--wood);">${st.rejected_count + st.site_mismatch_errors_detected}</div>
-        <div class="kpi-sub">${st.rejected_count} rejets + ${st.site_mismatch_errors_detected} erreurs Site/Catégorie</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kv-label" style="font-size:0.78rem;">Précision Classifieur Embarqué</div>
-        <div class="kpi-val" style="color:var(--accent-strong);">${MODEL.meta.training_accuracy_pct} %</div>
-        <div class="kpi-sub">Sur ${st.clean_training_count} tickets propres • 124 sous-catégories</div>
-      </div>
-    `;
-  }
-
-  document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(interventions, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "allo-dtse-interventions.json";
-    a.click();
-  });
-
-  document.getElementById("exportCsvBtn").addEventListener("click", () => {
-    const headers = ["ID", "Date", "Site", "Zone", "Local", "Categorie", "Sous_categorie", "Statut", "Manager", "Technicien", "Service_Demandeur", "Contact", "Description"];
-    const rows = interventions.map(t => [
-      t.id, t.created_at, t.site, t.zone, t.local, catMap[t.category_id]?.name || t.category_id,
-      t.subcategory, t.status, staffMap[t.manager_id]?.name || t.manager_id,
-      staffMap[t.technician_id]?.name || "", t.requester_service, t.contact,
-      (t.description || "").replace(/\r?\n/g, " ")
-    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";"));
-    const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "allo-dtse-export.csv";
-    a.click();
-  });
-
-  document.getElementById("resetStorageBtn").addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_KEY);
-    interventions = DATA.seed_interventions.slice();
-    updateFallbackBadge();
-    renderRecentFeed();
-    renderAnalytics();
-    alert("Base locale réinitialisée.");
-  });
-})();
-</script>
+    document.getElementById("resetStorageBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      interventions = DATA.seed_interventions.slice();
+      updateFallbackBadge();
+      renderInterventions();
+      renderAnalytics();
+    });
+  })();
+  </script>
 </body>
 </html>
