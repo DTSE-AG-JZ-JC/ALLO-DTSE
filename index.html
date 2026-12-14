@@ -631,6 +631,8 @@
 
     // Contractual & high-precision DTSE domain rules
     if (/\b(gerbeur|fenwick|nacelle|transpalette|camionnette|fourgon|vehicule|utilitaire)\b/.test(norm)) logits.vehicules_nacelles += 3.5;
+   if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
+  logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;}
     if (/\b(talkie|walkie|motorola|antenne|carte sim|forfait|smartphone|iphone|telephone mobile|telephone portable|radio)\b/.test(norm)) logits.telephonie_mobile += 3.2;
     if (/\b(ligne fixe|telephone fixe|renommage|renommer|poste fixe|combine|annuaire)\b/.test(norm)) logits.telephonie_fixe += 3.5;
     if (/\b(imprimante|copieur|toshiba|toner|encre|bourrage|affranchir|affranchissement|colis|coursier|ramette|a4|a3)\b/.test(norm)) logits.colis_courrier += 3.0;
