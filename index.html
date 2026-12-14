@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALLO DTSE — GMAO & Chatbot Intelligent | Philharmonie & Cité de la Musique</title>
+  <title>ALLO DTSE — GMAO & Mascottes Interactives | Philharmonie & Cité de la Musique</title>
   <style>
     :root[data-theme="dark"] {
       --bg: #0b0f17;
@@ -25,7 +25,9 @@
       --danger-bg: rgba(248, 113, 113, 0.16);
       --purple: #c084fc;
       --purple-bg: rgba(192, 132, 252, 0.16);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --stage-bg: #eef2f7;
+      --stage-text: #0f172a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
     :root[data-theme="light"] {
       --bg: #f1f5f9;
@@ -47,8 +49,11 @@
       --danger-bg: rgba(220, 38, 38, 0.12);
       --purple: #7e22ce;
       --purple-bg: rgba(126, 34, 206, 0.12);
+      --stage-bg: #f8fafc;
+      --stage-text: #0f172a;
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -59,10 +64,11 @@
       flex-direction: column;
       line-height: 1.45;
     }
+
     header {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -73,19 +79,23 @@
       z-index: 50;
     }
     .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff; font-weight: 800; font-size: 0.95rem;
-      display: flex; align-items: center; justify-content: center;
-      letter-spacing: -0.5px;
+    .brand-logo-img {
+      height: 40px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
     }
     .brand-title h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-title p { font-size: 0.75rem; color: var(--text-muted); }
-    .header-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .brand-title p { font-size: 0.74rem; color: var(--text-muted); }
+
+    .header-controls { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     select, input, textarea, button {
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text);
     }
     select, input, textarea {
@@ -96,6 +106,7 @@
       outline: none;
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+
     .btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -104,25 +115,36 @@
       cursor: pointer;
       font-weight: 600;
       transition: all 0.15s ease;
-      display: inline-flex; align-items: center; gap: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
     .btn:hover { border-color: var(--accent); }
     .btn-primary {
       background: var(--accent);
-      color: #08101d;
+      color: #06101e;
       border-color: var(--accent);
     }
-    :root[data-theme="light"] .btn-primary { color: #fff; }
+    :root[data-theme="light"] .btn-primary { color: #ffffff; }
     .btn-primary:hover { opacity: 0.92; }
+
     .nav-tabs {
-      display: flex; gap: 0.35rem; padding: 0.6rem 1.25rem;
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 1.25rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
       overflow-x: auto;
     }
     .tab-btn {
-      background: transparent; border: 1px solid transparent;
-      padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer;
-      font-weight: 600; color: var(--text-muted); white-space: nowrap;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
     .tab-btn.active {
       background: var(--accent-soft);
@@ -130,21 +152,29 @@
       border-color: var(--accent);
     }
     .badge-count {
-      background: var(--danger); color: #fff; font-size: 0.7rem;
-      padding: 1px 6px; border-radius: 99px; margin-left: 4px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
     }
-    main { flex: 1; padding: 1.25rem; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+    main { flex: 1; padding: 1.15rem 1.25rem; max-width: 1520px; width: 100%; margin: 0 auto; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Chatbot Grid */
-    .chat-layout {
+    /* 3-Column Stage Layout: Left (Demande & Historique court) | Center (Bulle + Bonhommes + Saisie) | Right (Indices & Routage) */
+    .stage-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 1.2rem;
+      grid-template-columns: 0.82fr 1.35fr 0.88fr;
+      gap: 1.1rem;
       align-items: start;
     }
-    @media (max-width: 980px) { .chat-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1180px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -153,74 +183,208 @@
       overflow: hidden;
     }
     .card-header {
-      padding: 0.9rem 1.1rem;
+      padding: 0.82rem 1rem;
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .card-header h2 { font-size: 0.95rem; font-weight: 700; }
-    .card-body { padding: 1rem 1.1rem; }
+    .card-header h2 { font-size: 0.92rem; font-weight: 700; }
+    .card-body { padding: 0.95rem 1rem; }
 
+    /* Center Mascot Stage */
+    .mascot-stage {
+      background: linear-gradient(180deg, rgba(56,189,248,0.08) 0%, var(--bg-elevated) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Speech Bubble above the characters */
+    .speech-bubble {
+      position: relative;
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 0.85rem 1.05rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .speech-bubble.fallback-mode {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.06);
+    }
+    .speech-bubble.success-mode {
+      border-color: var(--green);
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 12px 12px 0;
+      border-style: solid;
+      border-color: var(--accent) transparent transparent transparent;
+    }
+    .speech-bubble.fallback-mode::after {
+      border-color: var(--danger) transparent transparent transparent;
+    }
+    .speech-bubble.success-mode::after {
+      border-color: var(--green) transparent transparent transparent;
+    }
+    .bubble-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .bubble-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    /* Characters Box (testmp4.mp4 with instant fallback to testpng.png) */
+    .characters-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .characters-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .characters-wrap.is-thinking .characters-media {
+      transform: scale(1.025);
+      filter: brightness(1.04) saturate(1.12);
+    }
+    .characters-wrap.is-alert .characters-media {
+      filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.45));
+    }
+    .media-pill-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Quick Scenarios */
     .quick-chips {
-      display: flex; gap: 0.4rem; flex-wrap: wrap;
-      padding: 0.65rem 1rem; background: var(--bg-elevated);
+      display: flex;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 0.95rem;
+      background: var(--bg-elevated);
       border-bottom: 1px solid var(--border);
     }
     .chip {
-      font-size: 0.74rem; padding: 0.3rem 0.6rem; border-radius: 99px;
-      background: var(--bg-card); border: 1px solid var(--border);
-      cursor: pointer; color: var(--text-muted); transition: 0.15s;
+      font-size: 0.73rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: 99px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.15s;
     }
     .chip:hover { color: var(--accent); border-color: var(--accent); }
 
-    .chat-messages {
-      height: 410px; overflow-y: auto; padding: 1rem;
-      display: flex; flex-direction: column; gap: 0.75rem;
-    }
-    .msg {
-      max-width: 86%; padding: 0.75rem 0.95rem; border-radius: 12px;
-      font-size: 0.87rem; white-space: pre-line;
-    }
-    .msg-bot {
-      align-self: flex-start;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 3px;
-    }
-    .msg-user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #06101e;
-      font-weight: 500;
-      border-bottom-right-radius: 3px;
-    }
-    :root[data-theme="light"] .msg-user { color: #fff; }
-
+    /* Input Area linked directly to the characters */
     .chat-form-bar {
-      border-top: 1px solid var(--border);
-      padding: 0.85rem 1rem;
-      display: flex; flex-direction: column; gap: 0.6rem;
-      background: var(--bg-elevated);
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      background: var(--bg-card);
     }
     .chat-meta-inputs {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.45rem;
     }
-    .chat-input-row { display: flex; gap: 0.5rem; }
+    .chat-input-row { display: flex; gap: 0.45rem; align-items: stretch; }
     .chat-input-row textarea {
-      flex: 1; resize: none; height: 54px; padding: 0.55rem 0.75rem;
+      flex: 1;
+      resize: none;
+      height: 54px;
+      padding: 0.5rem 0.7rem;
     }
 
-    /* Live Brain Panel */
+    /* Left Column: Mini feed of recent exchanges & created tickets */
+    .mini-feed {
+      max-height: 430px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .feed-item {
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .feed-item:hover { border-color: var(--accent); }
+    .feed-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Right Column: Confidence & Routing Indices */
     .kv-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.48rem 0; border-bottom: 1px dashed var(--border); font-size: 0.83rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.46rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.82rem;
       gap: 0.5rem;
     }
     .kv-row:last-child { border-bottom: none; }
     .kv-label { color: var(--text-muted); }
+
     .pill {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
     .pill-yellow { background: var(--yellow-bg); color: var(--yellow); }
     .pill-orange { background: var(--orange-bg); color: var(--orange); }
@@ -230,56 +394,85 @@
     .pill-accent { background: var(--accent-soft); color: var(--accent); }
 
     .conf-bar-wrap {
-      height: 8px; background: var(--bg-input); border-radius: 99px;
-      overflow: hidden; margin: 0.4rem 0 0.75rem; border: 1px solid var(--border);
+      height: 9px;
+      background: var(--bg-input);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0.35rem 0 0.7rem;
+      border: 1px solid var(--border);
     }
     .conf-bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
 
-    /* Table & Filters */
+    /* Tables & Filters */
     .filters-bar {
-      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;
-      align-items: center; justify-content: space-between;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
     }
     .filters-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th, td {
-      padding: 0.7rem 0.8rem; text-align: left;
+      padding: 0.68rem 0.78rem;
+      text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    th { background: var(--bg-elevated); color: var(--text-muted); font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
     tr.clickable-row { cursor: pointer; transition: background 0.12s; }
     tr.clickable-row:hover { background: var(--bg-elevated); }
 
-    /* KPI Grid */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.9rem; margin-bottom: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
     }
     .kpi-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
     }
-    .kpi-val { font-size: 1.6rem; font-weight: 800; margin-top: 0.2rem; }
-    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 0.2rem; }
+    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
 
-    /* Org Grid */
     .org-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem; margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
     }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      display: none; align-items: center; justify-content: center;
-      z-index: 100; padding: 1rem;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; max-width: 700px; width: 100%;
-      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
     }
   </style>
 </head>
@@ -287,14 +480,14 @@
 
 <header>
   <div class="brand">
-    <div class="brand-logo">DTSE</div>
+    <img src="testpng.png" alt="Logo ALLO DTSE" class="brand-logo-img" onerror="this.style.display='none';" />
     <div class="brand-title">
       <h1>ALLO DTSE</h1>
       <p>GMAO Unifiée (1 Demande = 1 Intervention) • Philharmonie & Cité de la Musique</p>
     </div>
   </div>
   <div class="header-controls">
-    <label style="font-size:0.78rem;color:var(--text-muted);">Profil actif :</label>
+    <label style="font-size:0.78rem;color:var(--text-muted);">Profil :</label>
     <select id="profileSelect" title="Simuler un service demandeur, manager ou technicien"></select>
     <button class="btn" id="qrSimBtn" title="Simuler le scan d'un QR Code de zone">📱 Scan QR Zone</button>
     <button class="btn" id="themeBtn">☀️ / 🌙</button>
@@ -302,38 +495,75 @@
 </header>
 
 <nav class="nav-tabs">
-  <button class="tab-btn active" data-tab="tab-chat">💬 Chatbot Nouvelle Intervention</button>
+  <button class="tab-btn active" data-tab="tab-chat">🎭 Mascottes & Nouvelle Intervention</button>
   <button class="tab-btn" data-tab="tab-list">📋 Interventions <span id="fallbackBadge" class="badge-count" style="display:none;">0</span></button>
   <button class="tab-btn" data-tab="tab-org">🧭 Équipes, Catégories & 32 Zones QR</button>
   <button class="tab-btn" data-tab="tab-stats">📊 Analytics (2 309 tickets) & Export Hostinger</button>
 </nav>
 
 <main>
-  <!-- TAB 1: CHATBOT -->
+  <!-- TAB 1: CENTRAL MASCOTS STAGE + SIDE PANELS -->
   <section id="tab-chat" class="tab-panel active">
-    <div class="chat-layout">
+    <div class="stage-grid">
+
+      <!-- LEFT SIDE: DERNIÈRES INTERVENTIONS & RACCOURCIS -->
       <div class="card">
         <div class="card-header">
-          <h2>🤖 Assistant ALLO DTSE — Création directe d'intervention</h2>
-          <button class="btn" id="resetChatBtn" style="font-size:0.76rem;">↺ Nouvelle saisie</button>
+          <h2>⚡ Dernières Interventions (1=1)</h2>
+          <button class="btn" id="openFullListBtn" style="font-size:0.74rem;">Tout voir ➔</button>
         </div>
-        <div class="quick-chips" id="quickScenarios">
-          <span style="font-size:0.74rem;font-weight:700;align-self:center;margin-right:4px;">Tester un cas :</span>
-          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="La porte du bureau 1.45 ferme très mal, le groom claque fort.">🔧 Porte PP (➔ Engie Brahim)</button>
-          <button class="chip" data-site="CM" data-zone="Au Niveau 3" data-msg="La serrure de la porte du bureau PT609 bloque complètement.">👷 Porte CM (➔ Bâtiment Jamale)</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 7" data-msg="Pourriez-vous refaire un double de clé pour le bureau 7.11 svp ?">🔑 Double clé PP (➔ Bâtiment Jamale)</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 5" data-msg="Besoin d'installer 6 tables, 12 chaises et 2 paravents au Grand Salon demain avant 14h.">🛒 Mobilier (➔ Logistique Stéphane)</button>
-          <button class="chip" data-site="PP" data-zone="Extérieur Philharmonie" data-msg="Il y a un graffiti sur le muret ouest et besoin d'un nettoyage haute pression.">🚮 Nettoyage (➔ Millenium Jaouad)</button>
-          <button class="chip" data-site="CM" data-zone="Au Sous-sol -2" data-msg="Le gerbeur Fenwick de la réserve ne charge plus et fait sauter la prise.">🚗 Gerbeur (➔ Logistique / VRO)</button>
-          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="J'ai un bug d'accès sur le logiciel SAP comptabilité et mon écran Mac clignote.">⚠️ Hors-cadre (➔ Fallback Tous Managers)</button>
+        <div class="card-body">
+          <p style="font-size:0.77rem;color:var(--text-muted);margin-bottom:0.65rem;">
+            Chaque envoi crée directement une <strong>Intervention</strong> sans étape intermédiaire. Clique sur une fiche pour suivre ou qualifier.
+          </p>
+          <div class="mini-feed" id="recentFeedList"></div>
+        </div>
+      </div>
+
+      <!-- CENTER STAGE: BUBBLE ABOVE + CHARACTERS + INPUT -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🎵 Équipe ALLO DTSE — Bulle & Saisie Directe</h2>
+          <div style="display:flex;gap:0.4rem;">
+            <button class="btn" id="toggleMotionBtn" style="font-size:0.74rem;" title="Lecture / Pause vidéo testmp4.mp4">⏯ Anim</button>
+            <button class="btn" id="resetChatBtn" style="font-size:0.74rem;">↺ Vider</button>
+          </div>
         </div>
 
-        <div class="chat-messages" id="chatMessages"></div>
+        <div class="quick-chips" id="quickScenarios">
+          <span style="font-size:0.72rem;font-weight:700;align-self:center;margin-right:2px;">Tests :</span>
+          <button class="chip" data-site="PP" data-zone="Niveau -2" data-msg="À la Philharmonie PP au niveau -2, les éclairages de la circulation ne fonctionnent plus.">💡 Éclairage PP</button>
+          <button class="chip" data-site="CM" data-zone="Au Niveau 3" data-msg="La serrure de la porte du bureau PT609 bloque complètement.">🔒 Serrure CM</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 7" data-msg="Pourriez-vous refaire un double de clé pour le bureau 7.11 svp ?">🔑 Double clé PP</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 5" data-msg="Besoin d'installer 6 tables, 12 chaises et 2 paravents au Grand Salon demain avant 14h.">🪑 Mobilier</button>
+          <button class="chip" data-site="PP" data-zone="Extérieur Philharmonie" data-msg="Il y a un graffiti sur le muret ouest et besoin d'un nettoyage.">🧹 Nettoyage</button>
+          <button class="chip" data-site="PP" data-zone="Niveau 1" data-msg="J'ai un bug d'accès sur le logiciel SAP comptabilité et mon écran Mac clignote.">⚠️ Hors-cadre</button>
+        </div>
+
+        <div class="mascot-stage">
+          <!-- Speech Bubble right above the characters -->
+          <div class="speech-bubble" id="mascotBubble">
+            <div class="bubble-top">
+              <strong id="bubbleSpeaker">🎸🎺🎷🎹 Les Bonhommes ALLO DTSE</strong>
+              <span id="bubbleBadge" class="pill pill-accent">Prêt</span>
+            </div>
+            <div class="bubble-text" id="bubbleText">Bonjour ! Écris ta demande ci-dessous : je détecte le bâtiment, la zone, la catégorie et j'assigne l'intervention immédiatement. En cas de doute, j'alerte tous les managers !</div>
+          </div>
+
+          <!-- Central Characters Media (testmp4.mp4 with fallback to testpng.png) -->
+          <div class="characters-wrap" id="charactersWrap">
+            <video id="mascotVideo" class="characters-media" autoplay loop muted playsinline poster="testpng.png">
+              <source src="testmp4.mp4" type="video/mp4" />
+            </video>
+            <img id="mascotFallbackImg" src="testpng.png" alt="Bonhommes ALLO DTSE" class="characters-media" style="display:none;" />
+            <span class="media-pill-tag" id="mediaStatusTag">testmp4.mp4 • Actif</span>
+          </div>
+        </div>
 
         <div class="chat-form-bar">
           <div class="chat-meta-inputs">
             <select id="siteSelect">
-              <option value="">Site : Auto-détection / Choisir *</option>
+              <option value="">Site : Auto / Choisir *</option>
               <option value="PP">PP — Philharmonie de Paris</option>
               <option value="CM">CM — Cité de la Musique</option>
             </select>
@@ -344,7 +574,7 @@
             <input type="text" id="contactInput" placeholder="Nom Prénom + Poste 4 chiffres *" />
           </div>
           <div class="chat-input-row">
-            <textarea id="chatInput" placeholder="Décris le problème (quoi, où, depuis quand)... L'analyse IA s'actualise en direct à droite."></textarea>
+            <textarea id="chatInput" placeholder="Décris ton besoin ici... Les indices à droite s'ajustent en direct et les bonhommes te répondent dans la bulle."></textarea>
             <label class="btn" title="Joindre une photo" style="cursor:pointer;">
               📷 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
             </label>
@@ -354,15 +584,15 @@
         </div>
       </div>
 
-      <!-- LIVE CLASSIFIER X-RAY -->
+      <!-- RIGHT SIDE: CONFIDENCE INDICES & ROUTING -->
       <div class="card">
         <div class="card-header">
-          <h2>🧠 Diagnostic Temps Réel du Classifieur Embarqué</h2>
-          <span class="pill pill-accent" id="modelMetaBadge">Modèle 95.8%</span>
+          <h2>📈 Indices de Confiance & Routage</h2>
+          <span class="pill pill-accent" id="modelMetaBadge">IA 95.8%</span>
         </div>
         <div class="card-body">
           <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
-            <span>Indice de confiance IA + Règles métier</span>
+            <span>Indice de confiance IA + Règles</span>
             <strong id="liveConfText">0 %</strong>
           </div>
           <div class="conf-bar-wrap">
@@ -370,45 +600,46 @@
           </div>
 
           <div class="kv-row">
-            <span class="kv-label">Seuil Fallback « Tous les managers »</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:90px;" />
+            <span class="kv-label">Seuil Fallback « Tous managers »</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <input type="range" id="thresholdSlider" min="40" max="85" value="65" style="width:76px;" />
               <strong id="thresholdVal">65%</strong>
             </div>
           </div>
           <div class="kv-row">
-            <span class="kv-label">Site & Zone détectés</span>
-            <strong id="liveSiteZone">En attente de saisie…</strong>
+            <span class="kv-label">Site & Zone</span>
+            <strong id="liveSiteZone" style="text-align:right;">En attente…</strong>
           </div>
           <div class="kv-row">
             <span class="kv-label">Catégorie prédite</span>
             <span id="liveCatPill" class="pill pill-accent">—</span>
           </div>
           <div class="kv-row">
-            <span class="kv-label">Sous-catégorie (sur 124)</span>
-            <strong id="liveSubcat" style="text-align:right;">—</strong>
+            <span class="kv-label">Sous-catégorie (124)</span>
+            <strong id="liveSubcat" style="text-align:right;font-size:0.79rem;">—</strong>
           </div>
           <div class="kv-row">
             <span class="kv-label">Manager responsable</span>
             <strong id="liveManager" style="text-align:right;">—</strong>
           </div>
           <div class="kv-row">
-            <span class="kv-label">Chaîne de supervision</span>
-            <span id="liveSupervisors" style="text-align:right;font-size:0.78rem;color:var(--text-muted);">—</span>
+            <span class="kv-label">Supervision</span>
+            <span id="liveSupervisors" style="text-align:right;font-size:0.76rem;color:var(--text-muted);">—</span>
           </div>
           <div class="kv-row" style="flex-direction:column;align-items:flex-start;">
-            <span class="kv-label">Techniciens / Équipe éligibles :</span>
-            <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
+            <span class="kv-label">Équipe / Techniciens éligibles :</span>
+            <div id="liveTechList" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;"></div>
           </div>
-          <div id="liveFallbackAlert" style="display:none;margin-top:0.8rem;padding:0.7rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.8rem;font-weight:600;">
-            ⚠️ Confiance inférieure au seuil : l'intervention sera créée en statut « À qualifier » et notifiée simultanément à TOUS les managers actifs.
+          <div id="liveFallbackAlert" style="display:none;margin-top:0.7rem;padding:0.65rem;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:0.78rem;font-weight:600;">
+            ⚠️ Confiance &lt; seuil : création en statut « À qualifier » et alerte envoyée à TOUS les managers actifs.
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- TAB 2: INTERVENTIONS LIST -->
+  <!-- TAB 2: FULL INTERVENTIONS LIST -->
   <section id="tab-list" class="tab-panel">
     <div class="filters-bar">
       <div class="filters-group">
@@ -457,12 +688,12 @@
     </div>
   </section>
 
-  <!-- TAB 3: ORG CHART & ZONES -->
+  <!-- TAB 3: ORG CHART & 32 QR ZONES -->
   <section id="tab-org" class="tab-panel">
     <div class="org-grid" id="orgCardsContainer"></div>
     <div class="card">
       <div class="card-header">
-        <h2>📍 Les 32 Zones Officielles (Équipements QR) — Cité de la Musique (17) & Philharmonie (15)</h2>
+        <h2>📍 Les 32 Zones Officielles (QR Codes) — Cité de la Musique (17) & Philharmonie (15)</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -485,16 +716,16 @@
     <div class="kpi-grid" id="kpiContainer"></div>
     <div class="card" style="margin-bottom:1.2rem;">
       <div class="card-header">
-        <h2>🚀 Export des données & Passage GitHub Pages ➔ Hostinger</h2>
+        <h2>🚀 Export des données & Déploiement GitHub Pages ➔ Hostinger</h2>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="exportJsonBtn">⬇ Exporter JSON (Base complète)</button>
-          <button class="btn" id="exportCsvBtn">⬇ Exporter CSV Interventions</button>
-          <button class="btn" id="resetStorageBtn" style="color:var(--danger);">🗑 Réinitialiser démo locale</button>
+          <button class="btn btn-primary" id="exportJsonBtn">⬇ Exporter JSON</button>
+          <button class="btn" id="exportCsvBtn">⬇ Exporter CSV</button>
+          <button class="btn" id="resetStorageBtn" style="color:var(--danger);">🗑 Réinitialiser démo</button>
         </div>
       </div>
       <div class="card-body" style="font-size:0.85rem;color:var(--text-muted);display:grid;gap:0.5rem;">
-        <p><strong style="color:var(--text);">1. Phase Test (GitHub Pages) :</strong> Dépose simplement <code>index.html</code>, <code>data.js</code> et <code>model_weights.js</code> à la racine de ton dépôt GitHub et active GitHub Pages sur la branche <code>main</code>. Les nouvelles interventions créées au fil des tests sont persistées dans le navigateur.</p>
-        <p><strong style="color:var(--text);">2. Phase Production (Hostinger) :</strong> Le même front-end s'uploade tel quel dans <code>public_html/</code> sur Hostinger, en remplaçant l'enregistrement <code>localStorage</code> par un appel REST vers une base MySQL Hostinger + notifications SMTP vers les adresses <code>@cite-musique.fr</code>, <code>@engie.com</code> et <code>@millenium-sas.com</code>.</p>
+        <p><strong style="color:var(--text);">Fichiers attendus à la racine (GitHub Pages puis Hostinger) :</strong> <code>index.html</code>, <code>data.js</code>, <code>model_weights.js</code>, <code>testmp4.mp4</code> et <code>testpng.png</code>.</p>
+        <p><strong style="color:var(--text);">Bascules automatiques :</strong> Si <code>testmp4.mp4</code> n'est pas encore présent ou échoue à charger, la scène centrale affiche <code>testpng.png</code> sans erreur ; le logo de l'en-tête charge <code>testpng.png</code>.</p>
       </div>
     </div>
   </section>
@@ -511,7 +742,6 @@
   </div>
 </div>
 
-<!-- Load trained AI weights & DTSE dataset (supports root ./ or ./js/ folder automatically) -->
 <script src="model_weights.js"></script>
 <script src="js/model_weights.js"></script>
 <script src="data.js"></script>
@@ -525,7 +755,7 @@
   if (!DATA || !MODEL) {
     document.body.innerHTML = '<div style="padding:2rem;max-width:680px;margin:2rem auto;background:#1e293b;color:#fff;border-radius:12px;font-family:sans-serif;">' +
       '<h2>⚠️ Fichiers data.js ou model_weights.js introuvables</h2>' +
-      '<p style="margin-top:0.8rem;line-height:1.5;">Place <strong>data.js</strong> et <strong>model_weights.js</strong> dans le même dossier que <strong>index.html</strong> (ou dans un sous-dossier <code>js/</code>) puis recharge la page.</p></div>';
+      '<p style="margin-top:0.8rem;line-height:1.5;">Place <strong>data.js</strong> et <strong>model_weights.js</strong> dans le même dossier que <strong>index.html</strong> (ou dans <code>js/</code>) puis recharge la page.</p></div>';
     return;
   }
 
@@ -538,13 +768,63 @@
   const staffMap = Object.fromEntries(DATA.staff.map(s => [s.id, s]));
   const stopSet = new Set(MODEL.stopwords);
 
+  // Video <-> PNG fallback handling for testmp4.mp4 & testpng.png
+  const mascotVideo = document.getElementById("mascotVideo");
+  const mascotFallbackImg = document.getElementById("mascotFallbackImg");
+  const mediaStatusTag = document.getElementById("mediaStatusTag");
+  const charactersWrap = document.getElementById("charactersWrap");
+
+  function switchToPngFallback(reason) {
+    mascotVideo.style.display = "none";
+    mascotFallbackImg.style.display = "block";
+    mediaStatusTag.textContent = "testpng.png" + (reason ? " • " + reason : "");
+  }
+  mascotVideo.addEventListener("error", () => switchToPngFallback("Aperçu fixe"));
+  const srcEl = mascotVideo.querySelector("source");
+  if (srcEl) srcEl.addEventListener("error", () => switchToPngFallback("Aperçu fixe"));
+
+  document.getElementById("toggleMotionBtn").addEventListener("click", () => {
+    if (mascotVideo.style.display === "none") {
+      mascotFallbackImg.style.display = "none";
+      mascotVideo.style.display = "block";
+      mascotVideo.play().catch(() => switchToPngFallback("Aperçu fixe"));
+      mediaStatusTag.textContent = "testmp4.mp4 • Lecture";
+    } else if (mascotVideo.paused) {
+      mascotVideo.play().catch(() => {});
+      mediaStatusTag.textContent = "testmp4.mp4 • Lecture";
+    } else {
+      mascotVideo.pause();
+      mediaStatusTag.textContent = "testmp4.mp4 • Pause";
+    }
+  });
+
+  function setBubble(speaker, badgeText, badgeClass, text, mode) {
+    const bubble = document.getElementById("mascotBubble");
+    document.getElementById("bubbleSpeaker").textContent = speaker;
+    const badge = document.getElementById("bubbleBadge");
+    badge.textContent = badgeText;
+    badge.className = "pill " + (badgeClass || "pill-accent");
+    document.getElementById("bubbleText").textContent = text;
+    bubble.classList.remove("fallback-mode", "success-mode");
+    charactersWrap.classList.remove("is-thinking", "is-alert");
+    if (mode === "fallback") {
+      bubble.classList.add("fallback-mode");
+      charactersWrap.classList.add("is-alert");
+    } else if (mode === "success") {
+      bubble.classList.add("success-mode");
+    } else if (mode === "thinking") {
+      charactersWrap.classList.add("is-thinking");
+    }
+  }
+
   function saveInterventions() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(interventions)); } catch (e) {}
     updateFallbackBadge();
+    renderRecentFeed();
   }
 
   // =========================================================================
-  // HYBRID NLP CLASSIFIER (TF-IDF + LOGISTIC REGRESSION + CONTRACTUAL RULES)
+  // HYBRID NLP CLASSIFIER
   // =========================================================================
   function normalizeText(s) {
     if (!s) return "";
@@ -573,7 +853,7 @@
         }
       }
     }
-    const localMatch = text.match(/\b(bureau\s*[a-z0-9\.\-]+|PT\s*\d{3}|PL\s*\d{3}|loge\s*[a-z0-9\-]+|grand salon|salle\s+[a-z0-9\s]+)\b/i);
+    const localMatch = text.match(/\b(bureau\s*[a-z0-9\.\-]+|PT\s*\d{3}|PL\s*\d{3}|loge\s*[a-z0-9\-]+|grand salon|salle\s+[a-z0-9\s]+|circulation)\b/i);
     const phoneMatch = text.match(/\b(\d{4}|\d{2}[\s\-]\d{2}|0[167](?:[\s\.]?\d{2}){4})\b/);
     return {
       site: site || "PP",
@@ -591,9 +871,7 @@
     const norm = normalizeText(text);
     const words = norm.split(" ").filter(w => w.length >= 3 && !stopSet.has(w) && !/^\d+$/.test(w));
 
-    if (words.length === 0) {
-      return { empty: true, loc };
-    }
+    if (words.length === 0) return { empty: true, loc };
 
     const feats = [...words];
     for (let i = 0; i < words.length - 1; i++) feats.push(words[i] + "_" + words[i + 1]);
@@ -615,24 +893,21 @@
       if (!f.includes("__")) rawSignal += idf;
     }
     const normL2 = Math.sqrt(sumSq);
-    if (normL2 > 0) {
-      for (const k of Object.keys(vec)) vec[k] /= normL2;
-    }
+    if (normL2 > 0) for (const k of Object.keys(vec)) vec[k] /= normL2;
 
     const logits = {};
     MODEL.classes.forEach((cls, cIdx) => {
       let s = 0;
       const rowW = MODEL.weights[cIdx];
-      for (const [idxStr, val] of Object.entries(vec)) {
-        s += rowW[Number(idxStr)] * val;
-      }
+      for (const [idxStr, val] of Object.entries(vec)) s += rowW[Number(idxStr)] * val;
       logits[cls] = s;
     });
 
-    // Contractual & high-precision DTSE domain rules
+    // Contractual & high-precision DTSE domain boosts
+    if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
+      logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;
+    }
     if (/\b(gerbeur|fenwick|nacelle|transpalette|camionnette|fourgon|vehicule|utilitaire)\b/.test(norm)) logits.vehicules_nacelles += 3.5;
-   if (/\b(eclairage|eclairages|luminaire|luminaires|lumiere|lumieres|ampoule|ampoules|plafonnier|spots|spot)\b/.test(norm)) {
-  logits[site === "CM" ? "confort_cm" : "confort_pp"] += 3.2;}
     if (/\b(talkie|walkie|motorola|antenne|carte sim|forfait|smartphone|iphone|telephone mobile|telephone portable|radio)\b/.test(norm)) logits.telephonie_mobile += 3.2;
     if (/\b(ligne fixe|telephone fixe|renommage|renommer|poste fixe|combine|annuaire)\b/.test(norm)) logits.telephonie_fixe += 3.5;
     if (/\b(imprimante|copieur|toshiba|toner|encre|bourrage|affranchir|affranchissement|colis|coursier|ramette|a4|a3)\b/.test(norm)) logits.colis_courrier += 3.0;
@@ -645,7 +920,6 @@
       if (/\b(porte|groom|ferme porte|serrure|cylindre|cle|cles|poignee|lecteur de badge|extincteur|pierre cassee|facade)\b/.test(norm)) logits.divers_cm += 2.8;
     }
 
-    // Out-of-scope IT / HR penalty to guarantee Fallback All-Managers
     const outOfScopePenalty = /\b(sap|logiciel|mac|windows|excel|word|mot de passe|wifi|reseau informatique|paie|fiche de paie|cantine)\b/.test(norm) ? 0.35 : 1.0;
 
     const validClasses = MODEL.classes.filter(c =>
@@ -668,24 +942,16 @@
     const confidence = Math.round(probs[bestIdx] * strengthCap * outOfScopePenalty * 100);
     const bestCatId = validClasses[bestIdx];
 
-    // Predict best subcategory among the 124 subcategories
     let bestSubcat = "Autres";
     let bestSubScore = 0.6;
     const subProfiles = MODEL.subcat_profiles[bestCatId] || {};
     for (const [subName, kwWeights] of Object.entries(subProfiles)) {
       let sc = 0;
-      for (const w of words) {
-        if (kwWeights[w]) sc += kwWeights[w];
-      }
-      if (sc > bestSubScore) {
-        bestSubScore = sc;
-        bestSubcat = subName;
-      }
+      for (const w of words) if (kwWeights[w]) sc += kwWeights[w];
+      if (sc > bestSubScore) { bestSubScore = sc; bestSubcat = subName; }
     }
 
     const threshold = Number(document.getElementById("thresholdSlider").value || 65);
-    const isFallback = confidence < threshold;
-
     return {
       empty: false,
       loc,
@@ -694,20 +960,18 @@
       subcategory: bestSubcat,
       confidence,
       threshold,
-      isFallback
+      isFallback: confidence < threshold
     };
   }
 
   // =========================================================================
-  // UI INITIALIZATION & EVENTS
+  // UI INITIALIZATION & LIVE SYNC WITH MASCOTS BUBBLE + RIGHT INDICES
   // =========================================================================
-  document.getElementById("modelMetaBadge").textContent =
-    `IA : ${MODEL.meta.training_accuracy_pct}% (${MODEL.meta.trained_on_clean_tickets} tickets)`;
+  document.getElementById("modelMetaBadge").textContent = `IA ${MODEL.meta.training_accuracy_pct}%`;
 
-  // Populate Profile Selector
   const profileSelect = document.getElementById("profileSelect");
   const optGroupStaff = document.createElement("optgroup");
-  optGroupStaff.label = "Managers & Techniciens (DTSE / Engie / Millenium)";
+  optGroupStaff.label = "Managers & Techniciens";
   DATA.staff.forEach(s => {
     const o = document.createElement("option");
     o.value = "staff:" + s.id;
@@ -715,7 +979,7 @@
     optGroupStaff.appendChild(o);
   });
   const optGroupReq = document.createElement("optgroup");
-  optGroupReq.label = "Services Demandeurs (34 comptes)";
+  optGroupReq.label = "Services Demandeurs (34)";
   DATA.requesters.forEach(r => {
     const o = document.createElement("option");
     o.value = "req:" + r.name;
@@ -731,7 +995,6 @@
     renderInterventions();
   });
 
-  // Populate Zones & Categories filters
   function refreshZoneDropdown() {
     const siteVal = document.getElementById("siteSelect").value;
     const zSel = document.getElementById("zoneSelect");
@@ -755,7 +1018,6 @@
     catFilter.appendChild(o);
   });
 
-  // Tabs switching
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -767,35 +1029,15 @@
       if (btn.dataset.tab === "tab-stats") renderAnalytics();
     });
   });
+  document.getElementById("openFullListBtn").addEventListener("click", () => {
+    document.querySelector('[data-tab="tab-list"]').click();
+  });
 
-  // Theme toggle
   document.getElementById("themeBtn").addEventListener("click", () => {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   });
 
-  // Chat messages helper
-  const chatBox = document.getElementById("chatMessages");
-  function appendChat(sender, text) {
-    const div = document.createElement("div");
-    div.className = "msg " + (sender === "bot" ? "msg-bot" : "msg-user");
-    div.textContent = text;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
-
-  function initChatWelcome() {
-    chatBox.innerHTML = "";
-    appendChat("bot",
-      "Bonjour ! Je suis l'assistant ALLO DTSE.\n" +
-      "Décris directement ton besoin ci-dessous (ex: porte qui ferme mal, double de clé, mobilier, nettoyage, ligne fixe...).\n" +
-      "• Je crée immédiatement ton Intervention (sans sas d'attente) et l'assigne à la bonne équipe.\n" +
-      "• En cas de doute, j'alerte automatiquement l'ensemble des managers."
-    );
-  }
-  initChatWelcome();
-
-  // Live Brain update
   function pillClassForColor(col) {
     if (col === "yellow") return "pill pill-yellow";
     if (col === "orange") return "pill pill-orange";
@@ -816,7 +1058,7 @@
     if (res.empty) {
       document.getElementById("liveConfText").textContent = "0 %";
       bar.style.width = "0%";
-      document.getElementById("liveSiteZone").textContent = siteVal ? `${siteVal} • ${zoneVal || "Zone à choisir"}` : "En attente de saisie…";
+      document.getElementById("liveSiteZone").textContent = siteVal ? `${siteVal} • ${zoneVal || "Zone à choisir"}` : "En attente…";
       document.getElementById("liveCatPill").textContent = "—";
       document.getElementById("liveCatPill").className = "pill pill-accent";
       document.getElementById("liveSubcat").textContent = "—";
@@ -836,23 +1078,38 @@
       const catPill = document.getElementById("liveCatPill");
       catPill.textContent = "⚠️ À qualifier (Fallback)";
       catPill.className = "pill pill-danger";
-      document.getElementById("liveSubcat").textContent = `Hypothèse : ${res.category.name} (${res.confidence}%)`;
+      document.getElementById("liveSubcat").textContent = `Piste : ${res.category.name} (${res.confidence}%)`;
       const allMgrs = DATA.staff.filter(s => s.is_manager_alert && s.id !== "agaspar").map(s => s.name);
       document.getElementById("liveManager").textContent = "TOUS LES MANAGERS ACTIFS";
       document.getElementById("liveSupervisors").textContent = allMgrs.join(", ");
-      document.getElementById("liveTechList").innerHTML = '<span class="pill pill-danger">En attente de prise en main par un manager</span>';
+      document.getElementById("liveTechList").innerHTML = '<span class="pill pill-danger">Envoi groupé aux managers</span>';
       alertBox.style.display = "block";
+      setBubble(
+        "🎸🎺🎷🎹 Les Bonhommes ALLO DTSE",
+        `Confiance ${res.confidence}% < ${res.threshold}%`,
+        "pill-danger",
+        `Hmm, là on hésite (${res.confidence}%) ! Si tu envoies, on passera le ticket en « À qualifier » et on préviendra directement TOUS les managers pour qu'ils le prennent en main.`,
+        "fallback"
+      );
     } else {
       const c = res.category;
+      const mgrName = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
       const catPill = document.getElementById("liveCatPill");
       catPill.textContent = `${c.emoji} ${c.name}`;
       catPill.className = pillClassForColor(c.color_family);
       document.getElementById("liveSubcat").textContent = res.subcategory;
-      document.getElementById("liveManager").textContent = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
+      document.getElementById("liveManager").textContent = mgrName;
       document.getElementById("liveSupervisors").textContent = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
       document.getElementById("liveTechList").innerHTML = c.team_member_ids
         .map(id => `<span class="pill pill-accent">${staffMap[id]?.name || id}</span>`).join("");
       alertBox.style.display = "none";
+      setBubble(
+        `${c.emoji} Les Bonhommes ALLO DTSE`,
+        `Confiance ${res.confidence}%`,
+        c.color_family === "green" ? "pill-green" : (c.color_family === "orange" ? "pill-orange" : "pill-yellow"),
+        `On a compris (${res.confidence}%) ! Sur ${res.loc.site} (${res.loc.zone}), ça part en « ${c.name} » (${res.subcategory}) chez ${mgrName}. Clique sur Envoyer pour créer l'intervention !`,
+        "thinking"
+      );
     }
     return res;
   }
@@ -864,7 +1121,6 @@
     });
   });
 
-  // Quick Scenario Chips
   document.querySelectorAll("#quickScenarios .chip").forEach(chip => {
     chip.addEventListener("click", () => {
       document.getElementById("siteSelect").value = chip.dataset.site;
@@ -872,13 +1128,12 @@
       document.getElementById("zoneSelect").value = chip.dataset.zone;
       document.getElementById("chatInput").value = chip.dataset.msg;
       if (!document.getElementById("contactInput").value) {
-        document.getElementById("contactInput").value = "Camille Martin - 4582";
+        document.getElementById("contactInput").value = "Alexandre Gaspar 4799";
       }
       updateLiveBrain();
     });
   });
 
-  // Photo attachment
   document.getElementById("photoInput").addEventListener("change", e => {
     const file = e.target.files[0];
     if (!file) return;
@@ -892,27 +1147,26 @@
     reader.readAsDataURL(file);
   });
 
-  // Submit Chat -> Unified Intervention
   document.getElementById("sendChatBtn").addEventListener("click", () => {
     const txt = document.getElementById("chatInput").value.trim();
-    if (!txt) return;
+    if (!txt) {
+      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Message vide", "pill-yellow", "Écris d'abord ce qu'il se passe dans la zone pour qu'on puisse créer l'intervention !", "thinking");
+      return;
+    }
 
     const siteSel = document.getElementById("siteSelect");
     const zoneSel = document.getElementById("zoneSelect");
     const localInp = document.getElementById("localInput");
     const contactInp = document.getElementById("contactInput");
-
-    appendChat("user", txt);
     const res = classifyRequest(txt, siteSel.value, zoneSel.value);
 
-    // Step-by-step conversational check if Site or Contact is missing
     if (!siteSel.value && !res.loc.siteExplicitOrDetected) {
-      appendChat("bot", "📍 Sur quel bâtiment se situe l'intervention ? Sélectionne **Philharmonie (PP)** ou **Cité de la Musique (CM)** juste au-dessus puis reclique sur Envoyer.");
+      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Site à préciser", "pill-yellow", "Sur quel bâtiment est-ce ? Choisis Philharmonie (PP) ou Cité de la Musique (CM) puis reclique sur Envoyer !", "thinking");
       siteSel.focus();
       return;
     }
     if (!contactInp.value.trim() && !res.loc.phoneHint) {
-      appendChat("bot", "☎️ Peux-tu préciser ton **Nom, Prénom et les 4 derniers chiffres de ton poste téléphonique** dans le champ Contact ci-dessus pour que le technicien puisse te joindre ?");
+      setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Contact manquant", "pill-yellow", "Indique ton Nom, Prénom et tes 4 chiffres de poste dans le champ Contact ci-dessus afin qu'on puisse te rappeler !", "thinking");
       contactInp.focus();
       return;
     }
@@ -947,11 +1201,11 @@
       fallback_all_managers: res.isFallback,
       photo: pendingPhotoDataUrl,
       comments: [{
-        author: "Chatbot ALLO DTSE",
+        author: "Bonhommes ALLO DTSE",
         date: dateStr,
         text: res.isFallback
-          ? `Confiance IA (${res.confidence}%) sous le seuil (${res.threshold}%). Alerte envoyée à tous les managers actifs.`
-          : `Classé automatiquement (${res.confidence}%) en ${res.category.name} > ${res.subcategory}.`
+          ? `Confiance ${res.confidence}% < ${res.threshold}%. Intervention créée en « À qualifier » et envoyée à tous les managers.`
+          : `Intervention créée directement (${res.confidence}%) en ${res.category.name} > ${res.subcategory}.`
       }]
     };
 
@@ -959,35 +1213,38 @@
     saveInterventions();
 
     if (res.isFallback) {
-      appendChat("bot",
-        `⚠️ Intervention **${newId}** créée en statut **À qualifier** !\n` +
-        `Ta demande sort des cas standards ou concerne plusieurs pôles (confiance ${res.confidence}%).\n` +
-        `👉 Elle vient d'être transmise simultanément à **tous les managers DTSE / Engie / Millenium** pour prise en charge immédiate.`
+      setBubble(
+        "⚠️ Les Bonhommes ALLO DTSE",
+        `${newId} • À qualifier`,
+        "pill-danger",
+        `C'est noté ! J'ai créé l'intervention ${newId} en « À qualifier » et j'ai envoyé l'alerte à TOUS les managers actifs (${newTicket.site_name} — ${finalZone}).`,
+        "fallback"
       );
     } else {
       const mgrName = staffMap[res.category.lead_manager_id]?.name;
-      appendChat("bot",
-        `✅ Intervention **${newId}** créée et transmise sans délai !\n` +
-        `• **Bâtiment / Zone :** ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n` +
-        `• **Catégorie :** ${res.category.emoji} ${res.category.name} ➔ *${res.subcategory}* (${res.confidence}%)\n` +
-        `• **Responsable alerté :** ${mgrName} (${res.category.pole})`
+      setBubble(
+        `${res.category.emoji} Les Bonhommes ALLO DTSE`,
+        `${newId} • Intervention créée`,
+        "pill-green",
+        `C'est parti ! Intervention ${newId} créée et transmise sans délai :\n• ${newTicket.site_name} — ${finalZone}${finalLocal ? " (" + finalLocal + ")" : ""}\n• ${res.category.name} ➔ ${res.subcategory}\n• Responsable : ${mgrName} (${res.category.pole})`,
+        "success"
       );
     }
 
     document.getElementById("chatInput").value = "";
     pendingPhotoDataUrl = null;
     document.getElementById("photoPreviewBar").style.display = "none";
-    updateLiveBrain();
   });
 
   document.getElementById("resetChatBtn").addEventListener("click", () => {
     document.getElementById("chatInput").value = "";
     document.getElementById("localInput").value = "";
-    initChatWelcome();
+    pendingPhotoDataUrl = null;
+    document.getElementById("photoPreviewBar").style.display = "none";
     updateLiveBrain();
+    setBubble("🎸🎺🎷🎹 Les Bonhommes ALLO DTSE", "Prêt", "pill-accent", "Champ réinitialisé ! Décris une nouvelle intervention et on s'en occupe.", "default");
   });
 
-  // QR Code URL or Simulator
   function applyQrZone(qrCode) {
     const z = DATA.zones.find(x => x.qr === qrCode);
     if (!z) return;
@@ -995,8 +1252,8 @@
     refreshZoneDropdown();
     document.getElementById("zoneSelect").value = z.name;
     document.querySelector('[data-tab="tab-chat"]').click();
-    appendChat("bot", `📱 **QR Code Zone détecté (${z.qr})** : Bâtiment pré-rempli sur **${z.site_name}** — Zone **${z.name}**. Que se passe-t-il dans cette zone ?`);
     updateLiveBrain();
+    setBubble("📱 Les Bonhommes ALLO DTSE", `QR ${z.qr}`, "pill-accent", `QR Code scanné : ${z.site_name} — ${z.name} ! Quel est le souci dans cette zone ?`, "thinking");
   }
 
   document.getElementById("qrSimBtn").addEventListener("click", () => {
@@ -1008,7 +1265,7 @@
   if (urlQr) applyQrZone(urlQr);
 
   // =========================================================================
-  // TAB 2: RENDER INTERVENTIONS & MODAL QUALIFICATION
+  // FEED, FULL LIST, MODAL, ORG & ANALYTICS
   // =========================================================================
   function updateFallbackBadge() {
     const cnt = interventions.filter(t => t.status === "À qualifier").length;
@@ -1026,6 +1283,25 @@
     if (st === "Clôturée") return `<span class="pill pill-green">✅ Clôturée</span>`;
     return `<span class="pill pill-danger">✕ Refusée</span>`;
   }
+
+  function renderRecentFeed() {
+    const feed = document.getElementById("recentFeedList");
+    feed.innerHTML = interventions.slice(0, 12).map(t => {
+      const c = catMap[t.category_id] || DATA.categories[0];
+      return `<div class="feed-item" data-id="${t.id}">
+        <div class="feed-item-top">
+          <strong>${t.id}</strong>
+          ${statusPillHtml(t.status)}
+        </div>
+        <div style="font-size:0.75rem;color:var(--text-muted);">${t.site} • ${t.zone} • ${t.fallback_all_managers ? "Tous managers" : c.emoji + " " + c.name}</div>
+        <div style="margin-top:0.25rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
+      </div>`;
+    }).join("");
+    feed.querySelectorAll(".feed-item").forEach(el => {
+      el.addEventListener("click", () => openTicketModal(el.dataset.id));
+    });
+  }
+  renderRecentFeed();
 
   function renderInterventions() {
     const q = normalizeText(document.getElementById("searchFilter").value);
@@ -1057,9 +1333,9 @@
       return true;
     });
 
-    document.getElementById("listCountLabel").textContent = `${filtered.length} intervention(s) affichée(s)`;
+    document.getElementById("listCountLabel").textContent = `${filtered.length} intervention(s)`;
     const tbody = document.getElementById("interventionsTbody");
-    tbody.innerHTML = filtered.slice(0, 100).map(t => {
+    tbody.innerHTML = filtered.slice(0, 120).map(t => {
       const c = catMap[t.category_id] || DATA.categories[0];
       const mgr = t.fallback_all_managers ? "Tous les managers" : (staffMap[t.manager_id]?.name || t.manager_id);
       const tech = t.technician_id ? (staffMap[t.technician_id]?.name || t.technician_id) : "Non assigné";
@@ -1068,10 +1344,10 @@
         <td style="white-space:nowrap;color:var(--text-muted);">${t.created_at}</td>
         <td><strong>${t.site}</strong> • ${t.zone}${t.local ? `<br><span style="font-size:0.75rem;color:var(--text-muted);">${t.local}</span>` : ""}</td>
         <td>
-          ${t.fallback_all_managers ? `<span class="pill pill-danger">⚠️ Multi-pôles / À qualifier</span>` : `<span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span>`}
+          ${t.fallback_all_managers ? `<span class="pill pill-danger">⚠️ À qualifier</span>` : `<span class="${pillClassForColor(c.color_family)}">${c.emoji} ${c.name}</span>`}
           <div style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">${t.subcategory}</div>
         </td>
-        <td style="max-width:310px;">
+        <td style="max-width:300px;">
           <div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.description.replace(/</g, "&lt;")}</div>
           <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${t.requester_service} • ${t.contact}</div>
         </td>
@@ -1109,8 +1385,7 @@
     const statuses = ["À qualifier", "En attente", "Planifiée", "En cours", "Clôturée", "Refusée"];
     const statusOptions = statuses.map(st => `<option value="${st}" ${st === t.status ? "selected" : ""}>${st}</option>`).join("");
 
-    const body = document.getElementById("modalBody");
-    body.innerHTML = `
+    document.getElementById("modalBody").innerHTML = `
       <div style="padding:0.8rem;background:var(--bg-elevated);border-radius:10px;border:1px solid var(--border);white-space:pre-line;font-size:0.86rem;">${t.description.replace(/</g, "&lt;")}</div>
       ${t.photo ? `<img src="${t.photo}" alt="Photo jointe" style="max-height:180px;border-radius:8px;border:1px solid var(--border);" />` : ""}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;font-size:0.82rem;">
@@ -1122,28 +1397,28 @@
       <hr style="border:none;border-top:1px solid var(--border);" />
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;">
         <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Catégorie (requalification manager)</label>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Catégorie</label>
           <select id="modCat" style="width:100%;margin-top:3px;">${catOptions}</select>
         </div>
         <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Technicien / Intervenant assigné</label>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Technicien assigné</label>
           <select id="modTech" style="width:100%;margin-top:3px;">${techOptions}</select>
         </div>
         <div>
-          <label style="font-size:0.75rem;color:var(--text-muted);">Statut unifié</label>
+          <label style="font-size:0.75rem;color:var(--text-muted);">Statut</label>
           <select id="modStatus" style="width:100%;margin-top:3px;">${statusOptions}</select>
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;">
-        <button class="btn btn-primary" id="saveTicketChangesBtn">💾 Enregistrer l'assignation & le statut</button>
+        <button class="btn btn-primary" id="saveTicketChangesBtn">💾 Enregistrer</button>
       </div>
       <div style="border-top:1px solid var(--border);padding-top:0.75rem;">
-        <strong style="font-size:0.83rem;">💬 Échanges & Suivi temps réel (${(t.comments || []).length})</strong>
+        <strong style="font-size:0.83rem;">💬 Échanges (${(t.comments || []).length})</strong>
         <div style="margin-top:0.5rem;display:grid;gap:0.4rem;max-height:150px;overflow-y:auto;">
-          ${(t.comments || []).map(cm => `<div style="font-size:0.8rem;padding:0.45rem 0.65rem;background:var(--bg-elevated);border-radius:8px;"><strong>${cm.author}</strong> <span style="color:var(--text-muted);font-size:0.72rem;">(${cm.date})</span><br>${cm.text.replace(/</g, "&lt;")}</div>`).join("") || '<span style="font-size:0.78rem;color:var(--text-muted);">Aucun commentaire pour le moment.</span>'}
+          ${(t.comments || []).map(cm => `<div style="font-size:0.8rem;padding:0.45rem 0.65rem;background:var(--bg-elevated);border-radius:8px;"><strong>${cm.author}</strong> <span style="color:var(--text-muted);font-size:0.72rem;">(${cm.date})</span><br>${cm.text.replace(/</g, "&lt;")}</div>`).join("") || '<span style="font-size:0.78rem;color:var(--text-muted);">Aucun commentaire.</span>'}
         </div>
         <div style="display:flex;gap:0.5rem;margin-top:0.6rem;">
-          <input type="text" id="modCommentInput" placeholder="Ajouter un message pour le demandeur ou le technicien..." style="flex:1;" />
+          <input type="text" id="modCommentInput" placeholder="Ajouter un commentaire..." style="flex:1;" />
           <button class="btn" id="addCommentBtn">Publier</button>
         </div>
       </div>
@@ -1192,12 +1467,8 @@
     document.getElementById("ticketModal").classList.remove("open");
   });
 
-  // =========================================================================
-  // TAB 3 & TAB 4: ORG CHART, ZONES & ANALYTICS
-  // =========================================================================
   function renderOrgAndZones() {
-    const container = document.getElementById("orgCardsContainer");
-    container.innerHTML = DATA.categories.map(c => {
+    document.getElementById("orgCardsContainer").innerHTML = DATA.categories.map(c => {
       const mgr = staffMap[c.lead_manager_id]?.name || c.lead_manager_id;
       const sups = c.supervisor_ids.map(id => staffMap[id]?.name || id).join(" ➔ ");
       const techs = c.team_member_ids.map(id => staffMap[id]?.name || id).join(", ");
@@ -1208,7 +1479,7 @@
         </div>
         <div class="card-body" style="font-size:0.82rem;display:grid;gap:0.45rem;">
           <div><strong>Manager direct :</strong> ${mgr}</div>
-          <div><strong>Chaîne hiérarchique :</strong> ${sups}</div>
+          <div><strong>Supervision :</strong> ${sups}</div>
           <div><strong>Équipe / Techniciens :</strong> ${techs}</div>
           <details style="margin-top:4px;">
             <summary style="cursor:pointer;color:var(--accent);font-weight:600;">Voir les ${c.subcategories.length} sous-catégories</summary>
@@ -1223,7 +1494,7 @@
         <td><strong>${z.site}</strong> — ${z.site_name}</td>
         <td><strong>${z.name}</strong></td>
         <td><code>${z.qr}</code></td>
-        <td><button class="btn qr-jump-btn" data-qr="${z.qr}" style="font-size:0.75rem;">📱 Tester ce QR dans le Chatbot</button></td>
+        <td><button class="btn qr-jump-btn" data-qr="${z.qr}" style="font-size:0.75rem;">📱 Tester ce QR</button></td>
       </tr>
     `).join("");
 
@@ -1243,12 +1514,12 @@
       <div class="kpi-card">
         <div class="kv-label" style="font-size:0.78rem;">Gain Sas Demande ➔ Intervention</div>
         <div class="kpi-val" style="color:var(--green);">-14,9 h</div>
-        <div class="kpi-sub">Délai médian d'acceptation supprimé (moy. 123,9 h)</div>
+        <div class="kpi-sub">Médiane d'acceptation supprimée (moy. 123,9 h)</div>
       </div>
       <div class="kpi-card">
         <div class="kv-label" style="font-size:0.78rem;">Erreurs PP/CM & Rejets évités</div>
         <div class="kpi-val" style="color:var(--orange);">${st.rejected_count + st.site_mismatch_errors_detected}</div>
-        <div class="kpi-sub">${st.rejected_count} rejets + ${st.site_mismatch_errors_detected} erreurs croisées Site/Catégorie</div>
+        <div class="kpi-sub">${st.rejected_count} rejets + ${st.site_mismatch_errors_detected} erreurs Site/Catégorie</div>
       </div>
       <div class="kpi-card">
         <div class="kv-label" style="font-size:0.78rem;">Précision Classifieur Embarqué</div>
@@ -1258,7 +1529,6 @@
     `;
   }
 
-  // Export buttons
   document.getElementById("exportJsonBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(interventions, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
@@ -1286,8 +1556,9 @@
     localStorage.removeItem(STORAGE_KEY);
     interventions = DATA.seed_interventions.slice();
     updateFallbackBadge();
+    renderRecentFeed();
     renderAnalytics();
-    alert("Base locale réinitialisée sur les 75 dernières interventions historiques.");
+    alert("Base locale réinitialisée.");
   });
 })();
 </script>
